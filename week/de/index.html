@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-28zlhe1UYylT5ZHQIfzPorcszXmXCPbSOZamdCbtwIA='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Weitergeben: die Fundament-Woche | Gr8.pub</title>
+<style>
+:root{--bg:#faf7f2;--ink:#1f2a2e;--soft:#56646a;--acc:#2f7d6d;--acc2:#e8f3f0;--card:#fff;--line:#e4ded4;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a1c;--ink:#e9eef0;--soft:#a8b4b9;--acc:#5fc4a8;--acc2:#1f3330;--card:#1c2427;--line:#33424a;--warn:#e0a458}}
+:root[data-theme=dark]{--bg:#141a1c;--ink:#e9eef0;--soft:#a8b4b9;--acc:#5fc4a8;--acc2:#1f3330;--card:#1c2427;--line:#33424a;--warn:#e0a458}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.5 Georgia,serif;background:var(--bg);color:var(--ink)}
+main{max-width:560px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:0 0 8px}.sub{color:var(--soft);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.note{color:var(--soft);font-size:15px}.warn{border-color:var(--warn)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;margin:4px 6px 4px 0;min-height:44px}
+button.main{background:var(--acc);color:#fff;border:0}
+button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dots{display:flex;gap:8px;margin:8px 0}.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--acc)}.dot.on{background:var(--acc)}
+ol.days{list-style:none;padding:0;margin:0}ol.days li{border-top:1px solid var(--line);padding:12px 0}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dayhead b{font-size:17px}
+.timer{font:600 22px/1 system-ui,sans-serif;margin-left:6px}
+input[type=text]{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+img#cardImg{max-width:100%;border-radius:12px;border:1px solid var(--line);margin-top:8px}
+footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="note" data-langs><a lang="en" hreflang="en" href="../">English</a> · <a lang="es" hreflang="es" href="../es/">Español</a> · <a lang="fr" hreflang="fr" href="../fr/">Français</a> · <b lang="de">Deutsch</b> · <a lang="ja" hreflang="ja" href="../ja/">日本語</a> · <a lang="zh-CN" hreflang="zh-CN" href="../zh-cn/">简体中文</a> · <a lang="zh-HK" hreflang="zh-HK" href="../zh-hk/">繁體中文（香港）</a> · <a lang="zh-TW" hreflang="zh-TW" href="../zh-tw/">繁體中文（台灣）</a></p>
+<p class="note">KI-Übersetzung, nicht von Muttersprachlern geprüft. Maßgeblich ist die englische Fassung. <a lang="en" href="../">English</a></p>
+<h1>Weitergeben: die Fundament-Woche</h1>
+<p class="sub">Sieben kleine Übungen, eine pro Tag, ohne Geräte. Dann halten Sie einer Person einen Platz frei.</p>
+
+<div class="card warn">
+<p><b>Bevor Sie anfangen.</b> Allgemeine Informationen, keine medizinische Beratung. Sprechen Sie mit einer Ärztin oder einem Arzt, bevor Sie Ihre Routine ändern, besonders bei einer Herzerkrankung, sehr hohem Blutdruck oder wenn Sie im letzten Jahr gestürzt sind. Halten Sie für die Gleichgewichtsübungen einen stabilen Stuhl oder eine Arbeitsplatte in Reichweite. Atmen Sie normal und halten Sie nie die Luft an. Hören Sie auf, wenn Ihnen schwindlig wird, Ihr Herz rast, Sie Brustschmerzen bekommen oder schwer atmen. Rufen Sie den Notruf (112 in der EU, 144 in Österreich oder der Schweiz, 999 in Großbritannien; anderswo die örtliche Nummer), wenn Brustschmerzen plötzlich auftreten oder sich wie Enge, Druck, Brennen oder Magenverstimmung anfühlen; wenn der Schmerz in den linken oder rechten Arm, den Hals, Kiefer, Magen oder Rücken ausstrahlt; wenn Sie Brustschmerzen haben und dabei schwitzen, Ihnen übel oder schwindlig ist oder Sie kurzatmig sind; wenn Sie kaum Luft bekommen; wenn Lippen oder Haut blass, blau oder grau werden; oder wenn jemand das Bewusstsein verliert.</p>
+</div>
+
+<div class="card">
+<h2>Ihre Woche</h2>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<p id="progress" role="status" aria-live="polite"></p>
+<ol class="days" id="days"></ol>
+<p id="next" hidden><a href="../../floor/">Lust auf mehr? Zum vierwöchigen Fundament-Check (auf Englisch)</a></p>
+<p class="note">Jede Zahl zählt. Es gibt keine Serie, die reißen kann. Die Reihenfolge ist egal, und Nachholen geht jederzeit.</p>
+<button id="restart" type="button">Neue Woche beginnen</button>
+</div>
+
+<div class="card" id="shareCard">
+<h2>Halten Sie einer Person einen Platz frei</h2>
+<p class="note">Schicken Sie die Nachricht unten mit einem Link zu dieser Seite. Darin steht nie, dass die andere Person mitgemacht hat.</p>
+<p id="preview" class="card" style="margin-top:10px"></p>
+<button class="main" id="send" type="button">An eine Person senden</button>
+<button id="makeImg" type="button">Bild erstellen</button>
+<p><input type="text" id="link" readonly aria-label="Link zum Senden"></p>
+<img id="cardImg" alt="" hidden>
+<p><a id="dl" hidden download="floor-week.png">Bild speichern</a></p>
+<p class="note">Diese Seite sendet nichts. Ihre Häkchen bleiben auf diesem Gerät. Der Link ist die reine Seitenadresse, ohne Angaben zu Ihnen. Das Bild zeigt die Zahl der abgehakten Tage, ohne Namen.</p>
+</div>
+
+<footer>Jede Übung stammt aus dem Fundament der Minimum Viable Longevity: Langsam, Warm, Stark und Gemeinsam, dazu Gleichgewicht, das die britischen Empfehlungen ab 65 verlangen. Erstellt für <a href="https://gr8.pub" rel="noopener noreferrer" target="_blank">Gr8.pub</a>. Entwurf v2, 25. Dezember 2026.</footer>
+</main>
+<script>
+"use strict";
+(function () {
+  var DAYS = [
+    { t: "Auf einem Bein stehen", d: "Stehen Sie aufrecht bis zu einer Minute auf einem Bein, dann wechseln. Fingerspitzen an Stuhl oder Arbeitsplatte sind erlaubt, ein paar Sekunden auch.", timer: 60, legs: true },
+    { t: "Einmal Wandsitzen", d: "Mit dem Rücken an der Wand nach unten gleiten, bis die Knie gebeugt sind, und so lange halten, wie es angenehm ist, höchstens zwei Minuten. Dabei die ganze Zeit normal atmen.", timer: 120 },
+    { t: "Elf Minuten zügig gehen", d: "Warm und leicht außer Atem: Reden geht, Singen nicht.", timer: 0 },
+    { t: "Fünfmal langsam aufstehen", d: "Von einem stabilen Stuhl fünfmal langsam aufstehen und wieder hinsetzen. Nehmen Sie die Hände, wenn nötig.", timer: 0 },
+    { t: "Einer Person schreiben", d: "Fragen Sie jemanden nach einem Spaziergang, Kurs oder einer Gruppe, die Sie diesen Monat gemeinsam ausprobieren könnten.", timer: 0 },
+    { t: "Noch einmal auf einem Bein", d: "Wie am ersten Tag. Fällt Ihnen etwas auf? Aufschreiben ist freiwillig.", timer: 60, legs: true },
+    { t: "Ihren Teil für Januar wählen", d: "Wählen Sie einen Teil des Fundaments zum Weitermachen: Wandsitzen, Gehen, zwei Krafteinheiten oder eine wöchentliche Gruppe. Sagen Sie einer Person, welchen.", timer: 0 }
+  ];
+  var KEY = "gr8-floorweek-v1";
+  var PAGE = "https://gr8pub.github.io/earthfixer/week/de/";
+  var WALL = "Die ganze Zeit atmen; laut zählen. Nicht pressen. Aufhören bei Schwindel, Schwäche oder Unwohlsein. Bei sehr hohem oder nicht eingestelltem Blutdruck oder einer Herzerkrankung vorher ärztlich fragen. Oder stattdessen fünfmal vom Stuhl aufstehen.";
+  function $(id) { return document.getElementById(id); }
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function blank() { return { done: [false, false, false, false, false, false, false] }; }
+  function clean(p) {
+    if (!p || typeof p !== "object" || !Array.isArray(p.done) || p.done.length !== 7) return null;
+    var s = blank(); for (var i = 0; i < 7; i++) s.done[i] = p.done[i] === true; return s;
+  }
+  var state = blank(), stored = true;
+  try { var raw = localStorage.getItem(KEY); if (raw) { var c = clean(JSON.parse(raw)); if (c) state = c; } } catch (e) { stored = false; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); stored = true; } catch (e) { stored = false; } }
+  function count() { return state.done.filter(Boolean).length; }
+
+  function message(n) {
+    if (n === 0) return "Ich starte eine siebentägige Fundament-Woche. Machst du mit?";
+    if (n === 7) return "Ich habe meine siebentägige Fundament-Woche geschafft. Willst du sie ausprobieren?";
+    return "Ich habe " + n + " von 7 Tagen meiner Fundament-Woche geschafft. Machst du mit?";
+  }
+
+  var running = null;
+  function stopTimer() { if (running) { clearInterval(running.id); running.btn.textContent = running.label; running = null; } }
+  function startTimer(btn, secs, label, onDone) {
+    if (running && running.btn === btn) { stopTimer(); return; }
+    stopTimer();
+    var left = secs;
+    running = { btn: btn, label: label, id: setInterval(function () {
+      left--; btn.textContent = label + " " + left + "s";
+      if (left <= 0) { stopTimer(); btn.textContent = "Geschafft: " + label; if (onDone) onDone(); }
+    }, 1000) };
+    btn.textContent = label + " " + left + "s";
+  }
+
+  function renderDays() {
+    var ol = $("days"); while (ol.firstChild) ol.removeChild(ol.firstChild);
+    DAYS.forEach(function (day, i) {
+      var li = el("li"), head = el("div", null, "dayhead");
+      head.appendChild(el("b", "Tag " + (i + 1) + ": " + day.t));
+      li.appendChild(head);
+      li.appendChild(el("p", day.d, "note"));
+      if (i === 1) li.appendChild(el("p", WALL, "note"));
+      if (day.timer) {
+        var labels = day.legs ? ["Linkes Bein", "Rechtes Bein"] : ["Timer"];
+        labels.forEach(function (lab) {
+          var b = el("button", lab + " " + day.timer + "s"); b.type = "button";
+          b.addEventListener("click", function () { startTimer(b, day.timer, lab); });
+          li.appendChild(b);
+        });
+      }
+      var tick = el("button", state.done[i] ? "Erledigt" : "Abhaken, wenn erledigt"); tick.type = "button";
+      tick.setAttribute("aria-pressed", String(state.done[i]));
+      tick.setAttribute("aria-label", "Tag " + (i + 1) + " " + (state.done[i] ? "erledigt, zum Entfernen tippen" : "offen, zum Abhaken tippen"));
+      tick.addEventListener("click", function () { stopTimer(); state.done[i] = !state.done[i]; save(); renderAll(); });
+      li.appendChild(tick);
+      ol.appendChild(li);
+    });
+  }
+
+  function renderProgress() {
+    var d = $("dots"); while (d.firstChild) d.removeChild(d.firstChild);
+    state.done.forEach(function (x) { d.appendChild(el("span", null, x ? "dot on" : "dot")); });
+    var n = count();
+    $("progress").textContent = n === 7 ? "Sieben von sieben. Wunderbar. Halten Sie jetzt jemandem einen Platz frei." : n + " von 7 Tagen abgehakt" + (stored ? "." : ". Dieser Browser speichert nicht, die Häkchen verschwinden beim Schließen der Seite.");
+  }
+
+  function renderShare() {
+    $("preview").textContent = message(count());
+    $("link").value = PAGE;
+    $("send").textContent = "An eine Person senden";
+    $("cardImg").hidden = true; $("dl").hidden = true;
+  }
+  function renderAll() { renderDays(); renderProgress(); renderShare(); $("next").hidden = count() !== 7; }
+
+  $("restart").addEventListener("click", function () {
+    var b = $("restart");
+    if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Zum Löschen der Woche erneut tippen"; setTimeout(function () { b.dataset.armed = ""; b.textContent = "Neue Woche beginnen"; }, 4000); return; }
+    b.dataset.armed = ""; b.textContent = "Neue Woche beginnen"; state = blank(); save(); renderAll();
+  });
+
+  function drawCard() {
+    var c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+    var g = c.getContext("2d");
+    g.fillStyle = "#faf7f2"; g.fillRect(0, 0, 1080, 1350);
+    g.fillStyle = "#1f2a2e"; g.font = "bold 84px Georgia, serif"; g.textAlign = "center";
+    g.fillText("Meine Fundament-Woche", 540, 300, 1000);
+    g.font = "44px Georgia, serif"; g.fillStyle = "#56646a";
+    g.fillText("Sieben kleine Übungen. Ohne Geräte.", 540, 380, 1000);
+    for (var i = 0; i < 7; i++) {
+      var x = 540 + (i - 3) * 130, y = 640;
+      g.beginPath(); g.arc(x, y, 46, 0, Math.PI * 2);
+      g.lineWidth = 8; g.strokeStyle = "#2f7d6d"; g.stroke();
+      if (state.done[i]) { g.fillStyle = "#2f7d6d"; g.fill(); }
+      g.fillStyle = state.done[i] ? "#ffffff" : "#2f7d6d"; g.font = "bold 36px system-ui, sans-serif";
+      g.fillText(String(i + 1), x, y + 13);
+    }
+    g.fillStyle = "#1f2a2e"; g.font = "48px Georgia, serif";
+    g.fillText(count() ? count() + " von 7 Tagen. Jede Zahl zählt." : "Machst du mit?", 540, 840, 1000);
+    g.fillStyle = "#56646a"; g.font = "40px Georgia, serif";
+    g.fillText("Probier es:", 540, 1140, 1000);
+    g.fillText(PAGE.replace("https://", ""), 540, 1200, 1000);
+    return c;
+  }
+  var lastUrl = null;
+  $("makeImg").addEventListener("click", function () {
+    drawCard().toBlob(function (blob) {
+      if (!blob) return;
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      lastUrl = URL.createObjectURL(blob);
+      var img = $("cardImg"); img.alt = "Bild zur Fundament-Woche: " + (count() ? count() + " von 7 Tagen abgehakt" : "eine Einladung zum Ausprobieren") + ". Adresse: " + PAGE; img.src = lastUrl; img.hidden = false;
+      var a = $("dl"); a.href = lastUrl; a.hidden = false;
+      $("makeImg").dataset.ready = "1";
+    }, "image/png");
+  });
+
+  $("send").addEventListener("click", function () {
+    var text = message(count()), url = PAGE, btn = $("send");
+    function copied() { btn.textContent = "Link kopiert"; }
+    function manual() { var i = $("link"); i.focus(); i.select(); btn.textContent = "Link oben kopieren"; }
+    if (navigator.share) {
+      navigator.share({ text: text, url: url }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + " " + url).then(copied, manual);
+    } else manual();
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

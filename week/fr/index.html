@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+jxNruVNWHKa1O4AFwVeRLVc5Xg9vp25fADvkBYmWDE='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Faites passer : la Semaine du Socle | Gr8.pub</title>
+<style>
+:root{--bg:#faf7f2;--ink:#1f2a2e;--soft:#56646a;--acc:#2f7d6d;--acc2:#e8f3f0;--card:#fff;--line:#e4ded4;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a1c;--ink:#e9eef0;--soft:#a8b4b9;--acc:#5fc4a8;--acc2:#1f3330;--card:#1c2427;--line:#33424a;--warn:#e0a458}}
+:root[data-theme=dark]{--bg:#141a1c;--ink:#e9eef0;--soft:#a8b4b9;--acc:#5fc4a8;--acc2:#1f3330;--card:#1c2427;--line:#33424a;--warn:#e0a458}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.5 Georgia,serif;background:var(--bg);color:var(--ink)}
+main{max-width:560px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:0 0 8px}.sub{color:var(--soft);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.note{color:var(--soft);font-size:15px}.warn{border-color:var(--warn)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;margin:4px 6px 4px 0;min-height:44px}
+button.main{background:var(--acc);color:#fff;border:0}
+button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dots{display:flex;gap:8px;margin:8px 0}.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--acc)}.dot.on{background:var(--acc)}
+ol.days{list-style:none;padding:0;margin:0}ol.days li{border-top:1px solid var(--line);padding:12px 0}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dayhead b{font-size:17px}
+.timer{font:600 22px/1 system-ui,sans-serif;margin-left:6px}
+input[type=text]{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+img#cardImg{max-width:100%;border-radius:12px;border:1px solid var(--line);margin-top:8px}
+footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="note" data-langs><a lang="en" hreflang="en" href="../">English</a> · <a lang="es" hreflang="es" href="../es/">Español</a> · <b lang="fr">Français</b> · <a lang="de" hreflang="de" href="../de/">Deutsch</a> · <a lang="ja" hreflang="ja" href="../ja/">日本語</a> · <a lang="zh-CN" hreflang="zh-CN" href="../zh-cn/">简体中文</a> · <a lang="zh-HK" hreflang="zh-HK" href="../zh-hk/">繁體中文（香港）</a> · <a lang="zh-TW" hreflang="zh-TW" href="../zh-tw/">繁體中文（台灣）</a></p>
+<p class="note">Traduction réalisée par IA, non relue par un locuteur natif. La version anglaise fait référence. <a lang="en" href="../">English</a></p>
+<h1>Faites passer : la Semaine du Socle</h1>
+<p class="sub">Sept petits mouvements, un par jour, sans matériel. Puis gardez une place pour une personne.</p>
+
+<div class="card warn">
+<p><b>Avant de commencer.</b> Informations générales, pas un avis médical. Parlez à un médecin avant de changer vos habitudes, surtout si vous avez une maladie cardiaque, une tension très élevée ou si vous êtes tombé au cours de l’année. Gardez une chaise stable ou un plan de travail à portée de main pour les exercices d’équilibre. Respirez normalement et ne bloquez jamais votre souffle. Arrêtez si vous avez des vertiges, le cœur qui s’emballe, une douleur dans la poitrine ou du mal à respirer. Appelez les secours (15 ou 112 en France, 112 dans l’UE, 999 au Royaume-Uni ; ailleurs, le numéro local) en cas de douleur à la poitrine soudaine, ou ressentie comme un serrement, une pression, une brûlure ou une indigestion ; si la douleur s’étend au bras gauche ou droit, au cou, à la mâchoire, à l’estomac ou au dos ; si la douleur s’accompagne de sueurs, de nausées, d’étourdissements ou d’essoufflement ; si vous avez du mal à respirer ; si les lèvres ou la peau deviennent pâles, bleues ou grises ; ou si quelqu’un perd connaissance.</p>
+</div>
+
+<div class="card">
+<h2>Votre semaine</h2>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<p id="progress" role="status" aria-live="polite"></p>
+<ol class="days" id="days"></ol>
+<p id="next" hidden><a href="../../floor/">Envie de continuer ? Ouvrez le suivi du Socle sur quatre semaines (en anglais)</a></p>
+<p class="note">Chaque jour compte, quel qu’en soit le nombre. Aucune série à perdre. Faites les jours dans l’ordre que vous voulez et rattrapez quand bon vous semble.</p>
+<button id="restart" type="button">Commencer une nouvelle semaine</button>
+</div>
+
+<div class="card" id="shareCard">
+<h2>Gardez une place pour une personne</h2>
+<p class="note">Envoyez le message ci-dessous avec un lien vers cette page. Il ne dit jamais que votre proche a participé.</p>
+<p id="preview" class="card" style="margin-top:10px"></p>
+<button class="main" id="send" type="button">Envoyer à une personne</button>
+<button id="makeImg" type="button">Créer l’image</button>
+<p><input type="text" id="link" readonly aria-label="Lien à envoyer"></p>
+<img id="cardImg" alt="" hidden>
+<p><a id="dl" hidden download="floor-week.png">Enregistrer l’image</a></p>
+<p class="note">Cette page n’envoie rien nulle part. Vos coches restent sur cet appareil. Le lien est la simple adresse de la page, sans rien sur vous. L’image indique le nombre de jours cochés, sans nom.</p>
+</div>
+
+<footer>Chaque mouvement vient du Socle de la Longévité Minimale Viable : Lent, Chaud, Fort et Ensemble, plus l’équilibre, que les recommandations britanniques demandent à partir de 65 ans. Réalisé pour <a href="https://gr8.pub" rel="noopener noreferrer" target="_blank">Gr8.pub</a>. Version de travail 2, 25 décembre 2026.</footer>
+</main>
+<script>
+"use strict";
+(function () {
+  var DAYS = [
+    { t: "Tenir sur une jambe", d: "Tenez-vous droit sur une jambe jusqu’à une minute, puis changez. Vous pouvez toucher une chaise ou un plan de travail du bout des doigts, et quelques secondes suffisent.", timer: 60, legs: true },
+    { t: "Une chaise contre le mur", d: "Dos au mur, glissez jusqu’à plier les genoux et tenez tant que c’est confortable, deux minutes au plus. Respirez normalement tout du long.", timer: 120 },
+    { t: "Onze minutes de marche rapide", d: "Vous avez chaud et êtes un peu essoufflé : vous pouvez parler, mais pas chanter.", timer: 0 },
+    { t: "Cinq levers de chaise lents", d: "Depuis une chaise stable, levez-vous et rasseyez-vous cinq fois, lentement. Aidez-vous des mains si besoin.", timer: 0 },
+    { t: "Écrire à une personne", d: "Proposez à quelqu’un une marche, un cours ou un groupe à essayer ensemble ce mois-ci.", timer: 0 },
+    { t: "Encore une jambe", d: "Comme le premier jour. Vous remarquez quelque chose ? Le noter est facultatif.", timer: 60, legs: true },
+    { t: "Choisir votre part pour janvier", d: "Choisissez une partie du Socle à poursuivre : la chaise au mur, la marche, deux séances de renforcement ou un groupe chaque semaine. Dites à une personne laquelle.", timer: 0 }
+  ];
+  var KEY = "gr8-floorweek-v1";
+  var PAGE = "https://gr8pub.github.io/earthfixer/week/fr/";
+  var WALL = "Respirez tout du long ; comptez à voix haute. Ne forcez pas. Arrêtez en cas de vertige, de malaise ou d’évanouissement proche. Si votre tension est très élevée ou mal contrôlée, ou si vous avez une maladie cardiaque, demandez d’abord à un médecin. Ou faites cinq levers de chaise.";
+  function $(id) { return document.getElementById(id); }
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function blank() { return { done: [false, false, false, false, false, false, false] }; }
+  function clean(p) {
+    if (!p || typeof p !== "object" || !Array.isArray(p.done) || p.done.length !== 7) return null;
+    var s = blank(); for (var i = 0; i < 7; i++) s.done[i] = p.done[i] === true; return s;
+  }
+  var state = blank(), stored = true;
+  try { var raw = localStorage.getItem(KEY); if (raw) { var c = clean(JSON.parse(raw)); if (c) state = c; } } catch (e) { stored = false; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); stored = true; } catch (e) { stored = false; } }
+  function count() { return state.done.filter(Boolean).length; }
+
+  function message(n) {
+    if (n === 0) return "Je commence une Semaine du Socle de sept jours. On essaie ensemble ?";
+    if (n === 7) return "J’ai terminé ma Semaine du Socle de sept jours. Envie d’essayer ?";
+    return "J’ai fait " + n + " jours sur 7 de ma Semaine du Socle. Tu me rejoins ?";
+  }
+
+  var running = null;
+  function stopTimer() { if (running) { clearInterval(running.id); running.btn.textContent = running.label; running = null; } }
+  function startTimer(btn, secs, label, onDone) {
+    if (running && running.btn === btn) { stopTimer(); return; }
+    stopTimer();
+    var left = secs;
+    running = { btn: btn, label: label, id: setInterval(function () {
+      left--; btn.textContent = label + " " + left + "s";
+      if (left <= 0) { stopTimer(); btn.textContent = "Fait : " + label; if (onDone) onDone(); }
+    }, 1000) };
+    btn.textContent = label + " " + left + "s";
+  }
+
+  function renderDays() {
+    var ol = $("days"); while (ol.firstChild) ol.removeChild(ol.firstChild);
+    DAYS.forEach(function (day, i) {
+      var li = el("li"), head = el("div", null, "dayhead");
+      head.appendChild(el("b", "Jour " + (i + 1) + " : " + day.t));
+      li.appendChild(head);
+      li.appendChild(el("p", day.d, "note"));
+      if (i === 1) li.appendChild(el("p", WALL, "note"));
+      if (day.timer) {
+        var labels = day.legs ? ["Jambe gauche", "Jambe droite"] : ["Minuteur"];
+        labels.forEach(function (lab) {
+          var b = el("button", lab + " " + day.timer + "s"); b.type = "button";
+          b.addEventListener("click", function () { startTimer(b, day.timer, lab); });
+          li.appendChild(b);
+        });
+      }
+      var tick = el("button", state.done[i] ? "Fait" : "Cocher une fois fait"); tick.type = "button";
+      tick.setAttribute("aria-pressed", String(state.done[i]));
+      tick.setAttribute("aria-label", "Jour " + (i + 1) + " " + (state.done[i] ? "fait, touchez pour décocher" : "pas fait, touchez pour cocher"));
+      tick.addEventListener("click", function () { stopTimer(); state.done[i] = !state.done[i]; save(); renderAll(); });
+      li.appendChild(tick);
+      ol.appendChild(li);
+    });
+  }
+
+  function renderProgress() {
+    var d = $("dots"); while (d.firstChild) d.removeChild(d.firstChild);
+    state.done.forEach(function (x) { d.appendChild(el("span", null, x ? "dot on" : "dot")); });
+    var n = count();
+    $("progress").textContent = n === 7 ? "Sept sur sept. Bravo. Gardez maintenant une place pour quelqu’un." : "Jours cochés : " + n + " sur 7" + (stored ? "." : ". Ce navigateur n’enregistre pas : vos coches disparaîtront à la fermeture de la page.");
+  }
+
+  function renderShare() {
+    $("preview").textContent = message(count());
+    $("link").value = PAGE;
+    $("send").textContent = "Envoyer à une personne";
+    $("cardImg").hidden = true; $("dl").hidden = true;
+  }
+  function renderAll() { renderDays(); renderProgress(); renderShare(); $("next").hidden = count() !== 7; }
+
+  $("restart").addEventListener("click", function () {
+    var b = $("restart");
+    if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Touchez encore pour effacer la semaine"; setTimeout(function () { b.dataset.armed = ""; b.textContent = "Commencer une nouvelle semaine"; }, 4000); return; }
+    b.dataset.armed = ""; b.textContent = "Commencer une nouvelle semaine"; state = blank(); save(); renderAll();
+  });
+
+  function drawCard() {
+    var c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+    var g = c.getContext("2d");
+    g.fillStyle = "#faf7f2"; g.fillRect(0, 0, 1080, 1350);
+    g.fillStyle = "#1f2a2e"; g.font = "bold 84px Georgia, serif"; g.textAlign = "center";
+    g.fillText("Ma Semaine du Socle", 540, 300, 1000);
+    g.font = "44px Georgia, serif"; g.fillStyle = "#56646a";
+    g.fillText("Sept petits mouvements. Sans matériel.", 540, 380, 1000);
+    for (var i = 0; i < 7; i++) {
+      var x = 540 + (i - 3) * 130, y = 640;
+      g.beginPath(); g.arc(x, y, 46, 0, Math.PI * 2);
+      g.lineWidth = 8; g.strokeStyle = "#2f7d6d"; g.stroke();
+      if (state.done[i]) { g.fillStyle = "#2f7d6d"; g.fill(); }
+      g.fillStyle = state.done[i] ? "#ffffff" : "#2f7d6d"; g.font = "bold 36px system-ui, sans-serif";
+      g.fillText(String(i + 1), x, y + 13);
+    }
+    g.fillStyle = "#1f2a2e"; g.font = "48px Georgia, serif";
+    g.fillText(count() ? "Jours faits : " + count() + " sur 7." : "On essaie ensemble ?", 540, 840, 1000);
+    g.fillStyle = "#56646a"; g.font = "40px Georgia, serif";
+    g.fillText("Essayez :", 540, 1140, 1000);
+    g.fillText(PAGE.replace("https://", ""), 540, 1200, 1000);
+    return c;
+  }
+  var lastUrl = null;
+  $("makeImg").addEventListener("click", function () {
+    drawCard().toBlob(function (blob) {
+      if (!blob) return;
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      lastUrl = URL.createObjectURL(blob);
+      var img = $("cardImg"); img.alt = "Image de la Semaine du Socle : " + (count() ? "jours cochés : " + count() + " sur 7" : "une invitation à essayer") + ". Adresse : " + PAGE; img.src = lastUrl; img.hidden = false;
+      var a = $("dl"); a.href = lastUrl; a.hidden = false;
+      $("makeImg").dataset.ready = "1";
+    }, "image/png");
+  });
+
+  $("send").addEventListener("click", function () {
+    var text = message(count()), url = PAGE, btn = $("send");
+    function copied() { btn.textContent = "Lien copié"; }
+    function manual() { var i = $("link"); i.focus(); i.select(); btn.textContent = "Copiez le lien ci-dessus"; }
+    if (navigator.share) {
+      navigator.share({ text: text, url: url }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + " " + url).then(copied, manual);
+    } else manual();
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

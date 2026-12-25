@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3bXUZZuh7Julc+Oso8FnMihsCyouEWoCgl5QkbKZ3VE='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>传下去：基础周 | Gr8.pub</title>
+<style>
+:root{--bg:#faf7f2;--ink:#1f2a2e;--soft:#56646a;--acc:#2f7d6d;--acc2:#e8f3f0;--card:#fff;--line:#e4ded4;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a1c;--ink:#e9eef0;--soft:#a8b4b9;--acc:#5fc4a8;--acc2:#1f3330;--card:#1c2427;--line:#33424a;--warn:#e0a458}}
+:root[data-theme=dark]{--bg:#141a1c;--ink:#e9eef0;--soft:#a8b4b9;--acc:#5fc4a8;--acc2:#1f3330;--card:#1c2427;--line:#33424a;--warn:#e0a458}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.7 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:560px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:0 0 8px}.sub{color:var(--soft);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.note{color:var(--soft);font-size:15px}.warn{border-color:var(--warn)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;margin:4px 6px 4px 0;min-height:44px}
+button.main{background:var(--acc);color:#fff;border:0}
+button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dots{display:flex;gap:8px;margin:8px 0}.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--acc)}.dot.on{background:var(--acc)}
+ol.days{list-style:none;padding:0;margin:0}ol.days li{border-top:1px solid var(--line);padding:12px 0}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dayhead b{font-size:17px}
+.timer{font:600 22px/1 system-ui,sans-serif;margin-left:6px}
+input[type=text]{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+img#cardImg{max-width:100%;border-radius:12px;border:1px solid var(--line);margin-top:8px}
+footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="note" data-langs><a lang="en" hreflang="en" href="../">English</a> · <a lang="es" hreflang="es" href="../es/">Español</a> · <a lang="fr" hreflang="fr" href="../fr/">Français</a> · <a lang="de" hreflang="de" href="../de/">Deutsch</a> · <a lang="ja" hreflang="ja" href="../ja/">日本語</a> · <b lang="zh-CN">简体中文</b> · <a lang="zh-HK" hreflang="zh-HK" href="../zh-hk/">繁體中文（香港）</a> · <a lang="zh-TW" hreflang="zh-TW" href="../zh-tw/">繁體中文（台灣）</a></p>
+<p class="note">本页由 AI 翻译，未经母语人士审校。以英文版为准。 <a lang="en" href="../">English</a></p>
+<h1>传下去：基础周</h1>
+<p class="sub">七个小动作，每天一个，不需要器材。然后给一个人留个位子。</p>
+
+<div class="card warn">
+<p><b>开始之前。</b>本页是一般信息，不是医疗建议。改变日常习惯前请先咨询医生，尤其是有心脏病、血压很高或过去一年内跌倒过的人。做平衡动作时，请在手边放一把稳固的椅子或台面。正常呼吸，绝对不要憋气。如果头晕、心跳过快、胸痛或呼吸吃力，请停止。出现以下情况请拨打急救电话（中国大陆 120，英国 999，其他地区请拨当地号码）：突然胸痛，或胸口有紧缩、压迫、灼热或类似消化不良的感觉；疼痛扩散到左臂或右臂、颈部、下颌、胃部或背部；胸痛并伴有出汗、恶心、头昏或气短；呼吸困难；嘴唇或皮肤苍白、发青或发灰；或有人昏倒。</p>
+</div>
+
+<div class="card">
+<h2>你的一周</h2>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<p id="progress" role="status" aria-live="polite"></p>
+<ol class="days" id="days"></ol>
+<p id="next" hidden><a href="../../floor/">想继续吗？打开四周基础检查（英文）</a></p>
+<p class="note">做几天都算数。没有要保持的连续记录。顺序不限，随时可以补上。</p>
+<button id="restart" type="button">开始新的一周</button>
+</div>
+
+<div class="card" id="shareCard">
+<h2>给一个人留个位子</h2>
+<p class="note">把下面这条消息和本页链接一起发出去。消息里绝不会说对方参加过。</p>
+<p id="preview" class="card" style="margin-top:10px"></p>
+<button class="main" id="send" type="button">发给一个人</button>
+<button id="makeImg" type="button">生成图片</button>
+<p><input type="text" id="link" readonly aria-label="要发送的链接"></p>
+<img id="cardImg" alt="" hidden>
+<p><a id="dl" hidden download="floor-week.png">保存图片</a></p>
+<p class="note">本页不会向任何地方发送任何内容。你的打卡记录只留在这台设备上。链接只是页面地址，不含任何与你有关的信息。图片只显示打卡天数，没有姓名。</p>
+</div>
+
+<footer>每个动作都来自 Minimum Viable Longevity（最低可行长寿）基础线：慢、暖、强、一起，另加平衡训练，英国指南要求 65 岁起进行。为 <a href="https://gr8.pub" rel="noopener noreferrer" target="_blank">Gr8.pub</a> 制作。草稿 v2，2026 年 12 月 25 日。</footer>
+</main>
+<script>
+"use strict";
+(function () {
+  var DAYS = [
+    { t: "单腿站立", d: "站直，单腿最多站一分钟，然后换腿。指尖扶着椅子或台面也可以，只站几秒也算。", timer: 60, legs: true },
+    { t: "一次靠墙静蹲", d: "背靠墙，向下滑到膝盖弯曲，舒服能撑多久就撑多久，最多两分钟。全程正常呼吸。", timer: 120 },
+    { t: "快走 11 分钟", d: "走到身体发热、稍微气喘：能说话，但唱不了歌。", timer: 0 },
+    { t: "缓慢坐立五次", d: "从稳固的椅子上慢慢站起再坐下，做五次。需要的话可以用手撑。", timer: 0 },
+    { t: "给一个人发消息", d: "问问某个人，这个月要不要一起试试散步、上课或参加某个团体。", timer: 0 },
+    { t: "再做一次单腿站", d: "和第一天一样。有什么不同吗？要不要记下来随你。", timer: 60, legs: true },
+    { t: "选定一月要坚持的一项", d: "从基础线里选一项坚持下去：靠墙静蹲、步行、每周两次力量训练，或每周一次团体活动。告诉一个人你选了哪项。", timer: 0 }
+  ];
+  var KEY = "gr8-floorweek-v1";
+  var PAGE = "https://gr8pub.github.io/earthfixer/week/zh-cn/";
+  var WALL = "全程保持呼吸，可以出声数数。不要硬撑。如果头晕、发虚或不舒服，请停止。血压很高或控制不好，或有心脏病的人，请先咨询医生。也可以改做五次坐立。";
+  function $(id) { return document.getElementById(id); }
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function blank() { return { done: [false, false, false, false, false, false, false] }; }
+  function clean(p) {
+    if (!p || typeof p !== "object" || !Array.isArray(p.done) || p.done.length !== 7) return null;
+    var s = blank(); for (var i = 0; i < 7; i++) s.done[i] = p.done[i] === true; return s;
+  }
+  var state = blank(), stored = true;
+  try { var raw = localStorage.getItem(KEY); if (raw) { var c = clean(JSON.parse(raw)); if (c) state = c; } } catch (e) { stored = false; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); stored = true; } catch (e) { stored = false; } }
+  function count() { return state.done.filter(Boolean).length; }
+
+  function message(n) {
+    if (n === 0) return "我要开始为期七天的基础周了。要不要一起试试？";
+    if (n === 7) return "我完成了七天基础周。你也想试试吗？";
+    return "我的基础周已经完成 " + n + "/7 天。要不要一起？";
+  }
+
+  var running = null;
+  function stopTimer() { if (running) { clearInterval(running.id); running.btn.textContent = running.label; running = null; } }
+  function startTimer(btn, secs, label, onDone) {
+    if (running && running.btn === btn) { stopTimer(); return; }
+    stopTimer();
+    var left = secs;
+    running = { btn: btn, label: label, id: setInterval(function () {
+      left--; btn.textContent = label + " " + left + "s";
+      if (left <= 0) { stopTimer(); btn.textContent = "完成：" + label; if (onDone) onDone(); }
+    }, 1000) };
+    btn.textContent = label + " " + left + "s";
+  }
+
+  function renderDays() {
+    var ol = $("days"); while (ol.firstChild) ol.removeChild(ol.firstChild);
+    DAYS.forEach(function (day, i) {
+      var li = el("li"), head = el("div", null, "dayhead");
+      head.appendChild(el("b", "第 " + (i + 1) + " 天：" + day.t));
+      li.appendChild(head);
+      li.appendChild(el("p", day.d, "note"));
+      if (i === 1) li.appendChild(el("p", WALL, "note"));
+      if (day.timer) {
+        var labels = day.legs ? ["左腿", "右腿"] : ["计时"];
+        labels.forEach(function (lab) {
+          var b = el("button", lab + " " + day.timer + "s"); b.type = "button";
+          b.addEventListener("click", function () { startTimer(b, day.timer, lab); });
+          li.appendChild(b);
+        });
+      }
+      var tick = el("button", state.done[i] ? "已完成" : "完成后打卡"); tick.type = "button";
+      tick.setAttribute("aria-pressed", String(state.done[i]));
+      tick.setAttribute("aria-label", "第 " + (i + 1) + " 天 " + (state.done[i] ? "已完成，点按取消" : "未完成，点按打卡"));
+      tick.addEventListener("click", function () { stopTimer(); state.done[i] = !state.done[i]; save(); renderAll(); });
+      li.appendChild(tick);
+      ol.appendChild(li);
+    });
+  }
+
+  function renderProgress() {
+    var d = $("dots"); while (d.firstChild) d.removeChild(d.firstChild);
+    state.done.forEach(function (x) { d.appendChild(el("span", null, x ? "dot on" : "dot")); });
+    var n = count();
+    $("progress").textContent = n === 7 ? "七天全部完成，太好了。现在给某个人留个位子吧。" : "已打卡 " + n + "/7 天" + (stored ? "。" : "。此浏览器无法保存，关闭页面后记录会消失。");
+  }
+
+  function renderShare() {
+    $("preview").textContent = message(count());
+    $("link").value = PAGE;
+    $("send").textContent = "发给一个人";
+    $("cardImg").hidden = true; $("dl").hidden = true;
+  }
+  function renderAll() { renderDays(); renderProgress(); renderShare(); $("next").hidden = count() !== 7; }
+
+  $("restart").addEventListener("click", function () {
+    var b = $("restart");
+    if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "再点一次清除本周记录"; setTimeout(function () { b.dataset.armed = ""; b.textContent = "开始新的一周"; }, 4000); return; }
+    b.dataset.armed = ""; b.textContent = "开始新的一周"; state = blank(); save(); renderAll();
+  });
+
+  function drawCard() {
+    var c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+    var g = c.getContext("2d");
+    g.fillStyle = "#faf7f2"; g.fillRect(0, 0, 1080, 1350);
+    g.fillStyle = "#1f2a2e"; g.font = "bold 84px Georgia, serif"; g.textAlign = "center";
+    g.fillText("我的基础周", 540, 300, 1000);
+    g.font = "44px Georgia, serif"; g.fillStyle = "#56646a";
+    g.fillText("七个小动作，不需要器材。", 540, 380, 1000);
+    for (var i = 0; i < 7; i++) {
+      var x = 540 + (i - 3) * 130, y = 640;
+      g.beginPath(); g.arc(x, y, 46, 0, Math.PI * 2);
+      g.lineWidth = 8; g.strokeStyle = "#2f7d6d"; g.stroke();
+      if (state.done[i]) { g.fillStyle = "#2f7d6d"; g.fill(); }
+      g.fillStyle = state.done[i] ? "#ffffff" : "#2f7d6d"; g.font = "bold 36px system-ui, sans-serif";
+      g.fillText(String(i + 1), x, y + 13);
+    }
+    g.fillStyle = "#1f2a2e"; g.font = "48px Georgia, serif";
+    g.fillText(count() ? count() + "/7 天。做几天都算数。" : "要不要一起试试？", 540, 840, 1000);
+    g.fillStyle = "#56646a"; g.font = "40px Georgia, serif";
+    g.fillText("来试试：", 540, 1140, 1000);
+    g.fillText(PAGE.replace("https://", ""), 540, 1200, 1000);
+    return c;
+  }
+  var lastUrl = null;
+  $("makeImg").addEventListener("click", function () {
+    drawCard().toBlob(function (blob) {
+      if (!blob) return;
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      lastUrl = URL.createObjectURL(blob);
+      var img = $("cardImg"); img.alt = "基础周图片：" + (count() ? "已打卡 " + count() + "/7 天" : "一起尝试的邀请") + "。地址：" + PAGE; img.src = lastUrl; img.hidden = false;
+      var a = $("dl"); a.href = lastUrl; a.hidden = false;
+      $("makeImg").dataset.ready = "1";
+    }, "image/png");
+  });
+
+  $("send").addEventListener("click", function () {
+    var text = message(count()), url = PAGE, btn = $("send");
+    function copied() { btn.textContent = "链接已复制"; }
+    function manual() { var i = $("link"); i.focus(); i.select(); btn.textContent = "请复制上面的链接"; }
+    if (navigator.share) {
+      navigator.share({ text: text, url: url }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + " " + url).then(copied, manual);
+    } else manual();
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

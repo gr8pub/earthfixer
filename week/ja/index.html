@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tS6YpzyUPhQ7nFB67x6XaRC7xkS2UYl/PP/zpt3lViE='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>つなげよう：フロア・ウィーク | Gr8.pub</title>
+<style>
+:root{--bg:#faf7f2;--ink:#1f2a2e;--soft:#56646a;--acc:#2f7d6d;--acc2:#e8f3f0;--card:#fff;--line:#e4ded4;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a1c;--ink:#e9eef0;--soft:#a8b4b9;--acc:#5fc4a8;--acc2:#1f3330;--card:#1c2427;--line:#33424a;--warn:#e0a458}}
+:root[data-theme=dark]{--bg:#141a1c;--ink:#e9eef0;--soft:#a8b4b9;--acc:#5fc4a8;--acc2:#1f3330;--card:#1c2427;--line:#33424a;--warn:#e0a458}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.7 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:560px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:0 0 8px}.sub{color:var(--soft);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.note{color:var(--soft);font-size:15px}.warn{border-color:var(--warn)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;margin:4px 6px 4px 0;min-height:44px}
+button.main{background:var(--acc);color:#fff;border:0}
+button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dots{display:flex;gap:8px;margin:8px 0}.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--acc)}.dot.on{background:var(--acc)}
+ol.days{list-style:none;padding:0;margin:0}ol.days li{border-top:1px solid var(--line);padding:12px 0}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dayhead b{font-size:17px}
+.timer{font:600 22px/1 system-ui,sans-serif;margin-left:6px}
+input[type=text]{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+img#cardImg{max-width:100%;border-radius:12px;border:1px solid var(--line);margin-top:8px}
+footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="note" data-langs><a lang="en" hreflang="en" href="../">English</a> · <a lang="es" hreflang="es" href="../es/">Español</a> · <a lang="fr" hreflang="fr" href="../fr/">Français</a> · <a lang="de" hreflang="de" href="../de/">Deutsch</a> · <b lang="ja">日本語</b> · <a lang="zh-CN" hreflang="zh-CN" href="../zh-cn/">简体中文</a> · <a lang="zh-HK" hreflang="zh-HK" href="../zh-hk/">繁體中文（香港）</a> · <a lang="zh-TW" hreflang="zh-TW" href="../zh-tw/">繁體中文（台灣）</a></p>
+<p class="note">AIによる翻訳で、母語話者の確認は受けていません。正式な内容は英語版です。 <a lang="en" href="../">English</a></p>
+<h1>つなげよう：フロア・ウィーク</h1>
+<p class="sub">道具いらずの小さな運動を1日1つ、7日間。最後に、誰か1人のための席をとっておきましょう。</p>
+
+<div class="card warn">
+<p><b>始める前に。</b>これは一般的な情報で、医学的な助言ではありません。生活習慣を変える前に医師に相談してください。特に、心臓の病気がある方、血圧が非常に高い方、この1年に転んだことがある方は必ず相談してください。バランス運動では、安定した椅子やカウンターを手の届く所に置いてください。自然に呼吸し、決して息を止めないでください。めまい、動悸、胸の痛み、息苦しさを感じたら中止してください。次の場合は救急車を呼んでください（日本は119、英国は999、その他の地域は現地の緊急番号）：胸の痛みが突然起きた、または締めつけ、圧迫、焼けるような感じ、胃もたれのように感じる／痛みが左右の腕、首、あご、胃、背中に広がる／胸の痛みに汗、吐き気、ふらつき、息切れを伴う／呼吸が苦しい／唇や皮膚が青白い、青い、灰色になる／誰かが意識を失った。</p>
+</div>
+
+<div class="card">
+<h2>あなたの1週間</h2>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<p id="progress" role="status" aria-live="polite"></p>
+<ol class="days" id="days"></ol>
+<p id="next" hidden><a href="../../floor/">もっと続けたい方へ：4週間のフロア・チェック（英語）</a></p>
+<p class="note">何日でも意味があります。途切れて困る連続記録はありません。順番は自由で、いつでも追いつけます。</p>
+<button id="restart" type="button">新しい週を始める</button>
+</div>
+
+<div class="card" id="shareCard">
+<h2>誰か1人のための席をとっておく</h2>
+<p class="note">下のメッセージを、このページのリンクと一緒に送りましょう。相手が参加したとは書かれません。</p>
+<p id="preview" class="card" style="margin-top:10px"></p>
+<button class="main" id="send" type="button">1人に送る</button>
+<button id="makeImg" type="button">画像を作る</button>
+<p><input type="text" id="link" readonly aria-label="送るリンク"></p>
+<img id="cardImg" alt="" hidden>
+<p><a id="dl" hidden download="floor-week.png">画像を保存</a></p>
+<p class="note">このページからは何も送信されません。チェックはこの端末にだけ残ります。リンクはページのアドレスだけで、あなたの情報は含まれません。画像にはチェックした日数が入り、名前は入りません。</p>
+</div>
+
+<footer>各運動は Minimum Viable Longevity の「フロア」（ゆっくり、あたたかく、つよく、いっしょに）に、英国の指針が65歳以上に求めるバランスを加えたものです。<a href="https://gr8.pub" rel="noopener noreferrer" target="_blank">Gr8.pub</a> のために作成。草稿 v2、2026年12月25日。</footer>
+</main>
+<script>
+"use strict";
+(function () {
+  var DAYS = [
+    { t: "片足で立つ", d: "背すじを伸ばし、片足で最長1分立ってから反対の足に替えます。椅子やカウンターに指先を添えても、数秒だけでもかまいません。", timer: 60, legs: true },
+    { t: "壁スクワットを1回", d: "壁に背をつけ、ひざが曲がるまで下がり、楽にできる長さだけ（最長2分）保ちます。その間ずっと自然に呼吸します。", timer: 120 },
+    { t: "11分の早歩き", d: "体が温まり、少し息がはずむ程度。話はできても歌えないくらいです。", timer: 0 },
+    { t: "椅子からゆっくり5回立つ", d: "安定した椅子から、ゆっくり5回立ち座りします。必要なら手を使ってください。", timer: 0 },
+    { t: "1人にメッセージを送る", d: "今月いっしょに試せる散歩、教室、グループについて、誰かに声をかけましょう。", timer: 0 },
+    { t: "もう一度片足で立つ", d: "1日目と同じです。何か気づきましたか。書き留めるかは自由です。", timer: 60, legs: true },
+    { t: "1月に続けるものを選ぶ", d: "フロアから続けるものを1つ選びます：壁スクワット、歩くこと、週2回の筋力運動、毎週のグループ。どれにしたか誰かに伝えましょう。", timer: 0 }
+  ];
+  var KEY = "gr8-floorweek-v1";
+  var PAGE = "https://gr8pub.github.io/earthfixer/week/ja/";
+  var WALL = "ずっと呼吸を続け、声に出して数えます。いきまないでください。めまい、気が遠くなる感じ、不調があれば中止します。血圧が非常に高いかコントロールできていない方、心臓の病気がある方は、先に医師に相談してください。代わりに椅子の立ち座りを5回でもかまいません。";
+  function $(id) { return document.getElementById(id); }
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function blank() { return { done: [false, false, false, false, false, false, false] }; }
+  function clean(p) {
+    if (!p || typeof p !== "object" || !Array.isArray(p.done) || p.done.length !== 7) return null;
+    var s = blank(); for (var i = 0; i < 7; i++) s.done[i] = p.done[i] === true; return s;
+  }
+  var state = blank(), stored = true;
+  try { var raw = localStorage.getItem(KEY); if (raw) { var c = clean(JSON.parse(raw)); if (c) state = c; } } catch (e) { stored = false; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); stored = true; } catch (e) { stored = false; } }
+  function count() { return state.done.filter(Boolean).length; }
+
+  function message(n) {
+    if (n === 0) return "7日間のフロア・ウィークを始めます。一緒にやりませんか。";
+    if (n === 7) return "7日間のフロア・ウィークをやりきりました。あなたもどうですか。";
+    return "フロア・ウィーク、7日中" + n + "日できました。一緒にやりませんか。";
+  }
+
+  var running = null;
+  function stopTimer() { if (running) { clearInterval(running.id); running.btn.textContent = running.label; running = null; } }
+  function startTimer(btn, secs, label, onDone) {
+    if (running && running.btn === btn) { stopTimer(); return; }
+    stopTimer();
+    var left = secs;
+    running = { btn: btn, label: label, id: setInterval(function () {
+      left--; btn.textContent = label + " " + left + "s";
+      if (left <= 0) { stopTimer(); btn.textContent = "完了：" + label; if (onDone) onDone(); }
+    }, 1000) };
+    btn.textContent = label + " " + left + "s";
+  }
+
+  function renderDays() {
+    var ol = $("days"); while (ol.firstChild) ol.removeChild(ol.firstChild);
+    DAYS.forEach(function (day, i) {
+      var li = el("li"), head = el("div", null, "dayhead");
+      head.appendChild(el("b", (i + 1) + "日目：" + day.t));
+      li.appendChild(head);
+      li.appendChild(el("p", day.d, "note"));
+      if (i === 1) li.appendChild(el("p", WALL, "note"));
+      if (day.timer) {
+        var labels = day.legs ? ["左足", "右足"] : ["タイマー"];
+        labels.forEach(function (lab) {
+          var b = el("button", lab + " " + day.timer + "s"); b.type = "button";
+          b.addEventListener("click", function () { startTimer(b, day.timer, lab); });
+          li.appendChild(b);
+        });
+      }
+      var tick = el("button", state.done[i] ? "完了" : "できたらチェック"); tick.type = "button";
+      tick.setAttribute("aria-pressed", String(state.done[i]));
+      tick.setAttribute("aria-label", (i + 1) + "日目 " + (state.done[i] ? "完了、タップで取り消し" : "未完了、タップでチェック"));
+      tick.addEventListener("click", function () { stopTimer(); state.done[i] = !state.done[i]; save(); renderAll(); });
+      li.appendChild(tick);
+      ol.appendChild(li);
+    });
+  }
+
+  function renderProgress() {
+    var d = $("dots"); while (d.firstChild) d.removeChild(d.firstChild);
+    state.done.forEach(function (x) { d.appendChild(el("span", null, x ? "dot on" : "dot")); });
+    var n = count();
+    $("progress").textContent = n === 7 ? "7日すべて達成です。では、誰かのための席をとっておきましょう。" : "7日中" + n + "日チェック済み" + (stored ? "。" : "。このブラウザは保存できないため、ページを閉じるとチェックは消えます。");
+  }
+
+  function renderShare() {
+    $("preview").textContent = message(count());
+    $("link").value = PAGE;
+    $("send").textContent = "1人に送る";
+    $("cardImg").hidden = true; $("dl").hidden = true;
+  }
+  function renderAll() { renderDays(); renderProgress(); renderShare(); $("next").hidden = count() !== 7; }
+
+  $("restart").addEventListener("click", function () {
+    var b = $("restart");
+    if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "もう一度タップするとこの週を消去します"; setTimeout(function () { b.dataset.armed = ""; b.textContent = "新しい週を始める"; }, 4000); return; }
+    b.dataset.armed = ""; b.textContent = "新しい週を始める"; state = blank(); save(); renderAll();
+  });
+
+  function drawCard() {
+    var c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+    var g = c.getContext("2d");
+    g.fillStyle = "#faf7f2"; g.fillRect(0, 0, 1080, 1350);
+    g.fillStyle = "#1f2a2e"; g.font = "bold 84px Georgia, serif"; g.textAlign = "center";
+    g.fillText("私のフロア・ウィーク", 540, 300, 1000);
+    g.font = "44px Georgia, serif"; g.fillStyle = "#56646a";
+    g.fillText("小さな運動を7つ。道具はいりません。", 540, 380, 1000);
+    for (var i = 0; i < 7; i++) {
+      var x = 540 + (i - 3) * 130, y = 640;
+      g.beginPath(); g.arc(x, y, 46, 0, Math.PI * 2);
+      g.lineWidth = 8; g.strokeStyle = "#2f7d6d"; g.stroke();
+      if (state.done[i]) { g.fillStyle = "#2f7d6d"; g.fill(); }
+      g.fillStyle = state.done[i] ? "#ffffff" : "#2f7d6d"; g.font = "bold 36px system-ui, sans-serif";
+      g.fillText(String(i + 1), x, y + 13);
+    }
+    g.fillStyle = "#1f2a2e"; g.font = "48px Georgia, serif";
+    g.fillText(count() ? "7日中" + count() + "日。何日でも意味があります。" : "一緒にやりませんか。", 540, 840, 1000);
+    g.fillStyle = "#56646a"; g.font = "40px Georgia, serif";
+    g.fillText("こちらから：", 540, 1140, 1000);
+    g.fillText(PAGE.replace("https://", ""), 540, 1200, 1000);
+    return c;
+  }
+  var lastUrl = null;
+  $("makeImg").addEventListener("click", function () {
+    drawCard().toBlob(function (blob) {
+      if (!blob) return;
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      lastUrl = URL.createObjectURL(blob);
+      var img = $("cardImg"); img.alt = "フロア・ウィークの画像：" + (count() ? "7日中" + count() + "日チェック済み" : "お誘い") + "。アドレス：" + PAGE; img.src = lastUrl; img.hidden = false;
+      var a = $("dl"); a.href = lastUrl; a.hidden = false;
+      $("makeImg").dataset.ready = "1";
+    }, "image/png");
+  });
+
+  $("send").addEventListener("click", function () {
+    var text = message(count()), url = PAGE, btn = $("send");
+    function copied() { btn.textContent = "リンクをコピーしました"; }
+    function manual() { var i = $("link"); i.focus(); i.select(); btn.textContent = "上のリンクをコピーしてください"; }
+    if (navigator.share) {
+      navigator.share({ text: text, url: url }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + " " + url).then(copied, manual);
+    } else manual();
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
