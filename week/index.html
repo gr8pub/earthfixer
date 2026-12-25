@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Va0OiklxOaPBPzP9ylC9Euak/qFkjmIKt6mfnw4Ql3s='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Pass It On: Floor Week | Gr8.pub</title>
+<style>
+:root{--bg:#faf7f2;--ink:#1f2a2e;--soft:#56646a;--acc:#2f7d6d;--acc2:#e8f3f0;--card:#fff;--line:#e4ded4;--warn:#8a4b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a1c;--ink:#e9eef0;--soft:#a8b4b9;--acc:#5fc4a8;--acc2:#1f3330;--card:#1c2427;--line:#33424a;--warn:#e0a458}}
+:root[data-theme=dark]{--bg:#141a1c;--ink:#e9eef0;--soft:#a8b4b9;--acc:#5fc4a8;--acc2:#1f3330;--card:#1c2427;--line:#33424a;--warn:#e0a458}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.5 Georgia,serif;background:var(--bg);color:var(--ink)}
+main{max-width:560px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:0 0 8px}.sub{color:var(--soft);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.note{color:var(--soft);font-size:15px}.warn{border-color:var(--warn)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;margin:4px 6px 4px 0;min-height:44px}
+button.main{background:var(--acc);color:#fff;border:0}
+button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dots{display:flex;gap:8px;margin:8px 0}.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--acc)}.dot.on{background:var(--acc)}
+ol.days{list-style:none;padding:0;margin:0}ol.days li{border-top:1px solid var(--line);padding:12px 0}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dayhead b{font-size:17px}
+.timer{font:600 22px/1 system-ui,sans-serif;margin-left:6px}
+input[type=text]{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+img#cardImg{max-width:100%;border-radius:12px;border:1px solid var(--line);margin-top:8px}
+footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Pass It On: Floor Week</h1>
+<p class="sub">Seven tiny moves, one a day, no kit. Then save a seat for one person.</p>
+
+<div class="card warn">
+<p><b>Before you start.</b> General information, not medical advice. Talk to a doctor before you change your routine, especially if you have a heart condition, very high blood pressure or have fallen in the past year. Keep a sturdy chair or counter within reach for the balance moves. Breathe normally and never hold your breath. Stop if you feel dizzy, your heart races, you get chest pain or your breathing becomes laboured. Call 999 if you get sudden pain or discomfort in your chest that does not go away (it can feel like squeezing or pressure, burning or indigestion); if pain spreads to your left or right arm, or your neck, jaw, stomach or back; or if you have chest pain and feel sweaty, sick, light-headed or short of breath.</p>
+</div>
+
+<div class="card">
+<h2>Your week</h2>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<p id="progress" role="status" aria-live="polite"></p>
+<ol class="days" id="days"></ol>
+<p id="next" hidden><a href="../floor/">Ready for more? Open the four-week Floor Check</a></p>
+<p class="note">Any number counts. There are no streaks to lose. Do the days in any order, and catch up whenever you like.</p>
+<button id="restart" type="button">Start a fresh week</button>
+</div>
+
+<div class="card" id="shareCard">
+<h2>Save a seat for one person</h2>
+<p class="note">Send the message below with a link to this page. It never says your friend took part.</p>
+<p id="preview" class="card" style="margin-top:10px"></p>
+<button class="main" id="send" type="button">Send to one person</button>
+<button id="makeImg" type="button">Make the picture</button>
+<p><input type="text" id="link" readonly aria-label="Link to send"></p>
+<img id="cardImg" alt="" hidden>
+<p><a id="dl" hidden download="floor-week.png">Save the picture</a></p>
+<p class="note">Nothing is sent anywhere by this page. Your ticks stay on this device. The link is the plain page address, with nothing about you in it. The picture has the number of days you ticked, with no name.</p>
+</div>
+
+<footer>Each move comes from the Minimum Viable Longevity Floor: Slow, Warm, Strong and Together, plus balance, which UK guidance asks for from 65. Made for <a href="https://gr8.pub" rel="noopener noreferrer" target="_blank">Gr8.pub</a>. Draft v2, 25 December 2026.</footer>
+</main>
+<script>
+"use strict";
+(function () {
+  var DAYS = [
+    { t: "Stand on one leg", d: "Stand tall on one leg for up to a minute, then swap. Fingertips on a chair or counter is fine, and so is a few seconds.", timer: 60, legs: true },
+    { t: "One wall hold", d: "Back to a wall, slide down until your knees bend, and hold as long as is comfortable, up to two minutes. Breathe normally the whole time.", timer: 120 },
+    { t: "An 11-minute brisk walk", d: "Warm and slightly breathless: you can talk, but not sing.", timer: 0 },
+    { t: "Five slow sit-to-stands", d: "From a sturdy chair, stand up and sit down five times, slowly. Use your hands if you need to.", timer: 0 },
+    { t: "Message one person", d: "Ask someone about a walk, a class or a group you could try together this month.", timer: 0 },
+    { t: "One leg again", d: "Same as day one. Notice anything? Writing it down is optional.", timer: 60, legs: true },
+    { t: "Pick your January part", d: "Choose one part of the Floor to keep going: a wall hold, a walk, two strength sessions or a weekly group. Tell one person which.", timer: 0 }
+  ];
+  var KEY = "gr8-floorweek-v1";
+  var PAGE = "https://gr8pub.github.io/earthfixer/week/";
+  var WALL = "Breathe all the way through; count aloud. Do not strain. Stop if you feel dizzy, faint or unwell. If your blood pressure is very high or not controlled, or you have a heart condition, ask a doctor first. Or do five sit-to-stands instead.";
+  function $(id) { return document.getElementById(id); }
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function blank() { return { done: [false, false, false, false, false, false, false] }; }
+  function clean(p) {
+    if (!p || typeof p !== "object" || !Array.isArray(p.done) || p.done.length !== 7) return null;
+    var s = blank(); for (var i = 0; i < 7; i++) s.done[i] = p.done[i] === true; return s;
+  }
+  var state = blank(), stored = true;
+  try { var raw = localStorage.getItem(KEY); if (raw) { var c = clean(JSON.parse(raw)); if (c) state = c; } } catch (e) { stored = false; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); stored = true; } catch (e) { stored = false; } }
+  function count() { return state.done.filter(Boolean).length; }
+
+  function message(n) {
+    if (n === 0) return "I\u2019m starting a seven-day Floor Week. Want to try it with me?";
+    if (n === 7) return "I\u2019ve finished my seven-day Floor Week. Want to try it?";
+    return "I\u2019ve done " + n + " of 7 days of my Floor Week. Want to join me?";
+  }
+
+  var running = null;
+  function stopTimer() { if (running) { clearInterval(running.id); running.btn.textContent = running.label; running = null; } }
+  function startTimer(btn, secs, label, onDone) {
+    if (running && running.btn === btn) { stopTimer(); return; }
+    stopTimer();
+    var left = secs;
+    running = { btn: btn, label: label, id: setInterval(function () {
+      left--; btn.textContent = label + " " + left + "s";
+      if (left <= 0) { stopTimer(); btn.textContent = "Done, " + label.toLowerCase(); if (onDone) onDone(); }
+    }, 1000) };
+    btn.textContent = label + " " + left + "s";
+  }
+
+  function renderDays() {
+    var ol = $("days"); while (ol.firstChild) ol.removeChild(ol.firstChild);
+    DAYS.forEach(function (day, i) {
+      var li = el("li"), head = el("div", null, "dayhead");
+      head.appendChild(el("b", "Day " + (i + 1) + ": " + day.t));
+      li.appendChild(head);
+      li.appendChild(el("p", day.d, "note"));
+      if (i === 1) li.appendChild(el("p", WALL, "note"));
+      if (day.timer) {
+        var labels = day.legs ? ["Left leg", "Right leg"] : ["Timer"];
+        labels.forEach(function (lab) {
+          var b = el("button", lab + " " + day.timer + "s"); b.type = "button";
+          b.addEventListener("click", function () { startTimer(b, day.timer, lab); });
+          li.appendChild(b);
+        });
+      }
+      var tick = el("button", state.done[i] ? "Done" : "Tick when done"); tick.type = "button";
+      tick.setAttribute("aria-pressed", String(state.done[i]));
+      tick.setAttribute("aria-label", "Day " + (i + 1) + " " + (state.done[i] ? "done, tap to untick" : "not done, tap to tick"));
+      tick.addEventListener("click", function () { state.done[i] = !state.done[i]; save(); renderAll(); });
+      li.appendChild(tick);
+      ol.appendChild(li);
+    });
+  }
+
+  function renderProgress() {
+    var d = $("dots"); while (d.firstChild) d.removeChild(d.firstChild);
+    state.done.forEach(function (x) { d.appendChild(el("span", null, x ? "dot on" : "dot")); });
+    var n = count();
+    $("progress").textContent = n === 7 ? "Seven of seven. Lovely. Now save a seat for someone." : n + " of 7 days ticked" + (stored ? "." : ". This browser is not saving, so your ticks will go when you close the page.");
+  }
+
+  function renderShare() {
+    $("preview").textContent = message(count());
+    $("link").value = PAGE;
+    $("send").textContent = "Send to one person";
+    $("cardImg").hidden = true; $("dl").hidden = true;
+  }
+  function renderAll() { renderDays(); renderProgress(); renderShare(); $("next").hidden = count() !== 7; }
+
+  $("restart").addEventListener("click", function () {
+    var b = $("restart");
+    if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Tap again to clear this week"; setTimeout(function () { b.dataset.armed = ""; b.textContent = "Start a fresh week"; }, 4000); return; }
+    b.dataset.armed = ""; b.textContent = "Start a fresh week"; state = blank(); save(); renderAll();
+  });
+
+  function drawCard() {
+    var c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+    var g = c.getContext("2d");
+    g.fillStyle = "#faf7f2"; g.fillRect(0, 0, 1080, 1350);
+    g.fillStyle = "#1f2a2e"; g.font = "bold 84px Georgia, serif"; g.textAlign = "center";
+    g.fillText("My Floor Week", 540, 300);
+    g.font = "44px Georgia, serif"; g.fillStyle = "#56646a";
+    g.fillText("Seven tiny moves. No kit.", 540, 380);
+    for (var i = 0; i < 7; i++) {
+      var x = 540 + (i - 3) * 130, y = 640;
+      g.beginPath(); g.arc(x, y, 46, 0, Math.PI * 2);
+      g.lineWidth = 8; g.strokeStyle = "#2f7d6d"; g.stroke();
+      if (state.done[i]) { g.fillStyle = "#2f7d6d"; g.fill(); }
+      g.fillStyle = state.done[i] ? "#ffffff" : "#2f7d6d"; g.font = "bold 36px system-ui, sans-serif";
+      g.fillText(String(i + 1), x, y + 13);
+    }
+    g.fillStyle = "#1f2a2e"; g.font = "48px Georgia, serif";
+    g.fillText(count() ? count() + " of 7 days. Any number counts." : "Want to try it with me?", 540, 840);
+    g.fillStyle = "#56646a"; g.font = "40px Georgia, serif";
+    g.fillText("Try it:", 540, 1140);
+    g.fillText(PAGE.replace("https://", ""), 540, 1200);
+    return c;
+  }
+  var lastUrl = null;
+  $("makeImg").addEventListener("click", function () {
+    drawCard().toBlob(function (blob) {
+      if (!blob) return;
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      lastUrl = URL.createObjectURL(blob);
+      var img = $("cardImg"); img.alt = "Floor Week picture: " + (count() ? count() + " of 7 days ticked" : "an invitation to try it") + ". Address: " + PAGE; img.src = lastUrl; img.hidden = false;
+      var a = $("dl"); a.href = lastUrl; a.hidden = false;
+      $("makeImg").dataset.ready = "1";
+    }, "image/png");
+  });
+
+  $("send").addEventListener("click", function () {
+    var text = message(count()), url = PAGE, btn = $("send");
+    function copied() { btn.textContent = "Link copied"; }
+    function manual() { var i = $("link"); i.focus(); i.select(); btn.textContent = "Copy the link above"; }
+    if (navigator.share) {
+      navigator.share({ text: text, url: url }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + " " + url).then(copied, manual);
+    } else manual();
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
