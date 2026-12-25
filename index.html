@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EarthFixer: start with your own two minutes</title>
+<meta name="claude:search" content="EarthFixer is a one-page site with a small weekly health routine, its evidence and limits, a tick list, a claim check and a wall of small fixes people plan to make.">
+<meta name="description" content="A small weekly routine for health, with its evidence and limits, and small ways to fix something around you.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#top">EarthFixer</a>
+  <nav aria-label="Sections"><a href="#floor">The Floor</a><a href="#week">My week</a><a href="#fix">Fix something</a><a href="#sources">Sources</a></nav>
+</header>
+<main id="top">
+<h1>You already stand at the basin for two minutes.</h1>
+<p class="lead">Toothbrush in hand, waiting it out. Two minutes is also the length of one wall hold, the first piece of a small weekly routine we call Minimum Viable Longevity. Fixing the earth is a big phrase. It gets easier to believe when you've fixed one small thing this week, and your own legs are a fair place to begin.</p>
+<div class="doors">
+  <a class="door" href="#floor"><h3>Look after your health</h3>Four parts, about 200 minutes a week, with what the evidence can't tell you.</a>
+  <a class="door" href="#fix"><h3>Fix something around you</h3>Check a claim, help a neighbour, mend a place. Then tell us what you'll try.</a>
+</div>
+
+<h2 id="floor">The Floor</h2>
+<p>About <span class="mins">200 minutes a week</span>. It sits below the UK guidance of at least 150 minutes of moderate activity (or 75 vigorous) on purpose, so you can start this week. Think of it as a first rung.</p>
+<p class="safety">This is general information, not medical advice, and its author isn't a clinician. Talk to your GP before starting if you have a heart, lung, joint or blood-pressure condition, have fallen in the past year, or haven't exercised for a while.</p>
+
+<div class="card"><h3>Slow: wall holds <span class="mins">35 min</span></h3>
+<p>Back to a wall, slide down until your knees bend, hold two minutes, rest one. Four holds, three days a week.</p>
+<p class="safety">Breathe normally all the way through and never hold your breath. Go only as low as is comfortable, and start shorter if two minutes is too much. Stop if you feel dizzy, your heart races, you get chest pain or your breathing becomes laboured. Call 999 if chest pain feels tight or squeezing, or spreads to your arms, neck or jaw. See your GP first if your blood pressure is very high or not yet controlled, or you have a heart condition.</p>
+<details><summary>Evidence and limits (graded moderate)</summary><p>A 2023 review of 270 randomised trials (15,827 people) found isometric training lowered resting blood pressure by 8.24/4.00 mmHg on average. Only 4 of the 24 isometric results came from wall squats. Blood pressure is a marker: heart attacks, strokes and deaths weren't measured, and results varied a lot between trials. Choosing your own depth may be gentler than what was tested.</p></details></div>
+
+<div class="card"><h3>Warm: move until slightly breathless <span class="mins">75 min</span></h3>
+<p>Brisk walking or cycling, about 11 minutes a day or 15 on five days. Break up long sitting with a few minutes on your feet.</p>
+<details><summary>Evidence and limits (graded moderate)</summary><p>A 2023 review of more than 30 million people linked about 150 minutes a week with 31% lower risk of death from all causes than being inactive, and estimated that half that dose for everyone inactive could prevent about one death in ten. These studies observe rather than test, and mostly rely on what people report. Healthier people may simply move more, so treat the figures as the most this could be worth.</p></details></div>
+
+<div class="card"><h3>Strong: two bodyweight sessions <span class="mins">30 min</span></h3>
+<p>Squats to a chair, wall or knee press-ups, lunges, step-ups. From 65, add balance moves. If you've fallen in the past year or feel unsteady, hold a chair or wall for every move, or start with a supervised class.</p>
+<details><summary>Evidence and limits</summary><p>UK guidance asks for muscle strengthening on at least two days a week. For people aged 60 and over living at home, a Cochrane review found balance and functional exercise cut the rate of falls by about a quarter (rate ratio 0.76; 39 studies, 7,920 people, high certainty). The review as a whole covered 108 trials. Its searches ran to May 2018.</p></details></div>
+
+<div class="card"><h3>Together: one group, same people <span class="mins">60 min</span></h3>
+<p>Once a week for at least eight weeks. A walking group, a choir, a gardening crew, a class: free or low cost, and one you'd miss.</p>
+<details><summary>Evidence and limits (graded weak to moderate)</summary><p>A 2010 review of 148 studies (308,849 people) found stronger social relationships went with 50% higher odds of survival over the follow-up. That shows a link, not a cause. It didn't test a weekly group, so the eight weeks and the same faces are our design.</p></details></div>
+
+<p><strong>Food is left empty on purpose.</strong> No food habit has yet passed the Floor's tests: human evidence, close to free, easy to start this week, and small enough to fit.</p>
+
+<h2 id="week">My week</h2>
+<p>Tick as you go. Your ticks stay in this browser and are never sent anywhere.</p>
+<div class="card">
+  <div class="bar" role="progressbar" aria-label="Floor met this week" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i></i></div>
+  <p id="status" aria-live="polite"></p>
+  <div id="ticks"></div>
+  <button class="ghost" id="reset" type="button">Start a new week</button>
+</div>
+
+<h2 id="fix">Fix something</h2>
+<p>Pick something small enough to finish. A few to borrow:</p>
+<ul>
+  <li><strong>Health:</strong> ask one person to walk with you on the same day each week.</li>
+  <li><strong>People:</strong> learn a neighbour's name, or check on someone who's gone quiet.</li>
+  <li><strong>Information:</strong> before you share a claim, open its source.</li>
+  <li><strong>Place:</strong> report one broken thing to your council, or mend one yourself.</li>
+</ul>
+
+<div class="card"><h3>Before you pass it on</h3>
+<label class="tick"><input type="checkbox" class="chk">I know who first said it.</label>
+<label class="tick"><input type="checkbox" class="chk">I opened the source, not just the headline.</label>
+<label class="tick"><input type="checkbox" class="chk">I can say what it doesn't show.</label>
+<label class="tick"><input type="checkbox" class="chk">I know who gains if I believe it.</label>
+<p id="verdict" aria-live="polite">Four ticks before you share.</p></div>
+
+<div class="card"><h3>What will you fix this week?</h3>
+<p>One sentence. No names, links or health details, please. A person reads each one before it appears here.</p>
+<form id="form">
+  <label for="body">My small fix</label>
+  <textarea id="body" minlength="10" maxlength="200" required></textarea>
+  <label class="hp" aria-hidden="true">Leave empty<input id="hp" tabindex="-1" autocomplete="off"></label>
+  <div class="row"><label for="area" class="hp">Area</label><select id="area"><option value="health">Health</option><option value="people">People</option><option value="information">Information</option><option value="place">Place</option></select><button type="submit">Send it</button></div>
+  <p id="sent" aria-live="polite"></p>
+</form></div>
+<h3>What others plan to fix</h3>
+<ul class="wall" id="wall"><li>Loading...</li></ul>
+
+<h2 id="sources">Sources</h2>
+<ul>
+  <li><a href="https://www.gov.uk/government/publications/physical-activity-guidelines-uk-chief-medical-officers-report/uk-chief-medical-officers-physical-activity-guidelines">UK Chief Medical Officers' physical activity guidelines</a> (updated 10 July 2026)</li>
+  <li><a href="https://bjsm.bmj.com/content/57/20/1317">Isometric exercise and blood pressure, Br J Sports Med 2023</a></li>
+  <li><a href="https://bjsm.bmj.com/content/57/15/979">Physical activity dose and mortality, Br J Sports Med 2023</a></li>
+  <li><a href="https://www.cochrane.org/evidence/CD012424">Exercise for preventing falls, Cochrane 2019</a></li>
+  <li><a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316">Social relationships and mortality, PLoS Medicine 2010</a></li>
+  <li><a href="https://www.nhs.uk/conditions/heart-attack/">NHS: heart attack symptoms</a></li>
+</ul>
+<p>The grades are the author's own judgement.</p>
+</main>
+<footer>
+  <p><strong>Who runs this.</strong> Minimum Viable Longevity is by Gareth Wong, who is not a clinician. EarthFixer sells nothing, carries no adverts and has no affiliate links. His household works on other ideas about social activity and wellbeing, so has an interest in people joining groups. He also makes a fermented chilli oil, which isn't on sale.</p>
+  <p><strong>Privacy.</strong> No cookies or analytics. Your weekly ticks stay in your browser. If you send a small fix, its words, area and time are stored in a database in the EU (Supabase) and may be shown publicly after review. The companies hosting the page and database may log technical data such as your IP address.</p>
+  <p id="contact"></p>
+</footer>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
