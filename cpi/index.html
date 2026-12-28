@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-sOrvpw+R7VfInjne2wLNvkW24rH8Ikp0LTPMe2pScpc=' 'sha256-VCTFGRcFx3Es+CqF1eJ7YLt/coQoAcTpe+5uaJ1QeRA='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Where does your country stand? CPI 2025 explorer | StS Forensics</title>
+<style>
+:root{--ink:#14181f;--soft:#4a5261;--bg:#ffffff;--panel:#f3f5f8;--line:#c9ced8;--accent:#0b4f8a;--bar:#2f6f9f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,header,footer{max-width:56rem;margin:0 auto;padding:0 1rem}
+header{padding-top:1.5rem}
+.brand{color:var(--accent);font-weight:700;margin:0}
+h1{font-size:1.7rem;line-height:1.25;margin:.3rem 0 .6rem}
+h2{font-size:1.3rem;margin:2.2rem 0 .6rem}
+h3{font-size:1.1rem;margin:0 0 .4rem}
+a{color:var(--accent)}
+.banner{border:2px solid var(--ink);background:#fff6d6;padding:.8rem 1rem;border-radius:.4rem;font-weight:600;margin:1rem 0}
+label{display:block;font-weight:600;margin:.5rem 0 .2rem}
+input,select,button{font:inherit;color:var(--ink);background:#fff;border:1px solid #6b7383;border-radius:.3rem;padding:.45rem .6rem;max-width:100%}
+input,select{width:100%}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #c25100;outline-offset:2px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:1rem;margin:1rem 0}
+.score{font-size:3rem;font-weight:700;line-height:1.1}
+.score small{font-size:1.1rem;font-weight:400;color:var(--soft)}
+dl{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:.35rem .9rem;margin:.8rem 0}
+dt{font-weight:600}
+dd{margin:0}
+.track{position:relative;height:1.4rem;background:#fff;border:1px solid var(--ink);margin:1.6rem 0 .3rem}
+.fill{height:100%;background:var(--bar)}
+.mark{position:absolute;top:-.45rem;bottom:-.45rem;width:0;border-left:3px solid var(--ink)}
+.mark.region{border-left-style:dotted;border-left-width:4px}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft)}
+.key{font-size:.9rem;color:var(--soft);margin:.3rem 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .35rem;text-align:left;vertical-align:top}
+th button{border:0;background:none;padding:0;font-weight:700;text-align:left}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1rem}
+.cards .card{margin:0}
+.cards p{margin:.4rem 0}
+.src{font-size:.9rem;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:2.5rem;padding-bottom:2rem;font-size:.92rem;color:var(--soft)}
+.sr{position:absolute;left:-999rem}
+@media (max-width:36rem){
+ body{font-size:16px}
+ dl{grid-template-columns:1fr;gap:0}
+ dd{margin-bottom:.5rem}
+ .wide{display:none}
+ .cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<p class="brand">StS Forensics</p>
+<h1>Where does your country stand on the Corruption Perceptions Index (CPI) 2025?</h1>
+<p class="banner">The CPI measures perceived corruption in the public sector, from expert and business surveys. It does not measure private-sector corruption, tax evasion, or what happens in any single case.</p>
+<p>Scores run from 0 to 100. A higher score means experts and business people see less corruption in the public sector. A lower score means they see more. The global average is 42.</p>
+</header>
+<main>
+<noscript><p class="banner">This page needs JavaScript to show the data. The official results are on the Transparency International website.</p></noscript>
+
+<section aria-labelledby="h-pick">
+<h2 id="h-pick">Pick a country or territory</h2>
+<div class="pick">
+<div><label for="type">Type a name, then press Enter</label>
+<input id="type" list="names" autocomplete="off" placeholder="For example: Estonia"><datalist id="names"></datalist></div>
+<div><label for="drop">Or choose from the list</label><select id="drop"></select></div>
+</div>
+<p id="msg" role="status"></p>
+<div id="result" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-cmp">
+<h2 id="h-cmp">Compare up to three</h2>
+<div class="pick">
+<div><label for="c1">First</label><select id="c1"></select></div>
+<div><label for="c2">Second</label><select id="c2"></select></div>
+<div><label for="c3">Third</label><select id="c3"></select></div>
+</div>
+<div id="cmp" class="scroll" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-q">
+<h2 id="h-q">Four questions to ask about any country</h2>
+<p>A score cannot answer these. Nothing you think or note here is stored or sent.</p>
+<ol>
+<li>Who can look?</li>
+<li>Can they compel evidence?</li>
+<li>Is the record complete?</li>
+<li>Who sees what they find?</li>
+</ol>
+</section>
+
+<section aria-labelledby="h-cases">
+<h2 id="h-cases">Four histories</h2>
+<p>These show what happened and when. They do not prove what moved any score.</p>
+<div class="cards" id="cases"></div>
+</section>
+
+<section aria-labelledby="h-all">
+<h2 id="h-all">All countries and territories</h2>
+<p>Sorted by name. Select a column heading to sort another way.</p>
+<div class="scroll"><table id="all">
+<caption class="sr">Corruption Perceptions Index 2025 results</caption>
+<thead><tr>
+<th scope="col" aria-sort="ascending"><button type="button" data-k="name">Country</button></th>
+<th scope="col" class="wide"><button type="button" data-k="region">Region</button></th>
+<th scope="col"><button type="button" data-k="score">Score</button></th>
+<th scope="col"><button type="button" data-k="rank">Rank</button></th>
+<th scope="col"><button type="button" data-k="change">Since 2012</button></th>
+<th scope="col">Official page</th>
+</tr></thead><tbody></tbody></table></div>
+</section>
+</main>
+<footer>
+<h2>Source, licence and dates</h2>
+<p>Source: Transparency International. <a data-ext href="https://www.transparency.org/en/cpi/2025">Corruption Perceptions Index 2025</a> (2026) by Transparency International is licensed under <a data-ext href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><a data-ext href="https://images.transparencycdn.org/images/CPI2025_Results.xlsx">Official results, on the Transparency International website</a>. <a data-ext href="https://www.transparency.org/en/copyright-enquiries">Transparency International's reuse terms</a>.</p>
+<p>What this page changes: it shows a selection of columns, uses the country names from Transparency International's website, and calculates the change since 2012 and the gaps from the averages. Averages are Transparency International's published figures, rounded.</p>
+<p>Data published by Transparency International on 10 February 2026. Page built 28 December 2026. StS Forensics is not affiliated with or endorsed by Transparency International.</p>
+<p>No tracking, no cookies, no analytics. What you type stays on this page.</p>
+</footer>
+<script type="application/json" id="data">{"global_average":42,"regions":{"AME":{"name":"Americas","avg":42},"AP":{"name":"Asia Pacific","avg":45},"ECA":{"name":"Eastern Europe and Central Asia","avg":34},"MENA":{"name":"Middle East and North Africa","avg":39},"SSA":{"name":"Sub-Saharan Africa","avg":32},"WE/EU":{"name":"Western Europe and European Union","avg":64}},"countries":[{"name":"Afghanistan","dataset":"Afghanistan","iso":"AFG","region":"AP","score":16,"rank":169,"tied":2,"se":"4.23","sources":5,"lo":9,"hi":23,"s2012":8,"alias":[],"url":"https://www.transparency.org/en/countries/afghanistan"},{"name":"Albania","dataset":"Albania","iso":"ALB","region":"ECA","score":39,"rank":91,"tied":4,"se":"2.41","sources":7,"lo":35,"hi":43,"s2012":33,"alias":[],"url":"https://www.transparency.org/en/countries/albania"},{"name":"Algeria","dataset":"Algeria","iso":"DZA","region":"MENA","score":34,"rank":109,"tied":6,"se":"2.32","sources":8,"lo":30,"hi":38,"s2012":34,"alias":[],"url":"https://www.transparency.org/en/countries/algeria"},{"name":"Angola","dataset":"Angola","iso":"AGO","region":"SSA","score":32,"rank":120,"tied":3,"se":"2.53","sources":8,"lo":28,"hi":36,"s2012":22,"alias":[],"url":"https://www.transparency.org/en/countries/angola"},{"name":"Argentina","dataset":"Argentina","iso":"ARG","region":"AME","score":36,"rank":104,"tied":2,"se":"2.18","sources":8,"lo":32,"hi":40,"s2012":35,"alias":[],"url":"https://www.transparency.org/en/countries/argentina"},{"name":"Armenia","dataset":"Armenia","iso":"ARM","region":"ECA","score":46,"rank":65,"tied":4,"se":"2.30","sources":6,"lo":42,"hi":50,"s2012":34,"alias":[],"url":"https://www.transparency.org/en/countries/armenia"},{"name":"Australia","dataset":"Australia","iso":"AUS","region":"AP","score":76,"rank":12,"tied":3,"se":"1.43","sources":9,"lo":74,"hi":78,"s2012":85,"alias":[],"url":"https://www.transparency.org/en/countries/australia"},{"name":"Austria","dataset":"Austria","iso":"AUT","region":"WE/EU","score":69,"rank":21,"tied":2,"se":"1.25","sources":8,"lo":67,"hi":71,"s2012":69,"alias":[],"url":"https://www.transparency.org/en/countries/austria"},{"name":"Azerbaijan","dataset":"Azerbaijan","iso":"AZE","region":"ECA","score":30,"rank":130,"tied":4,"se":"6.55","sources":7,"lo":19,"hi":41,"s2012":27,"alias":[],"url":"https://www.transparency.org/en/countries/azerbaijan"},{"name":"Bahamas","dataset":"Bahamas","iso":"BHS","region":"AME","score":64,"rank":29,"tied":1,"se":"6.56","sources":3,"lo":53,"hi":75,"s2012":71,"alias":[],"url":"https://www.transparency.org/en/countries/bahamas"},{"name":"Bahrain","dataset":"Bahrain","iso":"BHR","region":"MENA","score":50,"rank":56,"tied":3,"se":"6.22","sources":7,"lo":40,"hi":60,"s2012":51,"alias":[],"url":"https://www.transparency.org/en/countries/bahrain"},{"name":"Bangladesh","dataset":"Bangladesh","iso":"BGD","region":"AP","score":24,"rank":150,"tied":2,"se":"1.50","sources":8,"lo":22,"hi":26,"s2012":26,"alias":[],"url":"https://www.transparency.org/en/countries/bangladesh"},{"name":"Barbados","dataset":"Barbados","iso":"BRB","region":"AME","score":68,"rank":24,"tied":2,"se":"3.12","sources":3,"lo":63,"hi":73,"s2012":76,"alias":[],"url":"https://www.transparency.org/en/countries/barbados"},{"name":"Belarus","dataset":"Belarus","iso":"BLR","region":"ECA","score":31,"rank":124,"tied":5,"se":"3.49","sources":7,"lo":25,"hi":37,"s2012":31,"alias":[],"url":"https://www.transparency.org/en/countries/belarus"},{"name":"Belgium","dataset":"Belgium","iso":"BEL","region":"WE/EU","score":69,"rank":21,"tied":2,"se":"1.41","sources":8,"lo":67,"hi":71,"s2012":75,"alias":[],"url":"https://www.transparency.org/en/countries/belgium"},{"name":"Belize","dataset":"Belize","iso":"BLZ","region":"AME","score":36,"rank":104,"tied":2,"se":"1.92","sources":3,"lo":33,"hi":39,"s2012":null,"alias":[],"url":"https://www.transparency.org/en/countries/belize"},{"name":"Benin","dataset":"Benin","iso":"BEN","region":"SSA","score":45,"rank":70,"tied":2,"se":"3.40","sources":6,"lo":39,"hi":51,"s2012":36,"alias":[],"url":"https://www.transparency.org/en/countries/benin"},{"name":"Bhutan","dataset":"Bhutan","iso":"BTN","region":"AP","score":71,"rank":18,"tied":1,"se":"2.06","sources":4,"lo":68,"hi":74,"s2012":63,"alias":[],"url":"https://www.transparency.org/en/countries/bhutan"},{"name":"Bolivia","dataset":"Bolivia","iso":"BOL","region":"AME","score":28,"rank":136,"tied":4,"se":"3.00","sources":7,"lo":23,"hi":33,"s2012":34,"alias":[],"url":"https://www.transparency.org/en/countries/bolivia"},{"name":"Bosnia and Herzegovina","dataset":"Bosnia and Herzegovina","iso":"BIH","region":"ECA","score":34,"rank":109,"tied":6,"se":"2.60","sources":7,"lo":30,"hi":38,"s2012":42,"alias":[],"url":"https://www.transparency.org/en/countries/bosnia-and-herzegovina"},{"name":"Botswana","dataset":"Botswana","iso":"BWA","region":"SSA","score":58,"rank":41,"tied":3,"se":"1.99","sources":9,"lo":55,"hi":61,"s2012":65,"alias":[],"url":"https://www.transparency.org/en/countries/botswana"},{"name":"Brazil","dataset":"Brazil","iso":"BRA","region":"AME","score":35,"rank":107,"tied":1,"se":"2.76","sources":8,"lo":30,"hi":40,"s2012":43,"alias":[],"url":"https://www.transparency.org/en/countries/brazil"},{"name":"Brunei Darussalam","dataset":"Brunei Darussalam","iso":"BRN","region":"AP","score":63,"rank":31,"tied":3,"se":"5.63","sources":3,"lo":54,"hi":72,"s2012":55,"alias":["Brunei"],"url":"https://www.transparency.org/en/countries/brunei"},{"name":"Bulgaria","dataset":"Bulgaria","iso":"BGR","region":"WE/EU","score":40,"rank":84,"tied":6,"se":"1.96","sources":9,"lo":37,"hi":43,"s2012":41,"alias":[],"url":"https://www.transparency.org/en/countries/bulgaria"},{"name":"Burkina Faso","dataset":"Burkina Faso","iso":"BFA","region":"SSA","score":40,"rank":84,"tied":6,"se":"2.49","sources":7,"lo":36,"hi":44,"s2012":38,"alias":[],"url":"https://www.transparency.org/en/countries/burkina-faso"},{"name":"Burundi","dataset":"Burundi","iso":"BDI","region":"SSA","score":17,"rank":167,"tied":1,"se":"3.39","sources":5,"lo":11,"hi":23,"s2012":19,"alias":[],"url":"https://www.transparency.org/en/countries/burundi"},{"name":"Cabo Verde","dataset":"Cabo Verde","iso":"CPV","region":"SSA","score":62,"rank":35,"tied":1,"se":"4.23","sources":5,"lo":55,"hi":69,"s2012":60,"alias":["Cape Verde"],"url":"https://www.transparency.org/en/countries/cape-verde"},{"name":"Cambodia","dataset":"Cambodia","iso":"KHM","region":"AP","score":20,"rank":163,"tied":2,"se":"3.04","sources":7,"lo":15,"hi":25,"s2012":22,"alias":[],"url":"https://www.transparency.org/en/countries/cambodia"},{"name":"Cameroon","dataset":"Cameroon","iso":"CMR","region":"SSA","score":26,"rank":142,"tied":5,"se":"1.69","sources":9,"lo":23,"hi":29,"s2012":26,"alias":[],"url":"https://www.transparency.org/en/countries/cameroon"},{"name":"Canada","dataset":"Canada","iso":"CAN","region":"AME","score":75,"rank":16,"tied":0,"se":"1.96","sources":8,"lo":72,"hi":78,"s2012":84,"alias":[],"url":"https://www.transparency.org/en/countries/canada"},{"name":"Central African Republic","dataset":"Central African Republic","iso":"CAF","region":"SSA","score":24,"rank":150,"tied":2,"se":"2.09","sources":5,"lo":21,"hi":27,"s2012":26,"alias":[],"url":"https://www.transparency.org/en/countries/central-african-republic"},{"name":"Chad","dataset":"Chad","iso":"TCD","region":"SSA","score":22,"rank":157,"tied":3,"se":"3.63","sources":6,"lo":16,"hi":28,"s2012":19,"alias":[],"url":"https://www.transparency.org/en/countries/chad"},{"name":"Chile","dataset":"Chile","iso":"CHL","region":"AME","score":63,"rank":31,"tied":3,"se":"2.33","sources":8,"lo":59,"hi":67,"s2012":72,"alias":[],"url":"https://www.transparency.org/en/countries/chile"},{"name":"China","dataset":"China","iso":"CHN","region":"AP","score":43,"rank":76,"tied":3,"se":"1.30","sources":8,"lo":41,"hi":45,"s2012":39,"alias":[],"url":"https://www.transparency.org/en/countries/china"},{"name":"Colombia","dataset":"Colombia","iso":"COL","region":"AME","score":37,"rank":99,"tied":4,"se":"2.22","sources":8,"lo":33,"hi":41,"s2012":36,"alias":[],"url":"https://www.transparency.org/en/countries/colombia"},{"name":"Comoros","dataset":"Comoros","iso":"COM","region":"SSA","score":20,"rank":163,"tied":2,"se":"8.21","sources":4,"lo":7,"hi":33,"s2012":28,"alias":[],"url":"https://www.transparency.org/en/countries/comoros"},{"name":"Congo","dataset":"Congo","iso":"COG","region":"SSA","score":23,"rank":153,"tied":3,"se":"1.69","sources":8,"lo":20,"hi":26,"s2012":26,"alias":["Republic of the Congo","Congo Brazzaville"],"url":"https://www.transparency.org/en/countries/republic-of-the-congo"},{"name":"Costa Rica","dataset":"Costa Rica","iso":"CRI","region":"AME","score":56,"rank":46,"tied":2,"se":"2.83","sources":7,"lo":51,"hi":61,"s2012":54,"alias":[],"url":"https://www.transparency.org/en/countries/costa-rica"},{"name":"Croatia","dataset":"Croatia","iso":"HRV","region":"WE/EU","score":47,"rank":63,"tied":1,"se":"1.83","sources":9,"lo":44,"hi":50,"s2012":46,"alias":[],"url":"https://www.transparency.org/en/countries/croatia"},{"name":"Cuba","dataset":"Cuba","iso":"CUB","region":"AME","score":40,"rank":84,"tied":6,"se":"2.62","sources":5,"lo":36,"hi":44,"s2012":48,"alias":[],"url":"https://www.transparency.org/en/countries/cuba"},{"name":"Cyprus","dataset":"Cyprus","iso":"CYP","region":"WE/EU","score":55,"rank":49,"tied":2,"se":"2.24","sources":6,"lo":51,"hi":59,"s2012":66,"alias":[],"url":"https://www.transparency.org/en/countries/cyprus"},{"name":"Czech Republic","dataset":"Czechia","iso":"CZE","region":"WE/EU","score":59,"rank":39,"tied":1,"se":"0.87","sources":10,"lo":58,"hi":60,"s2012":49,"alias":["Czechia"],"url":"https://www.transparency.org/en/countries/czech-republic"},{"name":"Côte d’Ivoire","dataset":"Cote d'Ivoire","iso":"CIV","region":"SSA","score":43,"rank":76,"tied":3,"se":"2.78","sources":9,"lo":38,"hi":48,"s2012":29,"alias":["Ivory Coast","Cote d'Ivoire"],"url":"https://www.transparency.org/en/countries/cote-divoire"},{"name":"Democratic Republic of the Congo","dataset":"Democratic Republic of the Congo","iso":"COD","region":"SSA","score":20,"rank":163,"tied":2,"se":"1.21","sources":9,"lo":18,"hi":22,"s2012":21,"alias":["DRC","Congo Kinshasa"],"url":"https://www.transparency.org/en/countries/democratic-republic-of-the-congo"},{"name":"Denmark","dataset":"Denmark","iso":"DNK","region":"WE/EU","score":89,"rank":1,"tied":0,"se":"1.88","sources":8,"lo":86,"hi":92,"s2012":90,"alias":[],"url":"https://www.transparency.org/en/countries/denmark"},{"name":"Djibouti","dataset":"Djibouti","iso":"DJI","region":"SSA","score":31,"rank":124,"tied":5,"se":"1.95","sources":5,"lo":28,"hi":34,"s2012":36,"alias":[],"url":"https://www.transparency.org/en/countries/djibouti"},{"name":"Dominica","dataset":"Dominica","iso":"DMA","region":"AME","score":60,"rank":37,"tied":1,"se":"1.75","sources":3,"lo":57,"hi":63,"s2012":58,"alias":[],"url":"https://www.transparency.org/en/countries/dominica"},{"name":"Dominican Republic","dataset":"Dominican Republic","iso":"DOM","region":"AME","score":37,"rank":99,"tied":4,"se":"2.93","sources":7,"lo":32,"hi":42,"s2012":32,"alias":[],"url":"https://www.transparency.org/en/countries/dominican-republic"},{"name":"Ecuador","dataset":"Ecuador","iso":"ECU","region":"AME","score":33,"rank":116,"tied":3,"se":"1.87","sources":7,"lo":30,"hi":36,"s2012":32,"alias":[],"url":"https://www.transparency.org/en/countries/ecuador"},{"name":"Egypt","dataset":"Egypt","iso":"EGY","region":"MENA","score":30,"rank":130,"tied":4,"se":"3.27","sources":8,"lo":25,"hi":35,"s2012":32,"alias":[],"url":"https://www.transparency.org/en/countries/egypt"},{"name":"El Salvador","dataset":"El Salvador","iso":"SLV","region":"AME","score":32,"rank":120,"tied":3,"se":"1.48","sources":7,"lo":30,"hi":34,"s2012":38,"alias":[],"url":"https://www.transparency.org/en/countries/el-salvador"},{"name":"Equatorial Guinea","dataset":"Equatorial Guinea","iso":"GNQ","region":"SSA","score":15,"rank":172,"tied":2,"se":"2.46","sources":5,"lo":11,"hi":19,"s2012":20,"alias":[],"url":"https://www.transparency.org/en/countries/equatorial-guinea"},{"name":"Eritrea","dataset":"Eritrea","iso":"ERI","region":"SSA","score":13,"rank":177,"tied":2,"se":"5.35","sources":5,"lo":4,"hi":22,"s2012":25,"alias":[],"url":"https://www.transparency.org/en/countries/eritrea"},{"name":"Estonia","dataset":"Estonia","iso":"EST","region":"WE/EU","score":76,"rank":12,"tied":3,"se":"1.07","sources":10,"lo":74,"hi":78,"s2012":64,"alias":[],"url":"https://www.transparency.org/en/countries/estonia"},{"name":"Eswatini","dataset":"Eswatini","iso":"SWZ","region":"SSA","score":23,"rank":153,"tied":3,"se":"4.66","sources":5,"lo":15,"hi":31,"s2012":37,"alias":["Swaziland"],"url":"https://www.transparency.org/en/countries/eswatini"},{"name":"Ethiopia","dataset":"Ethiopia","iso":"ETH","region":"SSA","score":38,"rank":96,"tied":2,"se":"1.36","sources":8,"lo":36,"hi":40,"s2012":33,"alias":[],"url":"https://www.transparency.org/en/countries/ethiopia"},{"name":"Fiji","dataset":"Fiji","iso":"FJI","region":"AP","score":55,"rank":49,"tied":2,"se":"2.02","sources":3,"lo":52,"hi":58,"s2012":null,"alias":[],"url":"https://www.transparency.org/en/countries/fiji"},{"name":"Finland","dataset":"Finland","iso":"FIN","region":"WE/EU","score":88,"rank":2,"tied":0,"se":"1.81","sources":8,"lo":85,"hi":91,"s2012":90,"alias":[],"url":"https://www.transparency.org/en/countries/finland"},{"name":"France","dataset":"France","iso":"FRA","region":"WE/EU","score":66,"rank":27,"tied":0,"se":"1.83","sources":8,"lo":63,"hi":69,"s2012":71,"alias":[],"url":"https://www.transparency.org/en/countries/france"},{"name":"Gabon","dataset":"Gabon","iso":"GAB","region":"SSA","score":29,"rank":135,"tied":0,"se":"1.30","sources":8,"lo":27,"hi":31,"s2012":35,"alias":[],"url":"https://www.transparency.org/en/countries/gabon"},{"name":"Gambia","dataset":"Gambia","iso":"GMB","region":"SSA","score":37,"rank":99,"tied":4,"se":"2.50","sources":8,"lo":33,"hi":41,"s2012":34,"alias":[],"url":"https://www.transparency.org/en/countries/gambia"},{"name":"Georgia","dataset":"Georgia","iso":"GEO","region":"ECA","score":50,"rank":56,"tied":3,"se":"4.31","sources":6,"lo":43,"hi":57,"s2012":52,"alias":[],"url":"https://www.transparency.org/en/countries/georgia"},{"name":"Germany","dataset":"Germany","iso":"DEU","region":"WE/EU","score":77,"rank":10,"tied":1,"se":"1.85","sources":8,"lo":74,"hi":80,"s2012":79,"alias":[],"url":"https://www.transparency.org/en/countries/germany"},{"name":"Ghana","dataset":"Ghana","iso":"GHA","region":"SSA","score":43,"rank":76,"tied":3,"se":"1.54","sources":10,"lo":40,"hi":46,"s2012":45,"alias":[],"url":"https://www.transparency.org/en/countries/ghana"},{"name":"Greece","dataset":"Greece","iso":"GRC","region":"WE/EU","score":50,"rank":56,"tied":3,"se":"1.65","sources":8,"lo":47,"hi":53,"s2012":36,"alias":[],"url":"https://www.transparency.org/en/countries/greece"},{"name":"Grenada","dataset":"Grenada","iso":"GRD","region":"AME","score":56,"rank":46,"tied":2,"se":"4.88","sources":3,"lo":48,"hi":64,"s2012":null,"alias":[],"url":"https://www.transparency.org/en/countries/grenada"},{"name":"Guatemala","dataset":"Guatemala","iso":"GTM","region":"AME","score":26,"rank":142,"tied":5,"se":"1.13","sources":7,"lo":24,"hi":28,"s2012":33,"alias":[],"url":"https://www.transparency.org/en/countries/guatemala"},{"name":"Guinea","dataset":"Guinea","iso":"GIN","region":"SSA","score":26,"rank":142,"tied":5,"se":"1.60","sources":7,"lo":23,"hi":29,"s2012":24,"alias":[],"url":"https://www.transparency.org/en/countries/guinea"},{"name":"Guinea-Bissau","dataset":"Guinea Bissau","iso":"GNB","region":"SSA","score":21,"rank":161,"tied":1,"se":"4.30","sources":6,"lo":14,"hi":28,"s2012":25,"alias":["Guinea Bissau"],"url":"https://www.transparency.org/en/countries/guinea-bissau"},{"name":"Guyana","dataset":"Guyana","iso":"GUY","region":"AME","score":40,"rank":84,"tied":6,"se":"1.80","sources":5,"lo":37,"hi":43,"s2012":28,"alias":[],"url":"https://www.transparency.org/en/countries/guyana"},{"name":"Haiti","dataset":"Haiti","iso":"HTI","region":"AME","score":16,"rank":169,"tied":2,"se":"2.17","sources":6,"lo":12,"hi":20,"s2012":19,"alias":[],"url":"https://www.transparency.org/en/countries/haiti"},{"name":"Honduras","dataset":"Honduras","iso":"HND","region":"AME","score":22,"rank":157,"tied":3,"se":"0.87","sources":8,"lo":21,"hi":23,"s2012":28,"alias":[],"url":"https://www.transparency.org/en/countries/honduras"},{"name":"Hong Kong","dataset":"Hong Kong","iso":"HKG","region":"AP","score":76,"rank":12,"tied":3,"se":"2.42","sources":8,"lo":72,"hi":80,"s2012":77,"alias":[],"url":"https://www.transparency.org/en/countries/hong-kong"},{"name":"Hungary","dataset":"Hungary","iso":"HUN","region":"WE/EU","score":40,"rank":84,"tied":6,"se":"0.87","sources":10,"lo":39,"hi":41,"s2012":55,"alias":[],"url":"https://www.transparency.org/en/countries/hungary"},{"name":"Iceland","dataset":"Iceland","iso":"ISL","region":"WE/EU","score":77,"rank":10,"tied":1,"se":"3.96","sources":5,"lo":71,"hi":83,"s2012":82,"alias":[],"url":"https://www.transparency.org/en/countries/iceland"},{"name":"India","dataset":"India","iso":"IND","region":"AP","score":39,"rank":91,"tied":4,"se":"1.45","sources":9,"lo":37,"hi":41,"s2012":36,"alias":[],"url":"https://www.transparency.org/en/countries/india"},{"name":"Indonesia","dataset":"Indonesia","iso":"IDN","region":"AP","score":34,"rank":109,"tied":6,"se":"2.34","sources":9,"lo":30,"hi":38,"s2012":32,"alias":[],"url":"https://www.transparency.org/en/countries/indonesia"},{"name":"Iran","dataset":"Iran","iso":"IRN","region":"MENA","score":23,"rank":153,"tied":3,"se":"2.02","sources":7,"lo":20,"hi":26,"s2012":28,"alias":[],"url":"https://www.transparency.org/en/countries/iran"},{"name":"Iraq","dataset":"Iraq","iso":"IRQ","region":"MENA","score":28,"rank":136,"tied":4,"se":"5.21","sources":6,"lo":19,"hi":37,"s2012":18,"alias":[],"url":"https://www.transparency.org/en/countries/iraq"},{"name":"Ireland","dataset":"Ireland","iso":"IRL","region":"WE/EU","score":76,"rank":12,"tied":3,"se":"1.28","sources":8,"lo":74,"hi":78,"s2012":69,"alias":[],"url":"https://www.transparency.org/en/countries/ireland"},{"name":"Israel","dataset":"Israel","iso":"ISR","region":"MENA","score":62,"rank":35,"tied":1,"se":"2.60","sources":5,"lo":58,"hi":66,"s2012":60,"alias":[],"url":"https://www.transparency.org/en/countries/israel"},{"name":"Italy","dataset":"Italy","iso":"ITA","region":"WE/EU","score":53,"rank":52,"tied":1,"se":"1.75","sources":8,"lo":50,"hi":56,"s2012":42,"alias":[],"url":"https://www.transparency.org/en/countries/italy"},{"name":"Jamaica","dataset":"Jamaica","iso":"JAM","region":"AME","score":44,"rank":73,"tied":2,"se":"3.61","sources":6,"lo":38,"hi":50,"s2012":38,"alias":[],"url":"https://www.transparency.org/en/countries/jamaica"},{"name":"Japan","dataset":"Japan","iso":"JPN","region":"AP","score":71,"rank":18,"tied":1,"se":"2.49","sources":9,"lo":67,"hi":75,"s2012":74,"alias":[],"url":"https://www.transparency.org/en/countries/japan"},{"name":"Jordan","dataset":"Jordan","iso":"JOR","region":"MENA","score":50,"rank":56,"tied":3,"se":"3.24","sources":8,"lo":45,"hi":55,"s2012":48,"alias":[],"url":"https://www.transparency.org/en/countries/jordan"},{"name":"Kazakhstan","dataset":"Kazakhstan","iso":"KAZ","region":"ECA","score":38,"rank":96,"tied":2,"se":"3.53","sources":9,"lo":32,"hi":44,"s2012":28,"alias":[],"url":"https://www.transparency.org/en/countries/kazakhstan"},{"name":"Kenya","dataset":"Kenya","iso":"KEN","region":"SSA","score":30,"rank":130,"tied":4,"se":"1.73","sources":10,"lo":27,"hi":33,"s2012":27,"alias":[],"url":"https://www.transparency.org/en/countries/kenya"},{"name":"Kosovo","dataset":"Kosovo","iso":"KSV","region":"ECA","score":43,"rank":76,"tied":3,"se":"2.23","sources":7,"lo":39,"hi":47,"s2012":34,"alias":[],"url":"https://www.transparency.org/en/countries/kosovo"},{"name":"Kuwait","dataset":"Kuwait","iso":"KWT","region":"MENA","score":46,"rank":65,"tied":4,"se":"2.09","sources":8,"lo":43,"hi":49,"s2012":44,"alias":[],"url":"https://www.transparency.org/en/countries/kuwait"},{"name":"Kyrgyzstan","dataset":"Kyrgyzstan","iso":"KGZ","region":"ECA","score":26,"rank":142,"tied":5,"se":"2.09","sources":7,"lo":23,"hi":29,"s2012":24,"alias":[],"url":"https://www.transparency.org/en/countries/kyrgyzstan"},{"name":"Laos","dataset":"Laos","iso":"LAO","region":"AP","score":34,"rank":109,"tied":6,"se":"5.12","sources":5,"lo":26,"hi":42,"s2012":21,"alias":[],"url":"https://www.transparency.org/en/countries/laos"},{"name":"Latvia","dataset":"Latvia","iso":"LVA","region":"WE/EU","score":60,"rank":37,"tied":1,"se":"2.11","sources":10,"lo":57,"hi":63,"s2012":49,"alias":[],"url":"https://www.transparency.org/en/countries/latvia"},{"name":"Lebanon","dataset":"Lebanon","iso":"LBN","region":"MENA","score":23,"rank":153,"tied":3,"se":"1.69","sources":6,"lo":20,"hi":26,"s2012":30,"alias":[],"url":"https://www.transparency.org/en/countries/lebanon"},{"name":"Lesotho","dataset":"Lesotho","iso":"LSO","region":"SSA","score":37,"rank":99,"tied":4,"se":"4.31","sources":6,"lo":30,"hi":44,"s2012":45,"alias":[],"url":"https://www.transparency.org/en/countries/lesotho"},{"name":"Liberia","dataset":"Liberia","iso":"LBR","region":"SSA","score":28,"rank":136,"tied":4,"se":"2.16","sources":8,"lo":24,"hi":32,"s2012":41,"alias":[],"url":"https://www.transparency.org/en/countries/liberia"},{"name":"Libya","dataset":"Libya","iso":"LBY","region":"MENA","score":13,"rank":177,"tied":2,"se":"2.64","sources":6,"lo":9,"hi":17,"s2012":21,"alias":[],"url":"https://www.transparency.org/en/countries/libya"},{"name":"Lithuania","dataset":"Lithuania","iso":"LTU","region":"WE/EU","score":65,"rank":28,"tied":0,"se":"1.61","sources":10,"lo":62,"hi":68,"s2012":54,"alias":[],"url":"https://www.transparency.org/en/countries/lithuania"},{"name":"Luxembourg","dataset":"Luxembourg","iso":"LUX","region":"WE/EU","score":78,"rank":8,"tied":1,"se":"2.19","sources":7,"lo":74,"hi":82,"s2012":80,"alias":[],"url":"https://www.transparency.org/en/countries/luxembourg"},{"name":"Madagascar","dataset":"Madagascar","iso":"MDG","region":"SSA","score":25,"rank":148,"tied":1,"se":"1.45","sources":7,"lo":23,"hi":27,"s2012":32,"alias":[],"url":"https://www.transparency.org/en/countries/madagascar"},{"name":"Malawi","dataset":"Malawi","iso":"MWI","region":"SSA","score":34,"rank":109,"tied":6,"se":"1.54","sources":9,"lo":31,"hi":37,"s2012":37,"alias":[],"url":"https://www.transparency.org/en/countries/malawi"},{"name":"Malaysia","dataset":"Malaysia","iso":"MYS","region":"AP","score":52,"rank":54,"tied":1,"se":"1.29","sources":9,"lo":50,"hi":54,"s2012":49,"alias":[],"url":"https://www.transparency.org/en/countries/malaysia"},{"name":"Maldives","dataset":"Maldives","iso":"MDV","region":"AP","score":39,"rank":91,"tied":4,"se":"3.73","sources":3,"lo":33,"hi":45,"s2012":null,"alias":[],"url":"https://www.transparency.org/en/countries/maldives"},{"name":"Mali","dataset":"Mali","iso":"MLI","region":"SSA","score":28,"rank":136,"tied":4,"se":"2.15","sources":8,"lo":24,"hi":32,"s2012":34,"alias":[],"url":"https://www.transparency.org/en/countries/mali"},{"name":"Malta","dataset":"Malta","iso":"MLT","region":"WE/EU","score":49,"rank":60,"tied":0,"se":"3.25","sources":6,"lo":44,"hi":54,"s2012":57,"alias":[],"url":"https://www.transparency.org/en/countries/malta"},{"name":"Mauritania","dataset":"Mauritania","iso":"MRT","region":"SSA","score":30,"rank":130,"tied":4,"se":"2.36","sources":6,"lo":26,"hi":34,"s2012":31,"alias":[],"url":"https://www.transparency.org/en/countries/mauritania"},{"name":"Mauritius","dataset":"Mauritius","iso":"MUS","region":"SSA","score":48,"rank":61,"tied":1,"se":"1.51","sources":7,"lo":46,"hi":50,"s2012":57,"alias":[],"url":"https://www.transparency.org/en/countries/mauritius"},{"name":"Mexico","dataset":"Mexico","iso":"MEX","region":"AME","score":27,"rank":141,"tied":0,"se":"1.49","sources":8,"lo":25,"hi":29,"s2012":34,"alias":[],"url":"https://www.transparency.org/en/countries/mexico"},{"name":"Moldova","dataset":"Moldova","iso":"MDA","region":"ECA","score":42,"rank":80,"tied":0,"se":"1.76","sources":7,"lo":39,"hi":45,"s2012":36,"alias":[],"url":"https://www.transparency.org/en/countries/moldova"},{"name":"Mongolia","dataset":"Mongolia","iso":"MNG","region":"AP","score":31,"rank":124,"tied":5,"se":"1.02","sources":8,"lo":29,"hi":33,"s2012":36,"alias":[],"url":"https://www.transparency.org/en/countries/mongolia"},{"name":"Montenegro","dataset":"Montenegro","iso":"MNE","region":"ECA","score":46,"rank":65,"tied":4,"se":"2.95","sources":5,"lo":41,"hi":51,"s2012":41,"alias":[],"url":"https://www.transparency.org/en/countries/montenegro"},{"name":"Morocco","dataset":"Morocco","iso":"MAR","region":"MENA","score":39,"rank":91,"tied":4,"se":"1.85","sources":8,"lo":36,"hi":42,"s2012":37,"alias":[],"url":"https://www.transparency.org/en/countries/morocco"},{"name":"Mozambique","dataset":"Mozambique","iso":"MOZ","region":"SSA","score":21,"rank":161,"tied":1,"se":"1.80","sources":9,"lo":18,"hi":24,"s2012":31,"alias":[],"url":"https://www.transparency.org/en/countries/mozambique"},{"name":"Myanmar","dataset":"Myanmar","iso":"MMR","region":"AP","score":16,"rank":169,"tied":2,"se":"1.92","sources":7,"lo":13,"hi":19,"s2012":15,"alias":["Burma"],"url":"https://www.transparency.org/en/countries/myanmar"},{"name":"Namibia","dataset":"Namibia","iso":"NAM","region":"SSA","score":46,"rank":65,"tied":4,"se":"2.02","sources":9,"lo":43,"hi":49,"s2012":48,"alias":[],"url":"https://www.transparency.org/en/countries/namibia"},{"name":"Nepal","dataset":"Nepal","iso":"NPL","region":"AP","score":34,"rank":109,"tied":6,"se":"0.92","sources":6,"lo":32,"hi":36,"s2012":27,"alias":[],"url":"https://www.transparency.org/en/countries/nepal"},{"name":"Netherlands","dataset":"Netherlands","iso":"NLD","region":"WE/EU","score":78,"rank":8,"tied":1,"se":"2.40","sources":8,"lo":74,"hi":82,"s2012":84,"alias":["Holland"],"url":"https://www.transparency.org/en/countries/netherlands"},{"name":"New Zealand","dataset":"New Zealand","iso":"NZL","region":"AP","score":81,"rank":4,"tied":1,"se":"2.04","sources":8,"lo":78,"hi":84,"s2012":90,"alias":[],"url":"https://www.transparency.org/en/countries/new-zealand"},{"name":"Nicaragua","dataset":"Nicaragua","iso":"NIC","region":"AME","score":14,"rank":175,"tied":1,"se":"1.47","sources":7,"lo":12,"hi":16,"s2012":29,"alias":[],"url":"https://www.transparency.org/en/countries/nicaragua"},{"name":"Niger","dataset":"Niger","iso":"NER","region":"SSA","score":31,"rank":124,"tied":5,"se":"1.95","sources":7,"lo":28,"hi":34,"s2012":33,"alias":[],"url":"https://www.transparency.org/en/countries/niger"},{"name":"Nigeria","dataset":"Nigeria","iso":"NGA","region":"SSA","score":26,"rank":142,"tied":5,"se":"1.47","sources":10,"lo":24,"hi":28,"s2012":27,"alias":[],"url":"https://www.transparency.org/en/countries/nigeria"},{"name":"North Korea","dataset":"Korea, North","iso":"PRK","region":"AP","score":15,"rank":172,"tied":2,"se":"4.13","sources":4,"lo":8,"hi":22,"s2012":8,"alias":["Korea, North","DPRK"],"url":"https://www.transparency.org/en/countries/north-korea"},{"name":"North Macedonia","dataset":"North Macedonia","iso":"MKD","region":"ECA","score":40,"rank":84,"tied":6,"se":"2.42","sources":7,"lo":36,"hi":44,"s2012":43,"alias":["Macedonia"],"url":"https://www.transparency.org/en/countries/north-macedonia"},{"name":"Norway","dataset":"Norway","iso":"NOR","region":"WE/EU","score":81,"rank":4,"tied":1,"se":"1.62","sources":8,"lo":78,"hi":84,"s2012":85,"alias":[],"url":"https://www.transparency.org/en/countries/norway"},{"name":"Oman","dataset":"Oman","iso":"OMN","region":"MENA","score":52,"rank":54,"tied":1,"se":"5.54","sources":7,"lo":43,"hi":61,"s2012":47,"alias":[],"url":"https://www.transparency.org/en/countries/oman"},{"name":"Pakistan","dataset":"Pakistan","iso":"PAK","region":"AP","score":28,"rank":136,"tied":4,"se":"1.73","sources":8,"lo":25,"hi":31,"s2012":27,"alias":[],"url":"https://www.transparency.org/en/countries/pakistan"},{"name":"Panama","dataset":"Panama","iso":"PAN","region":"AME","score":33,"rank":116,"tied":3,"se":"1.52","sources":7,"lo":31,"hi":35,"s2012":38,"alias":[],"url":"https://www.transparency.org/en/countries/panama"},{"name":"Papua New Guinea","dataset":"Papua New Guinea","iso":"PNG","region":"AP","score":26,"rank":142,"tied":5,"se":"2.52","sources":6,"lo":22,"hi":30,"s2012":25,"alias":[],"url":"https://www.transparency.org/en/countries/papua-new-guinea"},{"name":"Paraguay","dataset":"Paraguay","iso":"PRY","region":"AME","score":24,"rank":150,"tied":2,"se":"2.29","sources":7,"lo":20,"hi":28,"s2012":25,"alias":[],"url":"https://www.transparency.org/en/countries/paraguay"},{"name":"Peru","dataset":"Peru","iso":"PER","region":"AME","score":30,"rank":130,"tied":4,"se":"2.19","sources":8,"lo":26,"hi":34,"s2012":38,"alias":[],"url":"https://www.transparency.org/en/countries/peru"},{"name":"Philippines","dataset":"Philippines","iso":"PHL","region":"AP","score":32,"rank":120,"tied":3,"se":"2.14","sources":9,"lo":28,"hi":36,"s2012":34,"alias":[],"url":"https://www.transparency.org/en/countries/philippines"},{"name":"Poland","dataset":"Poland","iso":"POL","region":"WE/EU","score":53,"rank":52,"tied":1,"se":"2.03","sources":10,"lo":50,"hi":56,"s2012":58,"alias":[],"url":"https://www.transparency.org/en/countries/poland"},{"name":"Portugal","dataset":"Portugal","iso":"PRT","region":"WE/EU","score":56,"rank":46,"tied":2,"se":"2.27","sources":8,"lo":52,"hi":60,"s2012":63,"alias":[],"url":"https://www.transparency.org/en/countries/portugal"},{"name":"Qatar","dataset":"Qatar","iso":"QAT","region":"MENA","score":58,"rank":41,"tied":3,"se":"3.37","sources":8,"lo":52,"hi":64,"s2012":68,"alias":[],"url":"https://www.transparency.org/en/countries/qatar"},{"name":"Romania","dataset":"Romania","iso":"ROU","region":"WE/EU","score":45,"rank":70,"tied":2,"se":"1.37","sources":9,"lo":43,"hi":47,"s2012":44,"alias":[],"url":"https://www.transparency.org/en/countries/romania"},{"name":"Russia","dataset":"Russia","iso":"RUS","region":"ECA","score":22,"rank":157,"tied":3,"se":"1.48","sources":7,"lo":20,"hi":24,"s2012":28,"alias":[],"url":"https://www.transparency.org/en/countries/russia"},{"name":"Rwanda","dataset":"Rwanda","iso":"RWA","region":"SSA","score":58,"rank":41,"tied":3,"se":"2.78","sources":7,"lo":53,"hi":63,"s2012":53,"alias":[],"url":"https://www.transparency.org/en/countries/rwanda"},{"name":"Saint Lucia","dataset":"Saint Lucia","iso":"LCA","region":"AME","score":59,"rank":39,"tied":1,"se":"7.92","sources":3,"lo":46,"hi":72,"s2012":71,"alias":[],"url":"https://www.transparency.org/en/countries/saint-lucia"},{"name":"Saint Vincent and the Grenadines","dataset":"Saint Vincent and the Grenadines","iso":"VCT","region":"AME","score":63,"rank":31,"tied":3,"se":"1.95","sources":3,"lo":60,"hi":66,"s2012":62,"alias":[],"url":"https://www.transparency.org/en/countries/saint-vincent-and-the-grenadines"},{"name":"Sao Tome and Principe","dataset":"Sao Tome and Principe","iso":"STP","region":"SSA","score":45,"rank":70,"tied":2,"se":"5.38","sources":4,"lo":36,"hi":54,"s2012":42,"alias":[],"url":"https://www.transparency.org/en/countries/sao-tome-and-principe"},{"name":"Saudi Arabia","dataset":"Saudi Arabia","iso":"SAU","region":"MENA","score":57,"rank":45,"tied":0,"se":"3.84","sources":7,"lo":51,"hi":63,"s2012":44,"alias":[],"url":"https://www.transparency.org/en/countries/saudi-arabia"},{"name":"Senegal","dataset":"Senegal","iso":"SEN","region":"SSA","score":46,"rank":65,"tied":4,"se":"1.17","sources":9,"lo":44,"hi":48,"s2012":36,"alias":[],"url":"https://www.transparency.org/en/countries/senegal"},{"name":"Serbia","dataset":"Serbia","iso":"SRB","region":"ECA","score":33,"rank":116,"tied":3,"se":"2.01","sources":7,"lo":30,"hi":36,"s2012":39,"alias":[],"url":"https://www.transparency.org/en/countries/serbia"},{"name":"Seychelles","dataset":"Seychelles","iso":"SYC","region":"SSA","score":68,"rank":24,"tied":2,"se":"2.35","sources":4,"lo":64,"hi":72,"s2012":52,"alias":[],"url":"https://www.transparency.org/en/countries/seychelles"},{"name":"Sierra Leone","dataset":"Sierra Leone","iso":"SLE","region":"SSA","score":34,"rank":109,"tied":6,"se":"2.01","sources":8,"lo":31,"hi":37,"s2012":31,"alias":[],"url":"https://www.transparency.org/en/countries/sierra-leone"},{"name":"Singapore","dataset":"Singapore","iso":"SGP","region":"AP","score":84,"rank":3,"tied":0,"se":"1.52","sources":9,"lo":82,"hi":86,"s2012":87,"alias":[],"url":"https://www.transparency.org/en/countries/singapore"},{"name":"Slovakia","dataset":"Slovakia","iso":"SVK","region":"WE/EU","score":48,"rank":61,"tied":1,"se":"2.82","sources":9,"lo":43,"hi":53,"s2012":46,"alias":[],"url":"https://www.transparency.org/en/countries/slovakia"},{"name":"Slovenia","dataset":"Slovenia","iso":"SVN","region":"WE/EU","score":58,"rank":41,"tied":3,"se":"1.74","sources":10,"lo":55,"hi":61,"s2012":61,"alias":[],"url":"https://www.transparency.org/en/countries/slovenia"},{"name":"Solomon Islands","dataset":"Solomon Islands","iso":"SLB","region":"AP","score":44,"rank":73,"tied":2,"se":"6.89","sources":3,"lo":33,"hi":55,"s2012":null,"alias":[],"url":"https://www.transparency.org/en/countries/solomon-islands"},{"name":"Somalia","dataset":"Somalia","iso":"SOM","region":"SSA","score":9,"rank":181,"tied":1,"se":"2.26","sources":6,"lo":5,"hi":13,"s2012":8,"alias":[],"url":"https://www.transparency.org/en/countries/somalia"},{"name":"South Africa","dataset":"South Africa","iso":"ZAF","region":"SSA","score":41,"rank":81,"tied":2,"se":"2.39","sources":9,"lo":37,"hi":45,"s2012":43,"alias":[],"url":"https://www.transparency.org/en/countries/south-africa"},{"name":"South Korea","dataset":"Korea, South","iso":"KOR","region":"AP","score":63,"rank":31,"tied":3,"se":"1.52","sources":9,"lo":61,"hi":65,"s2012":56,"alias":["Korea, South","Republic of Korea"],"url":"https://www.transparency.org/en/countries/south-korea"},{"name":"South Sudan","dataset":"South Sudan","iso":"SSD","region":"SSA","score":9,"rank":181,"tied":1,"se":"2.56","sources":5,"lo":5,"hi":13,"s2012":null,"alias":[],"url":"https://www.transparency.org/en/countries/south-sudan"},{"name":"Spain","dataset":"Spain","iso":"ESP","region":"WE/EU","score":55,"rank":49,"tied":2,"se":"2.54","sources":8,"lo":51,"hi":59,"s2012":65,"alias":[],"url":"https://www.transparency.org/en/countries/spain"},{"name":"Sri Lanka","dataset":"Sri Lanka","iso":"LKA","region":"AP","score":35,"rank":107,"tied":1,"se":"1.22","sources":8,"lo":33,"hi":37,"s2012":40,"alias":[],"url":"https://www.transparency.org/en/countries/sri-lanka"},{"name":"Sudan","dataset":"Sudan","iso":"SDN","region":"SSA","score":14,"rank":175,"tied":1,"se":"1.94","sources":8,"lo":11,"hi":17,"s2012":13,"alias":[],"url":"https://www.transparency.org/en/countries/sudan"},{"name":"Suriname","dataset":"Suriname","iso":"SUR","region":"AME","score":38,"rank":96,"tied":2,"se":"5.28","sources":5,"lo":29,"hi":47,"s2012":37,"alias":[],"url":"https://www.transparency.org/en/countries/suriname"},{"name":"Sweden","dataset":"Sweden","iso":"SWE","region":"WE/EU","score":80,"rank":6,"tied":1,"se":"2.53","sources":8,"lo":76,"hi":84,"s2012":88,"alias":[],"url":"https://www.transparency.org/en/countries/sweden"},{"name":"Switzerland","dataset":"Switzerland","iso":"CHE","region":"WE/EU","score":80,"rank":6,"tied":1,"se":"2.19","sources":7,"lo":76,"hi":84,"s2012":86,"alias":[],"url":"https://www.transparency.org/en/countries/switzerland"},{"name":"Syria","dataset":"Syria","iso":"SYR","region":"MENA","score":15,"rank":172,"tied":2,"se":"2.52","sources":5,"lo":11,"hi":19,"s2012":26,"alias":[],"url":"https://www.transparency.org/en/countries/syria"},{"name":"Taiwan","dataset":"Taiwan","iso":"TWN","region":"AP","score":68,"rank":24,"tied":2,"se":"1.71","sources":8,"lo":65,"hi":71,"s2012":61,"alias":[],"url":"https://www.transparency.org/en/countries/taiwan"},{"name":"Tajikistan","dataset":"Tajikistan","iso":"TJK","region":"ECA","score":19,"rank":166,"tied":0,"se":"1.78","sources":5,"lo":16,"hi":22,"s2012":22,"alias":[],"url":"https://www.transparency.org/en/countries/tajikistan"},{"name":"Tanzania","dataset":"Tanzania","iso":"TZA","region":"SSA","score":40,"rank":84,"tied":6,"se":"1.84","sources":9,"lo":37,"hi":43,"s2012":35,"alias":[],"url":"https://www.transparency.org/en/countries/tanzania"},{"name":"Thailand","dataset":"Thailand","iso":"THA","region":"AP","score":33,"rank":116,"tied":3,"se":"1.00","sources":9,"lo":31,"hi":35,"s2012":37,"alias":[],"url":"https://www.transparency.org/en/countries/thailand"},{"name":"Timor-Leste","dataset":"Timor-Leste","iso":"TLS","region":"AP","score":44,"rank":73,"tied":2,"se":"5.13","sources":4,"lo":36,"hi":52,"s2012":33,"alias":["East Timor"],"url":"https://www.transparency.org/en/countries/timor-leste"},{"name":"Togo","dataset":"Togo","iso":"TGO","region":"SSA","score":32,"rank":120,"tied":3,"se":"1.47","sources":7,"lo":30,"hi":34,"s2012":30,"alias":[],"url":"https://www.transparency.org/en/countries/togo"},{"name":"Trinidad and Tobago","dataset":"Trinidad and Tobago","iso":"TTO","region":"AME","score":41,"rank":81,"tied":2,"se":"4.44","sources":6,"lo":34,"hi":48,"s2012":39,"alias":[],"url":"https://www.transparency.org/en/countries/trinidad-and-tobago"},{"name":"Tunisia","dataset":"Tunisia","iso":"TUN","region":"MENA","score":39,"rank":91,"tied":4,"se":"1.32","sources":8,"lo":37,"hi":41,"s2012":41,"alias":[],"url":"https://www.transparency.org/en/countries/tunisia"},{"name":"Turkmenistan","dataset":"Turkmenistan","iso":"TKM","region":"ECA","score":17,"rank":167,"tied":1,"se":"0.81","sources":5,"lo":16,"hi":18,"s2012":17,"alias":[],"url":"https://www.transparency.org/en/countries/turkmenistan"},{"name":"Türkiye","dataset":"Turkey","iso":"TUR","region":"ECA","score":31,"rank":124,"tied":5,"se":"2.04","sources":8,"lo":28,"hi":34,"s2012":49,"alias":["Turkey"],"url":"https://www.transparency.org/en/countries/turkey"},{"name":"Uganda","dataset":"Uganda","iso":"UGA","region":"SSA","score":25,"rank":148,"tied":1,"se":"1.22","sources":8,"lo":23,"hi":27,"s2012":29,"alias":[],"url":"https://www.transparency.org/en/countries/uganda"},{"name":"Ukraine","dataset":"Ukraine","iso":"UKR","region":"ECA","score":36,"rank":104,"tied":2,"se":"2.40","sources":8,"lo":32,"hi":40,"s2012":26,"alias":[],"url":"https://www.transparency.org/en/countries/ukraine"},{"name":"United Arab Emirates","dataset":"United Arab Emirates","iso":"ARE","region":"MENA","score":69,"rank":21,"tied":2,"se":"2.25","sources":8,"lo":65,"hi":73,"s2012":68,"alias":["UAE"],"url":"https://www.transparency.org/en/countries/united-arab-emirates"},{"name":"United Kingdom","dataset":"United Kingdom","iso":"GBR","region":"WE/EU","score":70,"rank":20,"tied":0,"se":"1.58","sources":8,"lo":67,"hi":73,"s2012":74,"alias":["UK","Britain","Great Britain"],"url":"https://www.transparency.org/en/countries/united-kingdom"},{"name":"United States of America","dataset":"United States of America","iso":"USA","region":"AME","score":64,"rank":29,"tied":1,"se":"2.64","sources":9,"lo":60,"hi":68,"s2012":73,"alias":["United States","USA","US","America"],"url":"https://www.transparency.org/en/countries/united-states"},{"name":"Uruguay","dataset":"Uruguay","iso":"URY","region":"AME","score":73,"rank":17,"tied":0,"se":"1.32","sources":7,"lo":71,"hi":75,"s2012":72,"alias":[],"url":"https://www.transparency.org/en/countries/uruguay"},{"name":"Uzbekistan","dataset":"Uzbekistan","iso":"UZB","region":"ECA","score":31,"rank":124,"tied":5,"se":"2.73","sources":8,"lo":27,"hi":35,"s2012":17,"alias":[],"url":"https://www.transparency.org/en/countries/uzbekistan"},{"name":"Vanuatu","dataset":"Vanuatu","iso":"VUT","region":"AP","score":47,"rank":63,"tied":1,"se":"4.27","sources":3,"lo":40,"hi":54,"s2012":null,"alias":[],"url":"https://www.transparency.org/en/countries/vanuatu"},{"name":"Venezuela","dataset":"Venezuela","iso":"VEN","region":"AME","score":10,"rank":180,"tied":0,"se":"1.01","sources":8,"lo":8,"hi":12,"s2012":19,"alias":[],"url":"https://www.transparency.org/en/countries/venezuela"},{"name":"Vietnam","dataset":"Vietnam","iso":"VNM","region":"AP","score":41,"rank":81,"tied":2,"se":"1.72","sources":8,"lo":38,"hi":44,"s2012":31,"alias":[],"url":"https://www.transparency.org/en/countries/vietnam"},{"name":"Yemen","dataset":"Yemen","iso":"YEM","region":"MENA","score":13,"rank":177,"tied":2,"se":"1.83","sources":7,"lo":10,"hi":16,"s2012":23,"alias":[],"url":"https://www.transparency.org/en/countries/yemen"},{"name":"Zambia","dataset":"Zambia","iso":"ZMB","region":"SSA","score":37,"rank":99,"tied":4,"se":"1.36","sources":9,"lo":35,"hi":39,"s2012":37,"alias":[],"url":"https://www.transparency.org/en/countries/zambia"},{"name":"Zimbabwe","dataset":"Zimbabwe","iso":"ZWE","region":"SSA","score":22,"rank":157,"tied":3,"se":"0.74","sources":9,"lo":21,"hi":23,"s2012":20,"alias":[],"url":"https://www.transparency.org/en/countries/zimbabwe"}],"cases":[{"iso":"HKG","title":"Hong Kong: an independent commission, 1974","text":["By the agency's own account, paying “tea money” to get public services was widely accepted as a fact of life in the 1960s and 70s.","In June 1973 a chief police superintendent under investigation left Hong Kong. A judge led an inquiry, and in February 1974 the Independent Commission Against Corruption was set up, separate from the police and the rest of the civil service."],"account":"This history is told by the agency about itself.","sources":[["ICAC: brief history","https://www.icac.org.hk/en/about/history/"],["ICAC: the case that led to it","https://www.icac.org.hk/icac/landmarkcase/godber/eng/index.html"]]},{"iso":"SGP","title":"Singapore: a bureau in 1952, moved in 1959","text":["In October 1951 a consignment of opium was hijacked at Punggol Beach. Three police detectives were among the robbers.","The Corrupt Practices Investigation Bureau began in September 1952 and had 13 officers by October. In 1959 it moved to the Ministry of Home Affairs, and the government set out to make it a body devoted to investigating corruption."],"account":"This history is told by the agency about itself.","sources":[["CPIB: our heritage","https://www.cpib.gov.sg/who-we-are/our-heritage/"]]},{"iso":"KOR","title":"South Korea: gradual gains and a graft law","text":["The Improper Solicitation and Graft Act became law in March 2015 and came into force in 2016.","In the 2016 index Korea scored 53 and ranked 52nd. A government news site reports that its rank then rose six years running, to 31st in the 2022 index. The timing alone does not show the law caused it."],"account":"Ranks from different years cover different numbers of countries.","sources":[["Text of the Act (Korea Legislation Research Institute)","https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=41954"],["Korea.net, 1 February 2023","https://www.korea.net/NewsFocus/Society/view?articleId=228249"]]},{"iso":"GEO","title":"Georgia: early gains, then a stall","text":["A Transparency International blog of February 2019 says reforms begun after late 2003 brought real improvements in public services, education and police, including less bribery.","It also says reforms were unsuccessful or absent in other areas, including the courts, that concentrated power left weak accountability at the top, and that progress stalled. The score was 58 in the 2018 index."],"account":"Transparency International's account, written in 2019.","sources":[["Transparency International blog, 14 February 2019","https://www.transparency.org/en/blog/from-concentrated-power-to-state-capture-georgias-backsliding-anti-corruption-reforms"],["Transparency International: Georgia today","https://www.transparency.org/en/countries/georgia"]]}]}</script>
+<script>
+"use strict";
+// Set to false to link only to the Transparency International home page.
+var DEEP_LINKS = false;
+function safe(u){ return !DEEP_LINKS && /transparency(cdn)?\.org/.test(u) ? "https://www.transparency.org/en" : u; }
+var D = JSON.parse(document.getElementById("data").textContent);
+var C = D.countries, AVG = D.global_average, REG = D.regions, byIso = {};
+C.forEach(function(c){ byIso[c.iso] = c; });
+function el(tag, text, attrs){
+  var e = document.createElement(tag), k;
+  if (text !== null && text !== undefined) e.textContent = text;
+  for (k in (attrs || {})) e.setAttribute(k, attrs[k]);
+  return e;
+}
+function ext(url, text){
+  return el("a", text, {href: safe(url), target: "_blank", rel: "noopener noreferrer"});
+}
+function tiUrl(c){ return DEEP_LINKS ? c.url : "https://www.transparency.org/en"; }
+function signed(n){ return n > 0 ? "+" + n : String(n); }
+function rankText(c){
+  return c.rank + " of " + C.length + (c.tied ? " (shared with " + c.tied + " other" + (c.tied > 1 ? "s" : "") + ")" : "");
+}
+function changeText(c){
+  if (c.s2012 === null) return "Not available: no 2012 score";
+  var d = c.score - c.s2012;
+  if (d === 0) return "No change (2012: " + c.s2012 + ")";
+  return signed(d) + (Math.abs(d) === 1 ? " point" : " points") + " (2012: " + c.s2012 + ")";
+}
+function against(score, avg, label){
+  var d = score - avg;
+  if (d === 0) return "Level with the " + label + " of " + avg;
+  return Math.abs(d) + " point" + (Math.abs(d) > 1 ? "s " : " ") + (d > 0 ? "higher" : "lower") + " than the " + label + " of " + avg;
+}
+function bar(c){
+  var r = REG[c.region], wrap = el("div");
+  var t = el("div", null, {"class": "track", role: "img", "aria-label":
+    c.name + " scores " + c.score + " out of 100. Global average " + AVG + ". " + r.name + " average " + r.avg + "."});
+  var f = el("div", null, {"class": "fill"}); f.style.width = c.score + "%"; t.appendChild(f);
+  var g = el("div", null, {"class": "mark"}); g.style.left = AVG + "%"; t.appendChild(g);
+  var m = el("div", null, {"class": "mark region"}); m.style.left = r.avg + "%"; t.appendChild(m);
+  wrap.appendChild(t);
+  var s = el("div", null, {"class": "scale"});
+  s.appendChild(el("span", "0 lower score")); s.appendChild(el("span", "higher score 100"));
+  wrap.appendChild(s);
+  wrap.appendChild(el("p", "Filled bar: " + c.name + " (" + c.score + "). Solid line: global average (" + AVG + "). Dotted line: regional average (" + r.avg + ").", {"class": "key"}));
+  return wrap;
+}
+function row(dl, k, v){ dl.appendChild(el("dt", k)); dl.appendChild(el("dd", v)); }
+function show(iso){
+  var box = document.getElementById("result"); box.textContent = "";
+  var c = byIso[iso]; if (!c) return;
+  var r = REG[c.region], card = el("div", null, {"class": "card"});
+  card.appendChild(el("h3", c.name));
+  var sc = el("div", String(c.score), {"class": "score"});
+  sc.appendChild(el("small", " out of 100")); card.appendChild(sc);
+  var dl = el("dl");
+  row(dl, "Rank", rankText(c));
+  row(dl, "Range allowing for error", c.lo + " to " + c.hi);
+  row(dl, "Change since 2012", changeText(c));
+  row(dl, "Against the world", against(c.score, AVG, "global average"));
+  row(dl, "Region", r.name);
+  row(dl, "Against its region", against(c.score, r.avg, "regional average"));
+  card.appendChild(dl);
+  card.appendChild(bar(c));
+  card.appendChild(el("p", "Small differences and small changes can fall within the margin of error.", {"class": "key"}));
+  var p = el("p");
+  p.appendChild(ext(tiUrl(c), DEEP_LINKS ? "Official Transparency International page for " + c.name : "Transparency International website (look up " + c.name + " there)"));
+  card.appendChild(p);
+  box.appendChild(card);
+}
+function fill(sel){
+  sel.appendChild(el("option", "Choose a country", {value: ""}));
+  C.forEach(function(c){ sel.appendChild(el("option", c.name, {value: c.iso})); });
+}
+function norm(s){
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u2019/g, "'").toLowerCase().trim();
+}
+var drop = document.getElementById("drop"), type = document.getElementById("type"), msg = document.getElementById("msg");
+fill(drop);
+var list = document.getElementById("names");
+C.forEach(function(c){
+  list.appendChild(el("option", null, {value: c.name}));
+  c.alias.forEach(function(a){ list.appendChild(el("option", null, {value: a})); });
+});
+function names(c){ return [c.name].concat(c.alias).map(norm); }
+function find(q, final){
+  q = norm(q); if (!q) { msg.textContent = ""; return; }
+  var exact = C.filter(function(c){ return names(c).indexOf(q) > -1; });
+  var starts = C.filter(function(c){ return names(c).some(function(n){ return n.indexOf(q) === 0; }); });
+  var has = C.filter(function(c){ return names(c).some(function(n){ return n.indexOf(q) > -1; }); });
+  var hit = exact[0] || (final && (starts.length ? starts : has).length === 1 ? (starts.length ? starts : has)[0] : null);
+  if (hit) { msg.textContent = ""; drop.value = hit.iso; show(hit.iso); return; }
+  if (!final) return;
+  var some = starts.length ? starts : has;
+  msg.textContent = some.length ? "Several matches: " + some.slice(0, 8).map(function(c){ return c.name; }).join("; ") + "." : "No match. Try the list.";
+}
+type.addEventListener("input", function(){ find(type.value, false); });
+type.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); find(type.value, true); } });
+drop.addEventListener("change", function(){ type.value = ""; msg.textContent = ""; show(drop.value); });
+
+var sels = ["c1", "c2", "c3"].map(function(i){ return document.getElementById(i); });
+function compare(){
+  var box = document.getElementById("cmp"); box.textContent = "";
+  var picked = sels.map(function(s){ return byIso[s.value]; }).filter(Boolean);
+  if (!picked.length) return;
+  var t = el("table"), head = el("tr");
+  head.appendChild(el("td"));
+  picked.forEach(function(c){ head.appendChild(el("th", c.name, {scope: "col"})); });
+  t.appendChild(head);
+  [["Score", function(c){ return String(c.score); }],
+   ["Rank", rankText],
+   ["Range", function(c){ return c.lo + " to " + c.hi; }],
+   ["Change since 2012", changeText],
+   ["Region", function(c){ return REG[c.region].name; }],
+   ["Against world", function(c){ return against(c.score, AVG, "global average"); }],
+   ["Against region", function(c){ return against(c.score, REG[c.region].avg, "regional average"); }]
+  ].forEach(function(m){
+    var tr = el("tr"); tr.appendChild(el("th", m[0], {scope: "row"}));
+    picked.forEach(function(c){ tr.appendChild(el("td", m[1](c))); });
+    t.appendChild(tr);
+  });
+  var tr = el("tr"); tr.appendChild(el("th", "Official page", {scope: "row"}));
+  picked.forEach(function(c){ var td = el("td"); td.appendChild(ext(tiUrl(c), "Open")); td.firstChild.setAttribute("aria-label", (DEEP_LINKS ? "Transparency International page for " + c.name : "Transparency International home page, to look up " + c.name)); tr.appendChild(td); });
+  t.appendChild(tr);
+  box.appendChild(t);
+}
+sels.forEach(function(s){ fill(s); s.addEventListener("change", compare); });
+
+var sortKey = "name", dir = 1, body = document.querySelector("#all tbody");
+function val(c, k){
+  if (k === "region") return REG[c.region].name;
+  if (k === "change") return c.s2012 === null ? null : c.score - c.s2012;
+  return c[k];
+}
+function table(){
+  var rows = C.slice().sort(function(a, b){
+    var x = val(a, sortKey), y = val(b, sortKey), d;
+    if (x === null || y === null) { d = (x === null) - (y === null); }
+    else { d = (typeof x === "string" ? x.localeCompare(y, "en") : x - y) * dir; }
+    return d || a.name.localeCompare(b.name, "en");
+  });
+  body.textContent = "";
+  rows.forEach(function(c){
+    var tr = el("tr");
+    tr.appendChild(el("th", c.name, {scope: "row"}));
+    tr.appendChild(el("td", REG[c.region].name, {"class": "wide"}));
+    tr.appendChild(el("td", String(c.score), {"class": "num"}));
+    tr.appendChild(el("td", String(c.rank) + (c.tied ? " =" : ""), {"class": "num"}));
+    tr.appendChild(el("td", c.s2012 === null ? "n/a" : signed(c.score - c.s2012), {"class": "num"}));
+    var td = el("td"), a = ext(tiUrl(c), "Open");
+    a.setAttribute("aria-label", (DEEP_LINKS ? "Transparency International page for " + c.name : "Transparency International home page, to look up " + c.name));
+    td.appendChild(a); tr.appendChild(td);
+    body.appendChild(tr);
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll("#all th button"), function(b){
+  b.addEventListener("click", function(){
+    var k = b.getAttribute("data-k");
+    dir = (k === sortKey) ? -dir : 1; sortKey = k;
+    Array.prototype.forEach.call(document.querySelectorAll("#all th[aria-sort]"), function(t){ t.removeAttribute("aria-sort"); });
+    b.parentNode.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+    table();
+  });
+});
+table();
+var note = document.createElement("p"); note.className = "key"; note.textContent = "In the rank column, = marks a shared rank.";
+document.getElementById("all").parentNode.after(note);
+
+D.cases.forEach(function(k){
+  var c = byIso[k.iso], card = el("article", null, {"class": "card"});
+  card.appendChild(el("h3", k.title));
+  k.text.forEach(function(t){ card.appendChild(el("p", t)); });
+  card.appendChild(el("p", "CPI score: " + c.s2012 + " in 2012, " + c.score + " in 2025."));
+  card.appendChild(el("p", k.account, {"class": "key"}));
+  var ul = el("ul", null, {"class": "src"});
+  k.sources.forEach(function(s){ var li = el("li"); li.appendChild(ext(s[1], s[0] + (safe(s[1]) === s[1] ? "" : " (find it from their home page)"))); ul.appendChild(li); });
+  card.appendChild(ul);
+  document.getElementById("cases").appendChild(card);
+});
+Array.prototype.forEach.call(document.querySelectorAll("a[data-ext]"), function(a){ a.href = safe(a.href); a.target = "_blank"; a.rel = "noopener noreferrer"; });
+</script>
+</body>
+</html>
