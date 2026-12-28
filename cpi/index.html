@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-oMwvSkA6mUcXlCrl6HITx2yVNjose+y/Z+roZTnyDjY=' 'sha256-HvyO41URnAFjOGZKkCDXIDB6neEmokauVNM24i5/5sk='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-oMwvSkA6mUcXlCrl6HITx2yVNjose+y/Z+roZTnyDjY=' 'sha256-SL7Vu2AxD+3iYLzEKii4qupfceLw7agWZ6X6aFdD//o='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Where does your country stand? CPI 2025 explorer | EarthFixer</title>
@@ -60,6 +60,7 @@ footer{border-top:1px solid var(--line);margin-top:2.5rem;padding-bottom:2rem;fo
 .legend svg{vertical-align:middle;margin-right:.35rem}
 details{margin:.4rem 0;font-size:.9rem}
 summary{cursor:pointer}
+.taps{display:flex;flex-wrap:wrap;gap:.5rem}.taps button{font:inherit;min-height:2.75rem;padding:.4rem .8rem;border:2px solid #0b4f8a;border-radius:.4rem;background:#fff;color:#0b4f8a;cursor:pointer}
 </style>
 </head>
 <body>
@@ -72,8 +73,19 @@ summary{cursor:pointer}
 <main>
 <noscript><p class="banner">This page needs JavaScript to show the data. The official results are on the Transparency International website.</p></noscript>
 
+<section aria-labelledby="h-cmp">
+<h2 id="h-cmp">Compare up to three countries</h2>
+<p>Change any box to redraw the graph. Tap a country's name under the graph to see it in detail.</p>
+<div class="pick">
+<div><label for="c1">First</label><select id="c1"></select></div>
+<div><label for="c2">Second</label><select id="c2"></select></div>
+<div><label for="c3">Third</label><select id="c3"></select></div>
+</div>
+<div id="cmp"></div>
+</section>
+
 <section aria-labelledby="h-pick">
-<h2 id="h-pick">Pick a country or territory</h2>
+<h2 id="h-pick">One country in detail</h2>
 <div class="pick">
 <div><label for="type">Type a name, then press Enter</label>
 <input id="type" list="names" autocomplete="off" placeholder="For example: Estonia"><datalist id="names"></datalist></div>
@@ -81,16 +93,6 @@ summary{cursor:pointer}
 </div>
 <p id="msg" role="status"></p>
 <div id="result" aria-live="polite"></div>
-</section>
-
-<section aria-labelledby="h-cmp">
-<h2 id="h-cmp">Compare up to three</h2>
-<div class="pick">
-<div><label for="c1">First</label><select id="c1"></select></div>
-<div><label for="c2">Second</label><select id="c2"></select></div>
-<div><label for="c3">Third</label><select id="c3"></select></div>
-</div>
-<div id="cmp" class="scroll" aria-live="polite"></div>
 </section>
 
 <section aria-labelledby="h-q">
@@ -393,14 +395,27 @@ function compare(){
   var tr = el("tr"); tr.appendChild(el("th", "Official page", {scope: "row"}));
   picked.forEach(function(c){ var td = el("td"); td.appendChild(ext(tiUrl(c), "Open")); td.firstChild.setAttribute("aria-label", (DEEP_LINKS ? "Transparency International page for " + c.name : "Transparency International home page, to look up " + c.name)); tr.appendChild(td); });
   t.appendChild(tr);
-  box.appendChild(t);
   var series = picked.map(function(c){ return {name: c.name, values: c.hist}; });
   box.appendChild(el("h3", "Scores since 2012, side by side"));
   box.appendChild(chart(series, "Yearly scores from 2012 to 2025 for " + picked.map(function(c){ return c.name; }).join(", ")));
+  var taps = el("p", null, {"class": "taps"});
+  picked.forEach(function(c){
+    var b = el("button", c.name + ": full detail", {type: "button"});
+    b.addEventListener("click", function(){ detail(c.iso); });
+    taps.appendChild(b);
+  });
+  box.appendChild(taps);
+  var wrap = el("div", null, {"class": "scroll"}); wrap.appendChild(t); box.appendChild(wrap);
   box.appendChild(figures(series));
   box.appendChild(longChart(picked, false));
 }
+function detail(iso){
+  drop.value = iso; type.value = ""; msg.textContent = ""; show(iso);
+  var h = document.getElementById("h-pick");
+  h.setAttribute("tabindex", "-1"); h.focus({preventScroll: true}); h.scrollIntoView();
+}
 sels.forEach(function(s){ fill(s); s.addEventListener("change", compare); });
+sels[0].value = "GBR"; sels[1].value = "USA"; compare();
 
 var sortKey = "name", dir = 1, body = document.querySelector("#all tbody");
 function val(c, k){
