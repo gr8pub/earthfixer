@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UjW88oP/BKkE23NB/xf/H49kUIba8PYb3pwks9vPCA8='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dU5aDVLyEf4JfITtLpxJP0X/ys6tWhXb3mRPe8GmEuo='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>つなげよう：フロア・ウィーク | Gr8.pub</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EarthFixer">
@@ -61,7 +61,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
 <div class="dots" id="dots" aria-hidden="true"></div>
 <p id="progress" role="status" aria-live="polite"></p>
 <ol class="days" id="days"></ol>
-<p id="next" hidden><a href="../../floor/">もっと続けたい方へ：4週間のフロア・チェック（英語）</a></p>
+<p id="next"><a href="../../floor/ja/">もっと続けたい方は、4週間のフロアチェックへ</a></p>
 <p class="note">何日でも意味があります。途切れて困る連続記録はありません。順番は自由で、いつでも追いつけます。</p>
 <button id="restart" type="button">新しい週を始める</button>
 </div>
@@ -90,7 +90,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
     { t: "椅子からゆっくり5回立つ", d: "安定した椅子から、ゆっくり5回立ち座りします。必要なら手を使ってください。", timer: 0 },
     { t: "1人にメッセージを送る", d: "今月いっしょに試せる散歩、教室、グループについて、誰かに声をかけましょう。", timer: 0 },
     { t: "もう一度片足で立つ", d: "1日目と同じです。何か気づきましたか。書き留めるかは自由です。", timer: 60, legs: true },
-    { t: "1月に続けるものを選ぶ", d: "フロアから続けるものを1つ選びます：壁スクワット、歩くこと、週2回の筋力運動、毎週のグループ。どれにしたか誰かに伝えましょう。", timer: 0 }
+    { t: "続けるものを選ぶ", d: "フロアから続けるものを1つ選びます：壁スクワット、歩くこと、週2回の筋力運動、毎週のグループ。どれにしたか誰かに伝えましょう。", timer: 0 }
   ];
   var KEY = "gr8-floorweek-v1";
   var PAGE = "https://fix.earthfixer.org/week/ja/";
@@ -164,7 +164,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
     $("send").textContent = "1人に送る";
     $("cardImg").hidden = true; $("dl").hidden = true;
   }
-  function renderAll() { renderDays(); renderProgress(); renderShare(); $("next").hidden = count() !== 7; }
+  function renderAll() { renderDays(); renderProgress(); renderShare(); }
 
   $("restart").addEventListener("click", function () {
     var b = $("restart");

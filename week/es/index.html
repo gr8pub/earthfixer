@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8l6SATlKM5LUH7w4YH6ZEUOB2Arl7WzPa65ZvqTDCt8='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bN1TVT4YRXPdH7LokHFOrlAhNlhUte1jdwbB+vBEl1w='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Pásalo: la Semana del Suelo | Gr8.pub</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EarthFixer">
@@ -61,7 +61,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
 <div class="dots" id="dots" aria-hidden="true"></div>
 <p id="progress" role="status" aria-live="polite"></p>
 <ol class="days" id="days"></ol>
-<p id="next" hidden><a href="../../floor/">¿Quieres más? Abre el control del Suelo de cuatro semanas (en inglés)</a></p>
+<p id="next"><a href="../../floor/es/">¿Quieres más? Abre el control del Suelo de cuatro semanas</a></p>
 <p class="note">Cualquier número cuenta. No hay rachas que perder. Haz los días en el orden que quieras y ponte al día cuando te venga bien.</p>
 <button id="restart" type="button">Empezar una semana nueva</button>
 </div>
@@ -90,7 +90,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
     { t: "Cinco levantadas lentas de la silla", d: "Desde una silla firme, levántate y siéntate cinco veces, despacio. Usa las manos si lo necesitas.", timer: 0 },
     { t: "Escribe a una persona", d: "Pregunta a alguien por un paseo, una clase o un grupo que podáis probar juntos este mes.", timer: 0 },
     { t: "Otra vez una pierna", d: "Igual que el primer día. ¿Notas algo? Apuntarlo es opcional.", timer: 60, legs: true },
-    { t: "Elige tu parte para enero", d: "Elige una parte del Suelo para continuar: la pared, caminar, dos sesiones de fuerza o un grupo semanal. Cuéntale a alguien cuál.", timer: 0 }
+    { t: "Elige la parte que vas a mantener", d: "Elige una parte del Suelo para continuar: la pared, caminar, dos sesiones de fuerza o un grupo semanal. Cuéntale a alguien cuál.", timer: 0 }
   ];
   var KEY = "gr8-floorweek-v1";
   var PAGE = "https://fix.earthfixer.org/week/es/";
@@ -164,7 +164,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
     $("send").textContent = "Enviar a una persona";
     $("cardImg").hidden = true; $("dl").hidden = true;
   }
-  function renderAll() { renderDays(); renderProgress(); renderShare(); $("next").hidden = count() !== 7; }
+  function renderAll() { renderDays(); renderProgress(); renderShare(); }
 
   $("restart").addEventListener("click", function () {
     var b = $("restart");

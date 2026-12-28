@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C5g3QFMu1n4aEYwjv2Yg+gr4kT2cYLmETPSFCMHECqc=' 'sha256-ZM8e65e+WlgHqEa8S5hZdJo+71D1kdUcwWMLgyKwYBU='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MVL フロアチェック</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EarthFixer">
+<meta property="og:title" content="MVL フロアチェック">
+<meta property="og:description" content="毎週の小さな健康習慣と、身の回りを少し助ける方法。">
+<meta property="og:url" content="https://fix.earthfixer.org/floor/ja/">
+<meta property="og:image" content="https://fix.earthfixer.org/card-v2.jpg">
+<meta property="og:image:secure_url" content="https://fix.earthfixer.org/card-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EarthFixer。2分ありますか？小さなことをひとつ直しましょう。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MVL フロアチェック">
+<meta name="twitter:description" content="毎週の小さな健康習慣と、身の回りを少し助ける方法。">
+<meta name="twitter:image" content="https://fix.earthfixer.org/card-v2.jpg">
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* Layout concept: a tiled floor. Four tiles start as outlines and fill with their own colour when met; when all four are met they close up into one solid block. */
+:root {
+  --bg: #eceff2;
+  --surface: #ffffff;
+  --fg: #131c25;
+  --muted: #4f5d6a;
+  --line: #c9d1d8;
+  --accent: #0b6b73;
+  --warn: #9a4310;
+  --h-slow: #2457a6;
+  --h-warm: #b9501a;
+  --h-strong: #2b7a37;
+  --h-together: #6a3f9f;
+  --on-hue: #ffffff;
+  --t-slow: #dbe6f5;
+  --t-warm: #f6e0d2;
+  --t-strong: #dcebdc;
+  --t-together: #e8dff2;
+  --font-head: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1419; --surface: #172029; --fg: #e6ecf1; --muted: #9aa7b3; --line: #2b3640; --accent: #4fc3cc; --warn: #f2a66b;
+    --h-slow: #7fb0f5; --h-warm: #f59b62; --h-strong: #7cd389; --h-together: #bc9bea; --on-hue: #0c1116;
+    --t-slow: #1d2b3f; --t-warm: #3a2a1f; --t-strong: #1f3322; --t-together: #2d2340;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1419; --surface: #172029; --fg: #e6ecf1; --muted: #9aa7b3; --line: #2b3640; --accent: #4fc3cc; --warn: #f2a66b;
+  --h-slow: #7fb0f5; --h-warm: #f59b62; --h-strong: #7cd389; --h-together: #bc9bea; --on-hue: #0c1116;
+  --t-slow: #1d2b3f; --t-warm: #3a2a1f; --t-strong: #1f3322; --t-together: #2d2340;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 800px; margin: 0 auto; padding-block: 24px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 26px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.25rem; font-weight: 700; }
+h3 { font-size: 1rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+header, section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.badge { align-self: flex-start; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--warn); border: 1px solid var(--warn); padding: 2px 10px; border-radius: 99px; }
+.lede { max-width: 62ch; color: var(--muted); }
+.notice { border: 2px solid var(--warn); border-radius: 10px; padding: 10px 14px; }
+
+.banner { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.banner .txt { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; }
+.segs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; height: 10px; }
+.segs i { border-radius: 99px; background: var(--line); }
+.segs i[data-k="slow"].on { background: var(--h-slow); }
+.segs i[data-k="warm"].on { background: var(--h-warm); }
+.segs i[data-k="strong"].on { background: var(--h-strong); }
+.segs i[data-k="together"].on { background: var(--h-together); }
+.banner[data-all="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.banner[data-all="true"] .segs { height: 14px; gap: 0; }
+.banner[data-all="true"] .segs i { border-radius: 0; }
+
+.weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.weeks button { font: inherit; text-align: left; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 44px; }
+.weeks button[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.weeks .wk { font-weight: 600; }
+.dots { display: flex; gap: 4px; }
+.dots i { width: 12px; height: 12px; border-radius: 3px; background: var(--line); }
+.dots i.on[data-k="slow"] { background: var(--h-slow); }
+.dots i.on[data-k="warm"] { background: var(--h-warm); }
+.dots i.on[data-k="strong"] { background: var(--h-strong); }
+.dots i.on[data-k="together"] { background: var(--h-together); }
+
+.floor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tile { --h: var(--h-slow); --t: var(--t-slow); background: var(--surface); border: 2px solid var(--h); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; color: var(--fg); }
+.tile[data-k="slow"] { --h: var(--h-slow); --t: var(--t-slow); }
+.tile[data-k="warm"] { --h: var(--h-warm); --t: var(--t-warm); }
+.tile[data-k="strong"] { --h: var(--h-strong); --t: var(--t-strong); }
+.tile[data-k="together"] { --h: var(--h-together); --t: var(--t-together); }
+.tile .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tile .trust { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.8; white-space: nowrap; }
+.tile p.how { font-size: 0.92rem; }
+.tile .status { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.bar { height: 10px; border-radius: 99px; background: var(--t); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--h); }
+.ctrls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tog, .add { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 14px; border-radius: 8px; cursor: pointer; background: transparent; color: var(--fg); border: 2px solid var(--h); }
+.tog[aria-pressed="true"] { background: var(--h); color: var(--on-hue); }
+[hidden] { display: none !important; }
+.timerbox { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.timer { display: flex; flex-direction: column; gap: 6px; }
+.timer .phase { font-weight: 600; }
+.timer .clock { font-family: var(--font-head); font-size: 3.2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.warm-in { display: flex; align-items: center; gap: 8px; }
+.warm-in select { font: inherit; background: var(--bg); color: var(--fg); border: 2px solid var(--h); border-radius: 8px; min-height: 44px; padding: 6px 10px; }
+.tile[data-met="true"] .warm-in select { color: var(--fg); }
+.warm-in input { width: 5.5rem; font: inherit; font-variant-numeric: tabular-nums; background: var(--bg); color: var(--fg); border: 2px solid var(--h); border-radius: 8px; padding: 8px 10px; min-height: 44px; }
+.tile[data-met="true"] { background: var(--h); color: var(--on-hue); }
+.tile[data-met="true"] .bar { background: rgba(255,255,255,0.35); }
+.tile[data-met="true"] .bar i { background: var(--on-hue); }
+.tile[data-met="true"] .tog, .tile[data-met="true"] .add { color: var(--on-hue); border-color: var(--on-hue); }
+.tile[data-met="true"] .tog[aria-pressed="true"] { background: var(--on-hue); color: var(--h); }
+.tile[data-met="true"] .warm-in input { background: transparent; color: var(--on-hue); border-color: var(--on-hue); }
+.floor[data-all="true"] { gap: 0; }
+.floor[data-all="true"] .tile { border-radius: 0; }
+.floor[data-all="true"] .tile:nth-child(1) { border-top-left-radius: 14px; }
+.floor[data-all="true"] .tile:nth-child(2) { border-top-right-radius: 14px; }
+.floor[data-all="true"] .tile:nth-child(3) { border-bottom-left-radius: 14px; }
+.floor[data-all="true"] .tile:nth-child(4) { border-bottom-right-radius: 14px; }
+.eat { border: 2px dashed var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.eat .trust { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+.calc .big { font-family: var(--font-head); font-size: 2.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.calc .big small { font-size: 1rem; font-weight: 500; color: var(--muted); margin-left: 6px; }
+.toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 500; min-width: 0; }
+.toggle input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.calc-note { flex-basis: 100%; }
+
+.data { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.data textarea { width: 100%; min-height: 4.5rem; font: 0.8rem/1.4 ui-monospace, Menlo, Consolas, monospace; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; resize: vertical; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { font: inherit; font-weight: 500; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; min-height: 44px; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+ul.plain { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+.grades { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.grades th, .grades td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.grades th { font-weight: 600; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 600px) {
+  .floor { grid-template-columns: minmax(0, 1fr); }
+  .floor[data-all="true"] .tile:nth-child(n) { border-radius: 0; }
+  .floor[data-all="true"] .tile:nth-child(1) { border-top-left-radius: 14px; border-top-right-radius: 14px; }
+  .floor[data-all="true"] .tile:nth-child(4) { border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }
+  .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar i, .tile, .segs i { transition: width 0.25s ease, background-color 0.25s ease, color 0.25s ease; }
+  .floor { transition: gap 0.3s ease; }
+}
+</style>
+
+<meta name="theme-color" content="#0f1419">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../../">EarthFixer に戻る（英語）</a>
+    <p class="small" data-langs><a lang="en" hreflang="en" href="../">English</a> · <a lang="es" hreflang="es" href="../es/">Español</a> · <a lang="fr" hreflang="fr" href="../fr/">Français</a> · <a lang="de" hreflang="de" href="../de/">Deutsch</a> · <b lang="ja">日本語</b> · <a lang="zh-CN" hreflang="zh-CN" href="../zh-cn/">简体中文</a> · <a lang="zh-HK" hreflang="zh-HK" href="../zh-hk/">繁體中文（香港）</a> · <a lang="zh-TW" hreflang="zh-TW" href="../zh-tw/">繁體中文（台灣）</a></p>
+    <p class="small muted">AIによる翻訳で、母語話者の確認は受けていません。正式な内容は英語版です。 <a lang="en" hreflang="en" href="../">English</a></p>
+    <h1>MVL フロアチェック</h1>
+    <p class="lede">年を重ねても丈夫で活動的に、人とつながって過ごすための、毎週の小さな習慣です。各項目には人を対象とした根拠がいくらかありますが、この組み合わせ全体は検証されていません。特別な道具は不要で、初心者でも今週から始められます。やった項目をタップしてください。達成すると、それぞれの色に点灯します。</p>
+    <p class="notice"><strong>これは一般的な情報で、健康・医療・法律上の助言ではありません。</strong>このページの内容を始めることも含め、健康や生活の習慣を変える前に、必ず医師に相談してください。</p>
+    <div class="data" id="gate" hidden>
+      <h2>始める前に</h2>
+      <label class="toggle"><input type="checkbox" id="g1"><span>これが一般的な情報であり、健康・医療・法律上の助言ではないことを理解しました。</span></label>
+      <label class="toggle"><input type="checkbox" id="g2"><span>健康や生活の習慣を変える前に医師に相談します。</span></label>
+      <div class="btns"><button type="button" class="btn primary" id="gOk" disabled>同意して進む</button></div>
+      <p class="small muted">同意はこのブラウザにのみ保存されます。私たちには何も送られません。</p>
+    </div>
+    <div class="banner" id="banner" data-all="false" role="status" aria-live="polite">
+      <div class="txt" id="bannerText">今週は4項目中0項目を達成</div>
+      <div class="segs" aria-hidden="true"><i data-k="slow"></i><i data-k="warm"></i><i data-k="strong"></i><i data-k="together"></i></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="track-h">
+    <h2 id="track-h">今週</h2>
+    <div class="weeks" role="tablist" aria-label="週" id="weekTabs"></div>
+
+    <div class="floor" id="floor" data-all="false">
+      <article class="tile" data-k="slow" data-met="false">
+        <div class="top"><h3>ゆっくり</h3><span class="trust">中程度</span></div>
+        <p class="how">壁スクワット（空気椅子）。壁に背をつけ、ひざが曲がるまで下がって2分保ち、1分休みます。1日4回、週3日。合計約35分。</p>
+        <p class="how"><strong>安全のために：</strong>ずっと自然に呼吸し、決して息を止めないでください。楽にできる深さまでにして、2分がきつければ短い時間から始めてください。ひざが痛んだら中止してください。めまい、動悸、胸の痛み、息苦しさを感じたら中止してください。次の場合は救急車を呼んでください（日本は119、英国は999、その他の地域は現地の緊急番号）：胸の痛みが突然起きた、または締めつけ、圧迫、焼けるような感じ、胃もたれのように感じる／痛みが左右の腕、首、あご、胃、背中に広がる／胸の痛みに汗、吐き気、ふらつき、息切れを伴う／呼吸が苦しい／唇や皮膚が青白い、青い、灰色になる／誰かが意識を失った。血圧が非常に高い、または十分に管理できていない方、心臓の病気がある方は、先にかかりつけ医を受診してください。</p>
+        <div class="ctrls">
+          <button type="button" class="tog" data-act="tog" data-k="slow" data-i="0" aria-pressed="false">1日目</button>
+          <button type="button" class="tog" data-act="tog" data-k="slow" data-i="1" aria-pressed="false">2日目</button>
+          <button type="button" class="tog" data-act="tog" data-k="slow" data-i="2" aria-pressed="false">3日目</button>
+        </div>
+        <div class="timerbox">
+          <div class="warm-in"><label for="tLen" class="small">保つ時間</label><select id="tLen"><option value="30">30秒</option><option value="60">1分</option><option value="120" selected>2分</option></select></div>
+          <button type="button" class="add" id="tStart">壁スクワットのタイマーを開始</button>
+          <div class="timer" id="timer" hidden>
+            <p class="phase" id="tPhase" aria-live="polite"></p>
+            <p class="clock" id="tClock">2:00</p>
+            <div class="ctrls">
+              <button type="button" class="add" id="tPause">一時停止</button>
+              <button type="button" class="add" id="tStop">中止</button>
+              <button type="button" class="add" id="tTick" hidden>次の日にチェック</button>
+            </div>
+            <p class="small">初めて行う前に医師に相談してください。ずっと自然に呼吸し、決して息を止めないでください。楽にできる深さまでにして、ひざが痛んだら中止してください。2分がきつければ短い時間から始めてください。めまい、動悸、胸の痛み、息苦しさを感じたら中止してください。次の場合は救急車を呼んでください（日本は119、英国は999、その他の地域は現地の緊急番号）：胸の痛みが突然起きた、または締めつけ、圧迫、焼けるような感じ、胃もたれのように感じる／痛みが左右の腕、首、あご、胃、背中に広がる／胸の痛みに汗、吐き気、ふらつき、息切れを伴う／呼吸が苦しい／唇や皮膚が青白い、青い、灰色になる／誰かが意識を失った。</p>
+          </div>
+        </div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p class="status" data-status="slow"></p>
+      </article>
+
+      <article class="tile" data-k="warm" data-met="false">
+        <div class="top"><h3>あたたかく</h3><span class="trust">中程度</span></div>
+        <p class="how">体が温まり、少し息が弾む速歩きや自転車。週75分：毎日約11分、または週5日15分。さらに、長く座り続けないよう、ときどき数分立って動きましょう。</p>
+        <div class="ctrls">
+          <div class="warm-in"><label for="warm" class="small">分</label><input type="number" id="warm" min="0" max="999" step="5" inputmode="numeric"></div>
+          <button type="button" class="add" data-act="add" data-n="10">+10</button>
+          <button type="button" class="add" data-act="add" data-n="15">+15</button>
+          <button type="button" class="add" data-act="add" data-n="30">+30</button>
+          <button type="button" class="add" data-act="add" data-n="-5" aria-label="5分減らす">-5</button>
+        </div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p class="status" data-status="warm"></p>
+      </article>
+
+      <article class="tile" data-k="strong" data-met="false">
+        <div class="top"><h3>つよく</h3><span class="trust">中〜弱</span></div>
+        <p class="how">くり返し行う自重トレーニングを週2回：椅子へのスクワット、壁やひざをついた腕立て伏せ、ランジ、踏み台昇降。合計30分。65歳以上は、英国の指針に沿ってバランス運動も加えます。この1年に転んだことがある方やふらつく方は、どの動きでも椅子か壁につかまるか、指導者のいる教室から始めてください。</p>
+        <div class="ctrls">
+          <button type="button" class="tog" data-act="tog" data-k="strong" data-i="0" aria-pressed="false">1回目</button>
+          <button type="button" class="tog" data-act="tog" data-k="strong" data-i="1" aria-pressed="false">2回目</button>
+        </div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p class="status" data-status="strong"></p>
+      </article>
+
+      <article class="tile" data-k="together" data-met="false">
+        <div class="top"><h3>いっしょに</h3><span class="trust">中〜弱</span></div>
+        <p class="how">同じ仲間と同じ活動を、毎週、少なくとも8週間。約60分。ウォーキングの会など、無料か安いグループを選びましょう。</p>
+        <div class="ctrls">
+          <button type="button" class="tog" data-act="tog" data-k="together" aria-pressed="false">グループに参加した</button>
+        </div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p class="status" data-status="together"></p>
+      </article>
+    </div>
+
+    <div class="eat">
+      <h3>食事</h3>
+      <span>あえて空欄です。著者の判断では、4つの基準をすべて満たす食習慣はありませんでした。</span>
+      <span class="trust">意見</span>
+    </div>
+    <p class="muted small" id="weekSummary"></p>
+    <p class="muted small">項目が「フロア」に入るのは、4つの基準を満たす場合だけです。実際の結果か確立した指標についての人を対象とした根拠がある、道具がいらずほぼ無料、初心者が今週始められる、合計時間に収まるほど小さい。</p>
+  </section>
+
+  <section aria-labelledby="calc-h">
+    <h2 id="calc-h">時間はどのくらい？</h2>
+    <div class="calc">
+      <div>
+        <div class="big"><span id="calcMin">200</span><small>分／週</small></div>
+        <p class="muted small" id="calcHm">約3時間20分</p>
+      </div>
+      <p class="muted small calc-note" id="calcNote"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="data-h">
+    <h2 id="data-h">チェックの保存場所</h2>
+    <div class="data">
+      <p>チェックはこの端末のこのブラウザに保存されるので、タブを閉じても再起動しても残ります。サイトのデータを消す、プライベートウィンドウを使う、ブラウザや端末を変えると失われます。しばらく訪れていないサイトのデータを消すブラウザもあります。どこにも送信されないため、ほかの人が復元することはできません。</p>
+      <p class="small muted">控えを取る、または別の端末に移すには、バックアップコードを作り、安全な場所（自分あてのメモなど）に貼り付け、復元するときはここに貼り戻します。</p>
+      <label for="bk" class="small">バックアップコード</label>
+      <textarea id="bk" spellcheck="false" autocomplete="off"></textarea>
+      <div class="btns">
+        <button type="button" class="btn primary" id="bkMake">バックアップコードを作る</button>
+        <button type="button" class="btn" id="bkCopy">コピー</button>
+        <button type="button" class="btn" id="bkRestore">コードから復元</button>
+        <button type="button" class="btn" id="reset">すべてのチェックを消す</button>
+      </div>
+      <p class="small" id="bkMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="care-h">
+    <h2 id="care-h">始める前に</h2>
+    <ul class="plain">
+      <li>壁スクワットは保っている間に血圧が上がるので、ずっと自然に呼吸し、決して息を止めないでください。血圧が非常に高い、または十分に管理できていない方、心臓の病気がある方は、先にかかりつけ医を受診してください。</li>
+      <li>症状がぶり返す持病がある方は、やめるのではなく置き換えましょう。炎症のある関節に激しい運動をする代わりに、やさしく関節を動かします。あなたにとっての「置き換え」は何か、担当の医療者に聞いてください。</li>
+      <li>65歳以上について、英国の指針は週2日以上のバランスと柔軟性の運動を加えています。自宅で暮らす60歳以上を対象としたコクランレビューでは、バランス運動と機能的な運動で転倒の発生率が約4分の1減りました（39研究、7,920人、確実性は高い）。レビュー全体では108の試験を扱い、検索は2018年5月までです。このページはバランス運動を教えていないので、できれば資格のある指導者の筋力・バランス教室に参加してください。</li>
+      <li>「フロア」が扱うのは運動、食事、仲間です。睡眠、喫煙、飲酒、健診は扱いません。大切ですが、このページの範囲外です。</li>
+      <li>これは一般的な情報で、健康・医療・法律上の助言ではありません。健康や生活の習慣を変える前に医師に相談してください。「フロア」の達成は健康の点数ではありません。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="sure-h">
+    <h2 id="sure-h">どのくらい確かか</h2>
+    <div class="scroll">
+      <table class="grades">
+        <tbody>
+          <tr><th>ゆっくり</th><td>中程度（著者の評価。レビューは確実性を評価していません）。無作為化試験をまとめた解析では、等尺性トレーニングで安静時血圧が下がりました。血圧は指標であって健康上の結果そのものではなく、レビューの等尺性の結果24件のうち壁スクワットは4件だけです。2分保つ方法は試験に合わせたもので、タイマーの短い時間は始めやすくするためのもので検証されていません。深さは各自に任せるため浅くなることがあり、このやさしい形は検証されていません。</td></tr>
+          <tr><th>あたたかく</th><td>75分については中程度：大規模な観察研究では、定期的な中程度の運動は早死にのリスクの低さと関連しますが、もともとよく動く人が単に健康なだけかもしれません。分けて行うことと座り続けないことは英国の指針に沿っています。歩く休憩については弱い：過体重か肥満で慢性疾患のない18〜45歳の30人を対象とした6週間の試験では、週5日、1日45分の速歩き（「フロア」の3倍の量）を約1時間ごとの5分歩行に分けました。まとめて長く歩くより血糖の指標の一部が改善し、インスリン感受性は変わらず、目標範囲内の時間はまとめ歩きの群で悪化しました。歩かない群はありませんでした。</td></tr>
+          <tr><th>つよく</th><td>中〜弱。英国の指針は週2日以上の筋力強化を求めています。2022年の16件のコホート研究のレビューでは、筋力強化は早死にや重い病気のリスクの低さと関連し、週30〜60分程度で最も強く現れました。因果関係は示せず、著者自身もほとんどの結果の根拠を「非常に低い」と評価しています。</td></tr>
+          <tr><th>いっしょに</th><td>中〜弱。観察研究では、強い社会的つながりは長生きと関連しています。関連であって因果の証明ではありません。8週間という期間と同じグループを続けることは著者の考案で、検証されていません。</td></tr>
+          <tr><th>食事</th><td>意見。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">基準と合計時間は著者の考案で、この組み合わせを試験した人はいません。英国の指針（主席医務官、2026年7月10日改定）は、19〜64歳に週150分以上の中程度、または75分の激しい運動に加え、週2日以上の筋力強化、毎日体を動かすこと、座る時間を減らすことを求めています。65歳以上はバランスと柔軟性が加わります。「フロア」の200分のうち有酸素運動は75分なので、あえてその目標より低くしています。始める場所と考えてください。</p>
+    <p class="small muted">評価は著者自身の判断です。 <a href="../../#sources">出典を見る（英語）</a>.</p>
+  </section>
+
+  <footer>
+    <p>Minimum Viable Longevity、Gareth Wong、EarthFixer。フロアチェック、2026年12月27日。見直し予定：2027年10月。</p>
+    <p><strong>一般的な情報で、健康・医療・法律上の助言ではありません。まず医師に相談してください。</strong></p>
+    <p>無料で使えます。このページは何も売らず、何も求めず、どこにも何も送りません。ホスティング会社がIPアドレスなどの技術情報を記録する場合があります。</p>
+    <p>Gareth Wong は臨床家ではありません。その世帯は社会活動と健やかさに関する別の構想にも取り組んでいるため、人がグループに参加することに利害があります。発酵唐辛子オイルも作っていますが、販売していません。 <a href="https://www.nhs.uk/conditions/heart-attack/" rel="noopener noreferrer">NHS の心臓発作の案内（英語）</a>. <a href="https://www.nhs.uk/symptoms/chest-pain/" rel="noopener noreferrer">NHS の胸の痛みの案内（英語）</a>.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "mvl-floor-check-v2", TARGET = 75;
+  var KINDS = ["slow", "warm", "strong", "together"];
+  function bw() { return { slow: [false, false, false], warm: 0, strong: [false, false], together: false }; }
+  function blank() { return { v: 2, active: false, week: 0, weeks: [bw(), bw(), bw(), bw()] }; }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function clean(p) {
+    if (!p || typeof p !== "object" || !Array.isArray(p.weeks) || p.weeks.length !== 4) return null;
+    var s = blank();
+    s.active = !!p.active;
+    s.week = clamp(parseInt(p.week, 10) || 0, 0, 3);
+    for (var w = 0; w < 4; w++) {
+      var x = p.weeks[w] || {}, t = s.weeks[w], i;
+      for (i = 0; i < 3; i++) t.slow[i] = !!(x.slow && x.slow[i]);
+      for (i = 0; i < 2; i++) t.strong[i] = !!(x.strong && x.strong[i]);
+      t.together = !!x.together;
+      t.warm = clamp(parseInt(x.warm, 10) || 0, 0, 999);
+    }
+    return s;
+  }
+  var state = blank();
+  try { var raw = window.localStorage.getItem(KEY); if (raw) { var c = clean(JSON.parse(raw)); if (c) state = c; } } catch (e) {}
+  function save() { try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var $ = function (id) { return document.getElementById(id); };
+
+  function met(w) { return { slow: w.slow.every(Boolean), warm: w.warm >= TARGET, strong: w.strong.every(Boolean), together: !!w.together }; }
+  function count(w) { var m = met(w); return KINDS.filter(function (k) { return m[k]; }).length; }
+  function frac(w, k) {
+    if (k === "slow") return w.slow.filter(Boolean).length / 3;
+    if (k === "strong") return w.strong.filter(Boolean).length / 2;
+    if (k === "warm") return Math.min(1, w.warm / TARGET);
+    return w.together ? 1 : 0;
+  }
+  function statusText(w, k) {
+    var m = met(w);
+    if (m[k]) return "達成";
+    if (k === "slow") return "3日中" + w.slow.filter(Boolean).length + "日";
+    if (k === "strong") return "2回中" + w.strong.filter(Boolean).length + "回";
+    if (k === "warm") return TARGET + "分中" + w.warm + "分、あと" + (TARGET - w.warm) + "分";
+    return "今週はまだです";
+  }
+
+  function renderTabs() {
+    var host = $("weekTabs");
+    host.innerHTML = "";
+    state.weeks.forEach(function (w, i) {
+      var m = met(w), b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("data-act", "week"); b.setAttribute("data-i", String(i));
+      b.setAttribute("aria-selected", i === state.week ? "true" : "false");
+      b.innerHTML = '<span class="wk">第' + (i + 1) + '週（4中' + count(w) + '）</span><span class="dots" aria-hidden="true">' +
+        KINDS.map(function (k) { return '<i data-k="' + k + '"' + (m[k] ? ' class="on"' : '') + '></i>'; }).join("") + '</span>';
+      host.appendChild(b);
+    });
+  }
+  function render() {
+    var w = state.weeks[state.week], m = met(w), n = count(w), all = n === 4;
+    $("banner").setAttribute("data-all", all ? "true" : "false");
+    $("floor").setAttribute("data-all", all ? "true" : "false");
+    $("bannerText").textContent = all ? "今週のフロア達成" : "今週は4項目中" + n + "項目を達成";
+    KINDS.forEach(function (k) {
+      document.querySelector('.segs i[data-k="' + k + '"]').className = m[k] ? "on" : "";
+      var tile = document.querySelector('.tile[data-k="' + k + '"]');
+      tile.setAttribute("data-met", m[k] ? "true" : "false");
+      tile.querySelector(".bar i").style.width = Math.round(frac(w, k) * 100) + "%";
+      tile.querySelector(".status").textContent = statusText(w, k);
+    });
+    document.querySelectorAll(".tog").forEach(function (b) {
+      var k = b.getAttribute("data-k"), i = b.getAttribute("data-i");
+      var on = k === "together" ? w.together : w[k][+i];
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (document.activeElement !== $("warm")) $("warm").value = w.warm ? String(w.warm) : "";
+    var full = state.weeks.filter(function (x) { return count(x) === 4; }).length;
+    $("weekSummary").textContent = "4週中" + full + "週を達成。4項目すべてができた週を数えます。";
+    $("calcMin").textContent = "200";
+    $("calcHm").textContent = "約3時間20分";
+    $("calcNote").textContent = "ゆっくり35＋あたたかく75＋つよく30＋いっしょに60。グループの1時間は体を動かすものでも別に数え、「あたたかく」の時間がほぼ毎日に分かれるようにしています。";
+    renderTabs();
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) return;
+    var act = el.getAttribute("data-act"), w = state.weeks[state.week];
+    if (act === "week") { state.week = +el.getAttribute("data-i"); }
+    else if (act === "tog") {
+      var k = el.getAttribute("data-k"), i = +el.getAttribute("data-i");
+      if (k === "together") w.together = !w.together; else w[k][i] = !w[k][i];
+    } else if (act === "add") { w.warm = clamp(w.warm + (+el.getAttribute("data-n")), 0, 999); }
+    else return;
+    save(); render();
+    if (act === "week") $("weekTabs").children[state.week].focus();
+  });
+  $("warm").addEventListener("input", function (e) {
+    var v = parseInt(e.target.value, 10);
+    state.weeks[state.week].warm = isNaN(v) ? 0 : clamp(v, 0, 999);
+    save(); render();
+  });
+
+  function msg(t) { $("bkMsg").textContent = t; }
+  $("bkMake").addEventListener("click", function () { $("bk").value = JSON.stringify(state); $("bk").select(); msg("バックアップコードを作りました。コピーして安全な場所に保管してください。"); });
+  $("bkCopy").addEventListener("click", function () {
+    var t = $("bk").value;
+    if (!t) { msg("先にバックアップコードを作ってください。"); return; }
+    var fallback = function () { $("bk").select(); msg("上のコードを選択してコピーしてください。"); };
+    try { navigator.clipboard.writeText(t).then(function () { msg("コピーしました。"); }, fallback); } catch (e) { fallback(); }
+  });
+  $("bkRestore").addEventListener("click", function () {
+    var c = null;
+    try { c = clean(JSON.parse($("bk").value.trim())); } catch (e) {}
+    if (!c) { msg("コードが正しくないようです。バックアップコード全体を欄に貼り付けて、もう一度お試しください。"); return; }
+    state = c; save(); render(); msg("復元しました。");
+  });
+  var armed = false, timer = null;
+  $("reset").addEventListener("click", function () {
+    var b = $("reset");
+    if (!armed) { armed = true; b.textContent = "もう一度押すとすべて消えます"; timer = setTimeout(function () { armed = false; b.textContent = "すべてのチェックを消す"; }, 4000); return; }
+    clearTimeout(timer); armed = false; b.textContent = "Clear all ticks";
+    var keep = state.active; state = blank(); state.active = keep; save(); render(); msg("消しました。");
+  });
+
+  // Wall-hold timer: four holds of 2 minutes with 1 minute rests. Runs on the page only; no data leaves the device.
+  var PLAN = [];
+  function makePlan(len) { PLAN = [{ n: "壁の前へ", s: 10 }]; for (var pi = 0; pi < 4; pi++) { PLAN.push({ n: "キープ " + (pi + 1) + "／4", s: len }); if (pi < 3) PLAN.push({ n: "休憩", s: 60 }); } }
+  var T = { on: false, paused: false, idx: 0, end: 0, rem: 0, iv: null, lock: null, ctx: null };
+  function fmt(sec) { var m = Math.floor(sec / 60), r = sec % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+  function beep(f, d) {
+    try {
+      T.ctx = T.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = T.ctx.createOscillator(), g = T.ctx.createGain();
+      o.frequency.value = f; g.gain.value = 0.15; o.connect(g); g.connect(T.ctx.destination);
+      o.start(); o.stop(T.ctx.currentTime + d);
+    } catch (e) {}
+    try { if (navigator.vibrate) navigator.vibrate(d * 1000); } catch (e) {}
+  }
+  function showPhase() { $("tPhase").textContent = PLAN[T.idx].n; $("tClock").textContent = fmt(PLAN[T.idx].s); }
+  function lockOn() { try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { T.lock = l; }, function () {}); } catch (e) {} }
+  function lockOff() { try { if (T.lock) { T.lock.release(); T.lock = null; } } catch (e) {} }
+  function tStopAll() { clearInterval(T.iv); T.on = false; T.paused = false; lockOff(); $("timer").hidden = true; $("tStart").hidden = false; $("tTick").hidden = true; $("tPause").textContent = "一時停止"; }
+  function tLoop() {
+    if (!T.on || T.paused) return;
+    var left = Math.ceil((T.end - Date.now()) / 1000);
+    if (left <= 0) {
+      T.idx++;
+      if (T.idx >= PLAN.length) {
+        clearInterval(T.iv); T.on = false; lockOff();
+        $("tPhase").textContent = "終了。4回できました。"; $("tClock").textContent = "0:00";
+        beep(660, 0.25); setTimeout(function () { beep(880, 0.4); }, 350);
+        var w = state.weeks[state.week]; $("tTick").hidden = w.slow.every(Boolean); $("tPause").hidden = true;
+        return;
+      }
+      T.end = Date.now() + PLAN[T.idx].s * 1000; showPhase(); beep(PLAN[T.idx].n === "休憩" ? 520 : 880, 0.3); return;
+    }
+    $("tClock").textContent = fmt(left);
+  }
+  $("tStart").addEventListener("click", function () {
+    makePlan(+$("tLen").value); T.on = true; T.paused = false; T.idx = 0; T.end = Date.now() + PLAN[0].s * 1000;
+    $("tStart").hidden = true; $("timer").hidden = false; $("tPause").hidden = false; $("tTick").hidden = true;
+    showPhase(); beep(880, 0.3); lockOn(); clearInterval(T.iv); T.iv = setInterval(tLoop, 250);
+  });
+  $("tPause").addEventListener("click", function () {
+    if (!T.on) return;
+    if (!T.paused) { T.paused = true; T.rem = T.end - Date.now(); $("tPause").textContent = "再開"; }
+    else { T.paused = false; T.end = Date.now() + T.rem; $("tPause").textContent = "一時停止"; }
+  });
+  $("tStop").addEventListener("click", tStopAll);
+  // The browser drops the screen wake lock when the page is hidden, so ask again on return (10 Dec 2026, review October 2027).
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && T.on) lockOn(); });
+  $("tTick").addEventListener("click", function () {
+    var w = state.weeks[state.week];
+    for (var i = 0; i < 3; i++) { if (!w.slow[i]) { w.slow[i] = true; break; } }
+    save(); render(); tStopAll();
+  });
+
+  var AKEY = "mvl-floor-accept", AVER = "2026-12-25";
+  var locked = document.querySelectorAll('section[aria-labelledby="track-h"], section[aria-labelledby="data-h"]');
+  function lock(on) { $("gate").hidden = !on; locked.forEach(function (s) { s.inert = on; s.style.opacity = on ? "0.45" : ""; }); }
+  var ok = false; try { var a = JSON.parse(window.localStorage.getItem(AKEY)); ok = !!a && a.v === AVER; } catch (e) {}
+  lock(!ok);
+  $("gate").addEventListener("change", function () { $("gOk").disabled = !($("g1").checked && $("g2").checked); });
+  $("gOk").addEventListener("click", function () { try { window.localStorage.setItem(AKEY, JSON.stringify({ v: AVER, at: new Date().toISOString() })); } catch (e) {} lock(false); });
+  render();
+})();
+</script>
+<script>
+try { if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("../sw.js").catch(function () {}); } } catch (e) {}
+</script>
+</body>
+</html>

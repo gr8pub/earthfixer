@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DyhFphs9Ey2DD1NmAG/UZs+wehYS0I+LhOulaxdYaHM='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HyINMNtwAkrpa5d91kAldplBrKEeP7htwne0hSGsEiM='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Pass It On: Floor Week | Gr8.pub</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EarthFixer">
@@ -60,7 +60,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
 <div class="dots" id="dots" aria-hidden="true"></div>
 <p id="progress" role="status" aria-live="polite"></p>
 <ol class="days" id="days"></ol>
-<p id="next" hidden><a href="../floor/">Ready for more? Open the four-week Floor Check</a></p>
+<p id="next"><a href="../floor/">Want more? Open the four-week Floor Check</a></p>
 <p class="note">Any number counts. There are no streaks to lose. Do the days in any order, and catch up whenever you like.</p>
 <button id="restart" type="button">Start a fresh week</button>
 </div>
@@ -89,7 +89,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
     { t: "Five slow sit-to-stands", d: "From a sturdy chair, stand up and sit down five times, slowly. Use your hands if you need to.", timer: 0 },
     { t: "Message one person", d: "Ask someone about a walk, a class or a group you could try together this month.", timer: 0 },
     { t: "One leg again", d: "Same as day one. Notice anything? Writing it down is optional.", timer: 60, legs: true },
-    { t: "Pick your January part", d: "Choose one part of the Floor to keep going: a wall hold, a walk, two strength sessions or a weekly group. Tell one person which.", timer: 0 }
+    { t: "Pick the part you’ll keep", d: "Choose one part of the Floor to keep going: a wall hold, a walk, two strength sessions or a weekly group. Tell one person which.", timer: 0 }
   ];
   var KEY = "gr8-floorweek-v1";
   var PAGE = "https://fix.earthfixer.org/week/";
@@ -163,7 +163,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
     $("send").textContent = "Send to one person";
     $("cardImg").hidden = true; $("dl").hidden = true;
   }
-  function renderAll() { renderDays(); renderProgress(); renderShare(); $("next").hidden = count() !== 7; }
+  function renderAll() { renderDays(); renderProgress(); renderShare(); }
 
   $("restart").addEventListener("click", function () {
     var b = $("restart");

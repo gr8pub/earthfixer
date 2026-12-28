@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mlM728Y8WzQ0/uHnudW2kf1SfkXw05ls0i8elmNvgjg='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ua7jW9wBzkr3e9gt4sMAPn8yK9VA2cOdjhZVYIJlnVc='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Weitergeben: die Fundament-Woche | Gr8.pub</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EarthFixer">
@@ -61,7 +61,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
 <div class="dots" id="dots" aria-hidden="true"></div>
 <p id="progress" role="status" aria-live="polite"></p>
 <ol class="days" id="days"></ol>
-<p id="next" hidden><a href="../../floor/">Lust auf mehr? Zum vierwöchigen Fundament-Check (auf Englisch)</a></p>
+<p id="next"><a href="../../floor/de/">Lust auf mehr? Zum Vier-Wochen-Fundament-Check</a></p>
 <p class="note">Jede Zahl zählt. Es gibt keine Serie, die reißen kann. Die Reihenfolge ist egal, und Nachholen geht jederzeit.</p>
 <button id="restart" type="button">Neue Woche beginnen</button>
 </div>
@@ -90,7 +90,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
     { t: "Fünfmal langsam aufstehen", d: "Von einem stabilen Stuhl fünfmal langsam aufstehen und wieder hinsetzen. Nehmen Sie die Hände, wenn nötig.", timer: 0 },
     { t: "Einer Person schreiben", d: "Fragen Sie jemanden nach einem Spaziergang, Kurs oder einer Gruppe, die Sie diesen Monat gemeinsam ausprobieren könnten.", timer: 0 },
     { t: "Noch einmal auf einem Bein", d: "Wie am ersten Tag. Fällt Ihnen etwas auf? Aufschreiben ist freiwillig.", timer: 60, legs: true },
-    { t: "Ihren Teil für Januar wählen", d: "Wählen Sie einen Teil des Fundaments zum Weitermachen: Wandsitzen, Gehen, zwei Krafteinheiten oder eine wöchentliche Gruppe. Sagen Sie einer Person, welchen.", timer: 0 }
+    { t: "Wählen Sie, was Sie beibehalten", d: "Wählen Sie einen Teil des Fundaments zum Weitermachen: Wandsitzen, Gehen, zwei Krafteinheiten oder eine wöchentliche Gruppe. Sagen Sie einer Person, welchen.", timer: 0 }
   ];
   var KEY = "gr8-floorweek-v1";
   var PAGE = "https://fix.earthfixer.org/week/de/";
@@ -164,7 +164,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
     $("send").textContent = "An eine Person senden";
     $("cardImg").hidden = true; $("dl").hidden = true;
   }
-  function renderAll() { renderDays(); renderProgress(); renderShare(); $("next").hidden = count() !== 7; }
+  function renderAll() { renderDays(); renderProgress(); renderShare(); }
 
   $("restart").addEventListener("click", function () {
     var b = $("restart");

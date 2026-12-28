@@ -1,0 +1,106 @@
+_tag | es
+_name | Español
+_machine | Traducción hecha con IA, sin revisar por un hablante nativo. La versión en inglés es la de referencia.
+title | Control del Suelo MVL
+ogtitle | Control del Suelo MVL
+h1 | Control del Suelo MVL
+desc | Una pequeña rutina semanal de salud y pequeñas formas de ayudar a tu alrededor.
+imgalt | EarthFixer. ¿Tienes dos minutos? Arregla una cosa pequeña.
+back | Volver a EarthFixer (en inglés)
+lede | Una pequeña rutina semanal para mantenerte fuerte, activo y en contacto con los demás al envejecer. Cada parte tiene alguna evidencia en personas detrás; la rutina en su conjunto no se ha probado. No necesita material especial y un principiante puede empezar esta semana. Marca cada parte cuando la hagas. Cada una se ilumina con su color cuando la cumples.
+notice | <strong>Información general, no es consejo de salud, médico ni legal.</strong> Debes hablar con un médico antes de cambiar tu rutina de salud o de vida, incluso antes de empezar cualquier cosa de esta página.
+before | Antes de empezar
+g1 | Entiendo que esto es información general, no consejo de salud, médico ni legal.
+g2 | Hablaré con un médico antes de cambiar mi rutina de salud o de vida.
+accept | Aceptar y continuar
+local | Tu aceptación se guarda solo en este navegador. No se nos envía nada.
+banner0 | 0 de 4 partes hechas esta semana
+thisweek | Esta semana
+weeks | Semanas
+slow | Lento
+warm | Cálido
+strong | Fuerte
+together | Juntos
+mod | Moderada
+modweak | Moderada a débil
+opinion | Opinión
+slowhow | Sentadilla isométrica en la pared. Con la espalda contra la pared, deslízate hasta doblar las rodillas, aguanta 2 minutos y descansa 1. Cuatro series al día, tres días a la semana. Unos 35 min.
+slowsafe | <strong>Seguridad:</strong> respira con normalidad todo el tiempo y nunca aguantes la respiración. Baja solo hasta donde te resulte cómodo y empieza con series más cortas si dos minutos es demasiado. Para si te duelen las rodillas. {EMERGENCY} Consulta antes a tu médico si tienes la tensión muy alta o aún sin controlar, o una enfermedad del corazón.
+day1 | Día 1
+day2 | Día 2
+day3 | Día 3
+holdlen | Duración
+s30 | 30 segundos
+m1 | 1 minuto
+m2 | 2 minutos
+tstart | Iniciar el temporizador
+pause | Pausa
+stop | Detener
+ticknext | Marcar el siguiente día
+timersafe | Pregunta a un médico antes de tu primera serie. Respira con normalidad todo el tiempo y nunca aguantes la respiración. Baja solo hasta donde te resulte cómodo y para si te duelen las rodillas. Si dos minutos es demasiado, empieza con series más cortas. {EMERGENCY}
+warmhow | Caminar a paso ligero o ir en bici hasta entrar en calor y quedarte algo sin aliento. 75 minutos a la semana: unos 11 minutos cada día, o 15 minutos cinco días. Además, corta los ratos largos sentado con unos minutos de pie.
+minutes | Minutos
+minus | Quitar 5 minutos
+stronghow | Dos sesiones con el peso del cuerpo que repetirás: sentadillas hasta una silla, flexiones en la pared o de rodillas, zancadas, subir un escalón. 30 minutos en total. A partir de los 65, incluye ejercicios de equilibrio en estas sesiones, como pide la guía británica. Si te has caído en el último año o te notas inestable, agárrate a una silla o a la pared en cada ejercicio, o empieza en una clase supervisada.
+ses1 | Sesión 1
+ses2 | Sesión 2
+togetherhow | Las mismas personas, la misma actividad, cada semana, durante al menos ocho semanas. Unos 60 minutos. Elige un grupo gratuito o barato, como un grupo de caminatas.
+went | Fui a mi grupo
+eat | Comer
+eatnote | Vacío a propósito. Según la lectura del autor, ningún hábito alimentario superó las cuatro pruebas.
+tests | Algo entra en el Suelo solo si supera cuatro pruebas: evidencia en personas sobre un resultado real o un marcador validado; sin material y casi gratis; un principiante puede empezar esta semana; y es lo bastante pequeño para caber en el total.
+howmuch | ¿Cuánto tiempo es?
+minweek | min a la semana
+hm0 | Unas 3 h 20 min
+ticks | Tus marcas y dónde se guardan
+tickstext | Tus marcas se guardan en este navegador, en este dispositivo, así que siguen ahí al cerrar la pestaña y reiniciar. Se pierden si borras los datos del sitio, usas una ventana privada o cambias de navegador o de dispositivo. Algunos navegadores también pueden borrar un sitio que no visitas desde hace tiempo. No se envía nada a ningún sitio, así que nadie puede recuperarlas por ti.
+keep | Para guardar una copia o pasarla a otro dispositivo: crea un código de copia, pégalo en un lugar seguro (una nota para ti) y vuelve a pegarlo aquí para restaurar.
+bk | Código de copia
+bkmake | Crear código de copia
+copy | Copiar
+restore | Restaurar desde el código
+clear | Borrar todas las marcas
+care1 | Las sentadillas en la pared suben la tensión mientras aguantas, así que respira con normalidad todo el tiempo y nunca aguantes la respiración. Consulta antes a tu médico si la tienes muy alta o aún sin controlar, o si tienes una enfermedad del corazón.
+care2 | Si tienes una dolencia con brotes, cambia en vez de parar: movimientos suaves de la articulación en lugar de cualquier cosa intensa sobre una articulación inflamada. Pregunta a tu médico qué significa «cambiar» en tu caso.
+care3 | A partir de los 65, la guía británica añade equilibrio y flexibilidad al menos 2 días a la semana. Una revisión Cochrane de personas de 60 años o más que viven en su casa halló que el ejercicio de equilibrio y funcional reducía la tasa de caídas en torno a una cuarta parte (39 estudios, 7920 personas, certeza alta). La revisión completa abarcó 108 ensayos. Sus búsquedas llegaron hasta mayo de 2018. Esta página no enseña equilibrio, así que, si puedes, apúntate a una clase de fuerza y equilibrio con un profesional titulado.
+care4 | El Suelo cubre movimiento, comida y compañía. No cubre el sueño, el tabaco, el alcohol ni las revisiones médicas. Importan y quedan fuera de esta página.
+care5 | Esto es información general, no consejo de salud, médico ni legal. Habla con un médico antes de cambiar tu rutina de salud o de vida. Cumplir el Suelo no es una puntuación de salud.
+sure | ¿Qué certeza hay?
+gslow | Moderada (calificación del autor; la revisión no evaluó la certeza). Ensayos aleatorizados agrupados hallaron que el entrenamiento isométrico bajaba la tensión en reposo, que es un marcador y no un resultado de salud, y solo 4 de los 24 resultados isométricos de la revisión venían de sentadillas en la pared. Las series de 2 minutos coinciden con los ensayos; las opciones cortas del temporizador son un comienzo más fácil y no son lo que se probó. La profundidad la eliges tú y puede ser menor, y esta versión suave no se ha probado.
+gwarm | Moderada para los 75 minutos: grandes estudios observacionales asocian la actividad moderada regular con menor riesgo de muerte temprana, pero quizá quienes ya se mueven más estén simplemente más sanos. Repartirla y cortar los ratos sentado sigue la guía británica. Débil para las pausas caminando: un ensayo de seis semanas con 30 adultos de 18 a 45 años con sobrepeso u obesidad y sin enfermedad crónica dividió 45 minutos diarios de caminata ligera, cinco días a la semana (tres veces la cantidad del Suelo), en paseos de cinco minutos más o menos cada hora. Eso mejoró algunas medidas de azúcar en sangre más que un solo paseo largo, sin cambios en la sensibilidad a la insulina, y en tiempo en rango el grupo de un solo paseo empeoró. El ensayo no tenía un grupo sin caminar.
+gstrong | Moderada a débil. La guía británica pide fortalecer los músculos al menos 2 días a la semana. Una revisión de 2022 de 16 estudios de cohortes asoció el fortalecimiento muscular con menor riesgo de muerte temprana y enfermedad grave, sobre todo entre unos 30 y 60 minutos a la semana; no puede demostrar causa, y sus autores calificaron su evidencia como muy baja en la mayoría de los resultados.
+gtog | Moderada a débil. Estudios observacionales asocian los lazos sociales fuertes con una vida más larga. Es una asociación, no una prueba de causa. Las ocho semanas y mantener el mismo grupo son diseño del autor y no se han probado.
+geat | Opinión.
+total | Las pruebas y el total son diseño del autor y nadie ha ensayado este conjunto. La guía británica (Chief Medical Officers, actualizada el 10 de julio de 2026) pide a los adultos de 19 a 64 años al menos 150 minutos de actividad moderada o 75 de intensa a la semana, más fortalecimiento al menos 2 días, actividad a diario y menos tiempo sentado. A partir de los 65 añade equilibrio y flexibilidad. Los 200 minutos del Suelo incluyen 75 aeróbicos, así que se quedan a propósito por debajo de ese objetivo. Tómalo como un punto de partida.
+grades | Las calificaciones son juicio del propio autor.
+sources | Ver las fuentes (en inglés)
+by | Longevidad Mínima Viable, de Gareth Wong, EarthFixer. Control del Suelo, 27 de diciembre de 2026. Revisión: octubre de 2027.
+disc | Información general, no es consejo de salud, médico ni legal. Habla antes con un médico.
+free | De uso gratuito. Esta página no vende nada, no pide nada y no envía nada a ningún sitio. La empresa que la aloja puede registrar datos técnicos, como tu dirección IP.
+who | Gareth Wong no es clínico. En su casa trabajan en otras ideas sobre actividad social y bienestar, así que tiene interés en que la gente se una a grupos. También hace un aceite de chile fermentado, que no está a la venta.
+nhs1 | Consejos del NHS sobre infarto (en inglés)
+nhs2 | Consejos del NHS sobre dolor en el pecho (en inglés)
+done | Hecho
+s_slow | {n} de 3 días
+s_strong | {n} de 2 sesiones
+s_warm | {n} de {t} min, faltan {left}
+notyet | Aún no esta semana
+tab | <span class="wk">Semana {w} ({n} de 4)</span>
+banner | {n} de 4 partes hechas esta semana
+allmet | Suelo cumplido esta semana
+weeksum | {n} de 4 semanas completas. Una semana cuenta cuando están hechas las cuatro partes.
+hm | Unas 3 h 20 min
+calcnote | Lento 35 + Cálido 75 + Fuerte 30 + Juntos 60. La hora de grupo se cuenta aparte, aunque sea activa, para que tus minutos de calor sigan repartidos por la mayoría de los días.
+bkmade | Código de copia creado. Cópialo y guárdalo en un lugar seguro.
+bkfirst | Primero crea un código de copia.
+copied | Copiado.
+selcopy | Selecciona y copia el código de arriba.
+badcode | Ese código no parece correcto. Pega un código de copia completo en el cuadro e inténtalo de nuevo.
+again | Pulsa otra vez para borrar todas las marcas
+restored | Restaurado.
+cleared | Borrado.
+getwall | Colócate en la pared
+hold | Serie {n} de 4
+rest | Descanso
+resume | Seguir
+complete | Hecho. Cuatro series completas.

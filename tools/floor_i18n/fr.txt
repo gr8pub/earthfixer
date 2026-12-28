@@ -1,0 +1,106 @@
+_tag | fr
+_name | Français
+_machine | Traduction réalisée par IA, non relue par un locuteur natif. La version anglaise fait référence.
+title | Bilan du Socle MVL
+ogtitle | Bilan du Socle MVL
+h1 | Bilan du Socle MVL
+desc | Une petite routine santé hebdomadaire et de petites façons d’aider autour de vous.
+imgalt | EarthFixer. Deux minutes devant vous ? Réparez une petite chose.
+back | Retour à EarthFixer (en anglais)
+lede | Une petite routine hebdomadaire pour rester fort, actif et entouré en vieillissant. Chaque partie s’appuie sur des données chez l’humain ; la routine dans son ensemble n’a pas été testée. Aucun matériel particulier, et un débutant peut commencer cette semaine. Cochez chaque partie quand vous la faites. Chacune s’allume de sa couleur quand elle est remplie.
+notice | <strong>Informations générales, pas un avis de santé, médical ou juridique.</strong> Vous devez parler à un médecin avant de changer vos habitudes de santé ou de vie, y compris avant de commencer quoi que ce soit sur cette page.
+before | Avant de commencer
+g1 | Je comprends qu’il s’agit d’informations générales, pas d’un avis de santé, médical ou juridique.
+g2 | Je parlerai à un médecin avant de changer mes habitudes de santé ou de vie.
+accept | Accepter et continuer
+local | Votre acceptation est enregistrée dans ce navigateur uniquement. Rien ne nous est envoyé.
+banner0 | 0 partie sur 4 faite cette semaine
+thisweek | Cette semaine
+weeks | Semaines
+slow | Lent
+warm | Chaud
+strong | Fort
+together | Ensemble
+mod | Modéré
+modweak | Modéré à faible
+opinion | Opinion
+slowhow | La chaise contre le mur. Dos au mur, glissez jusqu’à plier les genoux, tenez 2 minutes, reposez-vous 1 minute. Quatre tenues par jour, trois jours par semaine. Environ 35 min.
+slowsafe | <strong>Sécurité :</strong> respirez normalement tout du long et ne bloquez jamais votre souffle. Ne descendez qu’aussi bas que c’est confortable, et commencez par des tenues plus courtes si deux minutes, c’est trop. Arrêtez si vos genoux vous font mal. {EMERGENCY} Voyez d’abord votre médecin si votre tension est très élevée ou pas encore maîtrisée, ou si vous avez une maladie cardiaque.
+day1 | Jour 1
+day2 | Jour 2
+day3 | Jour 3
+holdlen | Durée
+s30 | 30 secondes
+m1 | 1 minute
+m2 | 2 minutes
+tstart | Lancer le minuteur
+pause | Pause
+stop | Arrêter
+ticknext | Cocher le jour suivant
+timersafe | Demandez à un médecin avant votre première tenue. Respirez normalement tout du long et ne bloquez jamais votre souffle. Ne descendez qu’aussi bas que c’est confortable, et arrêtez si vos genoux vous font mal. Si deux minutes, c’est trop, commencez par des tenues plus courtes. {EMERGENCY}
+warmhow | Marche rapide ou vélo, au point d’avoir chaud et d’être un peu essoufflé. 75 minutes par semaine : environ 11 minutes chaque jour, ou 15 minutes cinq jours. En plus, coupez les longues périodes assises par quelques minutes debout.
+minutes | Minutes
+minus | Retirer 5 minutes
+stronghow | Deux séances au poids du corps que vous répéterez : squats jusqu’à une chaise, pompes au mur ou sur les genoux, fentes, montées de marche. 30 minutes en tout. À partir de 65 ans, ajoutez des exercices d’équilibre à ces séances, comme le demandent les recommandations britanniques. Si vous êtes tombé au cours de l’année ou si vous vous sentez instable, tenez une chaise ou un mur pour chaque mouvement, ou commencez par un cours encadré.
+ses1 | Séance 1
+ses2 | Séance 2
+togetherhow | Les mêmes personnes, la même activité, chaque semaine, pendant au moins huit semaines. Environ 60 minutes. Choisissez un groupe gratuit ou peu coûteux, comme un groupe de marche.
+went | Je suis allé à mon groupe
+eat | Manger
+eatnote | Laissé vide exprès. Selon la lecture de l’auteur, aucune habitude alimentaire n’a passé les quatre tests.
+tests | Un élément n’entre dans le Socle que s’il passe quatre tests : des données chez l’humain sur un résultat réel ou un marqueur validé ; aucun matériel et presque gratuit ; un débutant peut commencer cette semaine ; et assez petit pour tenir dans le total.
+howmuch | Combien de temps ?
+minweek | min par semaine
+hm0 | Environ 3 h 20 min
+ticks | Vos coches et où elles sont gardées
+tickstext | Vos coches sont enregistrées dans ce navigateur, sur cet appareil : elles restent après la fermeture de l’onglet et un redémarrage. Elles sont perdues si vous effacez les données du site, utilisez une fenêtre privée ou changez de navigateur ou d’appareil. Certains navigateurs peuvent aussi effacer un site non visité depuis un moment. Rien n’est envoyé nulle part, personne ne peut donc les récupérer pour vous.
+keep | Pour garder une copie ou passer sur un autre appareil : créez un code de sauvegarde, collez-le en lieu sûr (une note pour vous), puis recollez-le ici pour restaurer.
+bk | Code de sauvegarde
+bkmake | Créer un code de sauvegarde
+copy | Copier
+restore | Restaurer depuis le code
+clear | Effacer toutes les coches
+care1 | La chaise contre le mur fait monter la tension pendant la tenue : respirez normalement tout du long et ne bloquez jamais votre souffle. Voyez d’abord votre médecin si la vôtre est très élevée ou pas encore maîtrisée, ou si vous avez une maladie cardiaque.
+care2 | Si vous vivez avec une affection à poussées, remplacez plutôt que d’arrêter : des mouvements doux d’amplitude à la place de tout effort intense sur une articulation enflammée. Demandez à votre médecin ce que « remplacer » veut dire pour vous.
+care3 | À partir de 65 ans, les recommandations britanniques ajoutent équilibre et souplesse au moins 2 jours par semaine. Une revue Cochrane portant sur des personnes de 60 ans et plus vivant à domicile a montré que les exercices d’équilibre et fonctionnels réduisaient le taux de chutes d’environ un quart (39 études, 7 920 personnes, certitude élevée). La revue entière couvrait 108 essais. Ses recherches allaient jusqu’en mai 2018. Cette page n’enseigne pas l’équilibre : si vous le pouvez, rejoignez un cours de force et d’équilibre encadré par une personne qualifiée.
+care4 | Le Socle couvre le mouvement, l’alimentation et la compagnie. Il ne couvre pas le sommeil, le tabac, l’alcool ni les dépistages médicaux. Ils comptent et restent hors de cette page.
+care5 | Ceci est une information générale, pas un avis de santé, médical ou juridique. Parlez à un médecin avant de changer vos habitudes de santé ou de vie. Remplir le Socle n’est pas une note de santé.
+sure | Quel niveau de certitude ?
+gslow | Modéré (note de l’auteur ; la revue n’a pas évalué la certitude). Des essais randomisés regroupés ont montré que l’entraînement isométrique abaissait la tension au repos, qui est un marqueur et non un résultat de santé, et seuls 4 des 24 résultats isométriques de la revue venaient de la chaise contre le mur. Les tenues de 2 minutes correspondent aux essais ; les durées plus courtes du minuteur sont un début plus facile et ne sont pas ce qui a été testé. La profondeur est laissée à votre choix et peut être moindre, et cette version douce n’a pas été testée.
+gwarm | Modéré pour les 75 minutes : de grandes études d’observation associent une activité modérée régulière à un moindre risque de décès précoce, mais les personnes qui bougent déjà plus sont peut-être simplement en meilleure santé. L’étaler et couper les périodes assises suit les recommandations britanniques. Faible pour les pauses marchées : un essai de six semaines chez 30 adultes de 18 à 45 ans en surpoids ou obèses et sans maladie chronique a réparti 45 minutes de marche rapide par jour, cinq jours par semaine (trois fois la quantité du Socle), en marches de cinq minutes environ toutes les heures. Certaines mesures de glycémie se sont améliorées davantage qu’avec une seule longue marche, sans changement de la sensibilité à l’insuline, et pour le temps dans la cible le groupe à une seule marche a fait moins bien. L’essai n’avait pas de groupe sans marche.
+gstrong | Modéré à faible. Les recommandations britanniques demandent du renforcement musculaire au moins 2 jours par semaine. Une revue de 2022 portant sur 16 études de cohorte a associé le renforcement musculaire à un moindre risque de décès précoce et de maladie grave, surtout entre 30 et 60 minutes par semaine environ ; elle ne peut pas montrer de cause, et ses auteurs jugeaient leurs données très faibles pour la plupart des résultats.
+gtog | Modéré à faible. Des études d’observation associent des liens sociaux forts à une vie plus longue. C’est une association, pas une preuve de cause. Les huit semaines et le fait de garder le même groupe sont un choix de l’auteur et n’ont pas été testés.
+geat | Opinion.
+total | Les tests et le total sont conçus par l’auteur, et personne n’a testé cet ensemble. Les recommandations britanniques (Chief Medical Officers, mises à jour le 10 juillet 2026) demandent aux adultes de 19 à 64 ans au moins 150 minutes d’activité modérée ou 75 d’activité intense par semaine, plus du renforcement au moins 2 jours, de l’activité chaque jour et moins de temps assis. À partir de 65 ans s’ajoutent équilibre et souplesse. Les 200 minutes du Socle comprennent 75 minutes d’endurance, donc restent volontairement sous cet objectif. Voyez-y un point de départ.
+grades | Les notes relèvent du jugement de l’auteur.
+sources | Voir les sources (en anglais)
+by | Longévité Minimale Viable, par Gareth Wong, EarthFixer. Bilan du Socle, 27 décembre 2026. Révision : octobre 2027.
+disc | Informations générales, pas un avis de santé, médical ou juridique. Parlez d’abord à un médecin.
+free | Gratuit. Cette page ne vend rien, ne demande rien et n’envoie rien nulle part. L’hébergeur peut enregistrer des données techniques, comme votre adresse IP.
+who | Gareth Wong n’est pas clinicien. Son foyer travaille sur d’autres idées autour de l’activité sociale et du bien-être, et a donc intérêt à ce que les gens rejoignent des groupes. Il fabrique aussi une huile pimentée fermentée, qui n’est pas en vente.
+nhs1 | Conseils du NHS sur la crise cardiaque (en anglais)
+nhs2 | Conseils du NHS sur la douleur thoracique (en anglais)
+done | Fait
+s_slow | {n} jours sur 3
+s_strong | {n} séances sur 2
+s_warm | {n} min sur {t}, encore {left}
+notyet | Pas encore cette semaine
+tab | <span class="wk">Semaine {w} ({n} sur 4)</span>
+allmet | Socle atteint cette semaine
+banner | Parties faites cette semaine : {n} sur 4
+weeksum | Semaines complètes : {n} sur 4. Une semaine compte quand les quatre parties sont faites.
+hm | Environ 3 h 20 min
+calcnote | Lent 35 + Chaud 75 + Fort 30 + Ensemble 60. L’heure en groupe est comptée à part, même si elle est active, pour que vos minutes « Chaud » restent réparties sur la plupart des jours.
+bkmade | Code de sauvegarde créé. Copiez-le et gardez-le en lieu sûr.
+bkfirst | Créez d’abord un code de sauvegarde.
+copied | Copié.
+selcopy | Sélectionnez et copiez le code ci-dessus.
+badcode | Ce code semble incorrect. Collez un code de sauvegarde entier dans la case et réessayez.
+again | Cliquez encore pour effacer toutes les coches
+restored | Restauré.
+cleared | Effacé.
+getwall | Placez-vous au mur
+hold | Tenue {n} sur 4
+rest | Repos
+resume | Reprendre
+complete | Terminé. Quatre tenues faites.

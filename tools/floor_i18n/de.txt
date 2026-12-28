@@ -1,0 +1,106 @@
+_tag | de
+_name | Deutsch
+_machine | KI-Übersetzung, nicht von Muttersprachlern geprüft. Maßgeblich ist die englische Fassung.
+title | MVL Fundament-Check
+ogtitle | MVL Fundament-Check
+h1 | MVL Fundament-Check
+desc | Eine kleine wöchentliche Gesundheitsroutine und kleine Wege, in Ihrem Umfeld zu helfen.
+imgalt | EarthFixer. Zwei Minuten Zeit? Bringen Sie eine kleine Sache in Ordnung.
+back | Zurück zu EarthFixer (auf Englisch)
+lede | Eine kleine wöchentliche Routine, um im Alter kräftig, aktiv und verbunden zu bleiben. Für jeden Teil gibt es Belege aus Studien am Menschen; die Routine als Ganzes wurde nicht getestet. Sie braucht keine besondere Ausrüstung, und Einsteiger können diese Woche beginnen. Tippen Sie jeden Teil an, wenn Sie ihn machen. Jeder leuchtet in seiner Farbe, wenn er erfüllt ist.
+notice | <strong>Allgemeine Informationen, keine Gesundheits-, medizinische oder Rechtsberatung.</strong> Sie müssen mit einer Ärztin oder einem Arzt sprechen, bevor Sie Ihre Gesundheits- oder Lebensroutine ändern, auch bevor Sie irgendetwas auf dieser Seite beginnen.
+before | Bevor Sie anfangen
+g1 | Ich verstehe, dass dies allgemeine Informationen sind, keine Gesundheits-, medizinische oder Rechtsberatung.
+g2 | Ich spreche mit einer Ärztin oder einem Arzt, bevor ich meine Gesundheits- oder Lebensroutine ändere.
+accept | Zustimmen und weiter
+local | Ihre Zustimmung wird nur in diesem Browser gespeichert. An uns wird nichts gesendet.
+banner0 | 0 von 4 Teilen diese Woche erledigt
+thisweek | Diese Woche
+weeks | Wochen
+slow | Langsam
+warm | Warm
+strong | Stark
+together | Gemeinsam
+mod | Mittel
+modweak | Mittel bis schwach
+opinion | Meinung
+slowhow | Wandsitzen. Mit dem Rücken an der Wand nach unten gleiten, bis die Knie gebeugt sind, 2 Minuten halten, 1 Minute ruhen. Vier Durchgänge am Tag, drei Tage pro Woche. Etwa 35 Min.
+slowsafe | <strong>Sicherheit:</strong> Atmen Sie die ganze Zeit normal und halten Sie nie die Luft an. Gehen Sie nur so tief, wie es angenehm ist, und beginnen Sie mit kürzeren Zeiten, wenn zwei Minuten zu viel sind. Hören Sie auf, wenn die Knie schmerzen. {EMERGENCY} Sprechen Sie vorher mit Ihrer Hausärztin oder Ihrem Hausarzt, wenn Ihr Blutdruck sehr hoch oder noch nicht eingestellt ist oder Sie eine Herzerkrankung haben.
+day1 | Tag 1
+day2 | Tag 2
+day3 | Tag 3
+holdlen | Haltedauer
+s30 | 30 Sekunden
+m1 | 1 Minute
+m2 | 2 Minuten
+tstart | Timer fürs Wandsitzen starten
+pause | Pause
+stop | Stopp
+ticknext | Nächsten Tag abhaken
+timersafe | Fragen Sie vor Ihrem ersten Durchgang eine Ärztin oder einen Arzt. Atmen Sie die ganze Zeit normal und halten Sie nie die Luft an. Gehen Sie nur so tief, wie es angenehm ist, und hören Sie auf, wenn die Knie schmerzen. Wenn zwei Minuten zu viel sind, beginnen Sie mit kürzeren Zeiten. {EMERGENCY}
+warmhow | Zügiges Gehen oder Radfahren, bis Ihnen warm ist und Sie leicht außer Atem sind. 75 Minuten pro Woche: etwa 11 Minuten täglich oder 15 Minuten an fünf Tagen. Unterbrechen Sie außerdem langes Sitzen mit ein paar Minuten auf den Beinen.
+minutes | Minuten
+minus | 5 Minuten abziehen
+stronghow | Zwei Einheiten mit dem eigenen Körpergewicht, die Sie wiederholen: Kniebeugen bis zum Stuhl, Liegestütze an der Wand oder auf den Knien, Ausfallschritte, Stufensteigen. Zusammen 30 Minuten. Ab 65 gehören Gleichgewichtsübungen dazu, wie es die britischen Empfehlungen verlangen. Wenn Sie im letzten Jahr gestürzt sind oder sich unsicher fühlen, halten Sie sich bei jeder Übung an Stuhl oder Wand fest oder beginnen Sie in einem angeleiteten Kurs.
+ses1 | Einheit 1
+ses2 | Einheit 2
+togetherhow | Dieselben Menschen, dieselbe Aktivität, jede Woche, mindestens acht Wochen lang. Etwa 60 Minuten. Wählen Sie eine kostenlose oder günstige Gruppe, zum Beispiel eine Gehgruppe.
+went | Ich war in meiner Gruppe
+eat | Essen
+eatnote | Absichtlich leer. Nach Einschätzung des Autors hat keine Essgewohnheit alle vier Prüfungen bestanden.
+tests | Etwas gehört nur ins Fundament, wenn es vier Prüfungen besteht: Belege am Menschen zu einem echten Ergebnis oder einem anerkannten Messwert; keine Ausrüstung und fast kostenlos; Einsteiger können diese Woche beginnen; und klein genug, um in die Gesamtzeit zu passen.
+howmuch | Wie viel Zeit ist das?
+minweek | Min pro Woche
+hm0 | Etwa 3 Std. 20 Min.
+ticks | Ihre Häkchen und wo sie liegen
+tickstext | Ihre Häkchen werden in diesem Browser auf diesem Gerät gespeichert und bleiben auch nach dem Schließen des Tabs und einem Neustart erhalten. Sie gehen verloren, wenn Sie Websitedaten löschen, ein privates Fenster nutzen oder Browser oder Gerät wechseln. Manche Browser löschen auch Websites, die längere Zeit nicht besucht wurden. Es wird nichts irgendwohin gesendet, daher kann sie niemand für Sie wiederherstellen.
+keep | Um eine Kopie zu behalten oder das Gerät zu wechseln: Sicherungscode erstellen, an einem sicheren Ort einfügen (eine Notiz an sich selbst) und zum Wiederherstellen hier wieder einfügen.
+bk | Sicherungscode
+bkmake | Sicherungscode erstellen
+copy | Kopieren
+restore | Aus Code wiederherstellen
+clear | Alle Häkchen löschen
+care1 | Wandsitzen erhöht während des Haltens den Blutdruck, atmen Sie also die ganze Zeit normal und halten Sie nie die Luft an. Sprechen Sie vorher mit Ihrer Hausärztin oder Ihrem Hausarzt, wenn Ihr Blutdruck sehr hoch oder noch nicht eingestellt ist oder Sie eine Herzerkrankung haben.
+care2 | Wenn Sie mit einer Erkrankung leben, die in Schüben kommt, tauschen Sie statt aufzuhören: sanfte Bewegungen im vollen Umfang statt Anstrengung für ein entzündetes Gelenk. Fragen Sie in Ihrer Praxis, was „tauschen“ für Sie bedeutet.
+care3 | Ab 65 kommen nach den britischen Empfehlungen Gleichgewicht und Beweglichkeit an mindestens 2 Tagen pro Woche hinzu. Eine Cochrane-Übersicht zu Menschen ab 60, die zu Hause leben, ergab, dass Gleichgewichts- und funktionelles Training die Sturzrate um etwa ein Viertel senkte (39 Studien, 7.920 Personen, hohe Sicherheit). Die gesamte Übersicht umfasste 108 Studien. Die Suche reichte bis Mai 2018. Diese Seite vermittelt kein Gleichgewichtstraining; besuchen Sie, wenn möglich, einen qualifiziert geleiteten Kraft- und Gleichgewichtskurs.
+care4 | Das Fundament umfasst Bewegung, Essen und Gesellschaft. Schlaf, Rauchen, Alkohol und Vorsorgeuntersuchungen gehören nicht dazu. Sie sind wichtig und liegen außerhalb dieser Seite.
+care5 | Dies sind allgemeine Informationen, keine Gesundheits-, medizinische oder Rechtsberatung. Sprechen Sie mit einer Ärztin oder einem Arzt, bevor Sie Ihre Gesundheits- oder Lebensroutine ändern. Das Fundament zu erfüllen ist kein Gesundheitswert.
+sure | Wie sicher ist das?
+gslow | Mittel (Bewertung des Autors; die Übersicht hat die Sicherheit nicht bewertet). Zusammengefasste randomisierte Studien zeigten, dass isometrisches Training den Ruheblutdruck senkte, einen Messwert und kein Gesundheitsergebnis, und nur 4 der 24 isometrischen Ergebnisse der Übersicht stammten vom Wandsitzen. Die 2-Minuten-Durchgänge entsprechen den Studien; die kürzeren Zeiten im Timer sind ein leichterer Einstieg und wurden nicht getestet. Die Tiefe bestimmen Sie selbst, sie kann flacher sein, und diese sanftere Form wurde nicht getestet.
+gwarm | Mittel für die 75 Minuten: Große Beobachtungsstudien verbinden regelmäßige mäßige Aktivität mit einem geringeren Risiko für einen frühen Tod, doch wer sich ohnehin mehr bewegt, ist vielleicht einfach gesünder. Das Verteilen und das Unterbrechen des Sitzens folgen den britischen Empfehlungen. Schwach für Gehpausen: Eine sechswöchige Studie mit 30 Erwachsenen von 18 bis 45 Jahren mit Übergewicht oder Adipositas und ohne chronische Krankheit teilte 45 Minuten tägliches zügiges Gehen an fünf Tagen pro Woche (das Dreifache der Menge im Fundament) in Fünf-Minuten-Gänge etwa jede Stunde. Das verbesserte einige Blutzuckerwerte stärker als ein langer Gang, die Insulinempfindlichkeit blieb unverändert, und bei der Zeit im Zielbereich verschlechterte sich die Gruppe mit einem Gang. Eine Gruppe ohne Gehen gab es nicht.
+gstrong | Mittel bis schwach. Die britischen Empfehlungen verlangen Muskelkräftigung an mindestens 2 Tagen pro Woche. Eine Übersicht von 2022 über 16 Kohortenstudien verband Muskelkräftigung mit einem geringeren Risiko für frühen Tod und schwere Krankheit, am stärksten bei etwa 30 bis 60 Minuten pro Woche; eine Ursache kann sie nicht belegen, und die Autoren bewerteten ihre Evidenz für die meisten Ergebnisse als sehr niedrig.
+gtog | Mittel bis schwach. Beobachtungsstudien verbinden starke soziale Bindungen mit längerem Leben. Das ist ein Zusammenhang, kein Beweis für eine Ursache. Die acht Wochen und das Bleiben in derselben Gruppe sind die Idee des Autors und wurden nicht getestet.
+geat | Meinung.
+total | Die Prüfungen und die Gesamtzeit stammen vom Autor, und niemand hat dieses Paket in einer Studie getestet. Die britischen Empfehlungen (Chief Medical Officers, Stand 10. Juli 2026) verlangen von Erwachsenen zwischen 19 und 64 mindestens 150 Minuten mäßige oder 75 Minuten intensive Aktivität pro Woche, dazu Kräftigung an mindestens 2 Tagen, tägliche Bewegung und weniger Sitzen. Ab 65 kommen Gleichgewicht und Beweglichkeit hinzu. Die 200 Minuten des Fundaments enthalten 75 Ausdauerminuten und liegen damit bewusst unter diesem Ziel. Sehen Sie es als Einstieg.
+grades | Die Bewertungen sind das eigene Urteil des Autors.
+sources | Quellen ansehen (auf Englisch)
+by | Minimum Viable Longevity von Gareth Wong, EarthFixer. Fundament-Check, 27. Dezember 2026. Überprüfung: Oktober 2027.
+disc | Allgemeine Informationen, keine Gesundheits-, medizinische oder Rechtsberatung. Sprechen Sie zuerst mit einer Ärztin oder einem Arzt.
+free | Kostenlos. Diese Seite verkauft nichts, verlangt nichts und sendet nichts irgendwohin. Der Hosting-Anbieter kann technische Daten wie Ihre IP-Adresse protokollieren.
+who | Gareth Wong ist kein Kliniker. In seinem Haushalt wird an anderen Ideen zu sozialer Aktivität und Wohlbefinden gearbeitet, er hat also ein Interesse daran, dass Menschen Gruppen beitreten. Er stellt auch ein fermentiertes Chiliöl her, das nicht verkauft wird.
+nhs1 | NHS-Hinweise zum Herzinfarkt (auf Englisch)
+nhs2 | NHS-Hinweise zu Brustschmerzen (auf Englisch)
+done | Erledigt
+s_slow | {n} von 3 Tagen
+s_strong | {n} von 2 Einheiten
+s_warm | {n} von {t} Min., noch {left}
+notyet | Diese Woche noch nicht
+tab | <span class="wk">Woche {w} ({n} von 4)</span>
+allmet | Fundament diese Woche erreicht
+banner | {n} von 4 Teilen diese Woche erledigt
+weeksum | {n} von 4 Wochen vollständig. Eine Woche zählt, wenn alle vier Teile erledigt sind.
+hm | Etwa 3 Std. 20 Min.
+calcnote | Langsam 35 + Warm 75 + Stark 30 + Gemeinsam 60. Die Gruppenstunde zählt gesondert, auch wenn sie aktiv ist, damit Ihre Warm-Minuten über die meisten Tage verteilt bleiben.
+bkmade | Sicherungscode erstellt. Kopieren Sie ihn und bewahren Sie ihn sicher auf.
+bkfirst | Erstellen Sie zuerst einen Sicherungscode.
+copied | Kopiert.
+selcopy | Markieren und kopieren Sie den Code oben.
+badcode | Dieser Code sieht nicht richtig aus. Fügen Sie einen vollständigen Sicherungscode in das Feld ein und versuchen Sie es erneut.
+again | Zum Löschen aller Häkchen noch einmal klicken
+restored | Wiederhergestellt.
+cleared | Gelöscht.
+getwall | Gehen Sie an die Wand
+hold | Halten {n} von 4
+rest | Pause
+resume | Weiter
+complete | Fertig. Vier Durchgänge geschafft.

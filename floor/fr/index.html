@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6EJWKasK4hNB1k0YmKpf99Qp/HofUGJ5FSpITnabIjo=' 'sha256-ZM8e65e+WlgHqEa8S5hZdJo+71D1kdUcwWMLgyKwYBU='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bilan du Socle MVL</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EarthFixer">
+<meta property="og:title" content="Bilan du Socle MVL">
+<meta property="og:description" content="Une petite routine santé hebdomadaire et de petites façons d’aider autour de vous.">
+<meta property="og:url" content="https://fix.earthfixer.org/floor/fr/">
+<meta property="og:image" content="https://fix.earthfixer.org/card-v2.jpg">
+<meta property="og:image:secure_url" content="https://fix.earthfixer.org/card-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EarthFixer. Deux minutes devant vous ? Réparez une petite chose.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bilan du Socle MVL">
+<meta name="twitter:description" content="Une petite routine santé hebdomadaire et de petites façons d’aider autour de vous.">
+<meta name="twitter:image" content="https://fix.earthfixer.org/card-v2.jpg">
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* Layout concept: a tiled floor. Four tiles start as outlines and fill with their own colour when met; when all four are met they close up into one solid block. */
+:root {
+  --bg: #eceff2;
+  --surface: #ffffff;
+  --fg: #131c25;
+  --muted: #4f5d6a;
+  --line: #c9d1d8;
+  --accent: #0b6b73;
+  --warn: #9a4310;
+  --h-slow: #2457a6;
+  --h-warm: #b9501a;
+  --h-strong: #2b7a37;
+  --h-together: #6a3f9f;
+  --on-hue: #ffffff;
+  --t-slow: #dbe6f5;
+  --t-warm: #f6e0d2;
+  --t-strong: #dcebdc;
+  --t-together: #e8dff2;
+  --font-head: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1419; --surface: #172029; --fg: #e6ecf1; --muted: #9aa7b3; --line: #2b3640; --accent: #4fc3cc; --warn: #f2a66b;
+    --h-slow: #7fb0f5; --h-warm: #f59b62; --h-strong: #7cd389; --h-together: #bc9bea; --on-hue: #0c1116;
+    --t-slow: #1d2b3f; --t-warm: #3a2a1f; --t-strong: #1f3322; --t-together: #2d2340;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1419; --surface: #172029; --fg: #e6ecf1; --muted: #9aa7b3; --line: #2b3640; --accent: #4fc3cc; --warn: #f2a66b;
+  --h-slow: #7fb0f5; --h-warm: #f59b62; --h-strong: #7cd389; --h-together: #bc9bea; --on-hue: #0c1116;
+  --t-slow: #1d2b3f; --t-warm: #3a2a1f; --t-strong: #1f3322; --t-together: #2d2340;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 800px; margin: 0 auto; padding-block: 24px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 26px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.25rem; font-weight: 700; }
+h3 { font-size: 1rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+header, section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.badge { align-self: flex-start; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--warn); border: 1px solid var(--warn); padding: 2px 10px; border-radius: 99px; }
+.lede { max-width: 62ch; color: var(--muted); }
+.notice { border: 2px solid var(--warn); border-radius: 10px; padding: 10px 14px; }
+
+.banner { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.banner .txt { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; }
+.segs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; height: 10px; }
+.segs i { border-radius: 99px; background: var(--line); }
+.segs i[data-k="slow"].on { background: var(--h-slow); }
+.segs i[data-k="warm"].on { background: var(--h-warm); }
+.segs i[data-k="strong"].on { background: var(--h-strong); }
+.segs i[data-k="together"].on { background: var(--h-together); }
+.banner[data-all="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.banner[data-all="true"] .segs { height: 14px; gap: 0; }
+.banner[data-all="true"] .segs i { border-radius: 0; }
+
+.weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.weeks button { font: inherit; text-align: left; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 44px; }
+.weeks button[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.weeks .wk { font-weight: 600; }
+.dots { display: flex; gap: 4px; }
+.dots i { width: 12px; height: 12px; border-radius: 3px; background: var(--line); }
+.dots i.on[data-k="slow"] { background: var(--h-slow); }
+.dots i.on[data-k="warm"] { background: var(--h-warm); }
+.dots i.on[data-k="strong"] { background: var(--h-strong); }
+.dots i.on[data-k="together"] { background: var(--h-together); }
+
+.floor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tile { --h: var(--h-slow); --t: var(--t-slow); background: var(--surface); border: 2px solid var(--h); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; color: var(--fg); }
+.tile[data-k="slow"] { --h: var(--h-slow); --t: var(--t-slow); }
+.tile[data-k="warm"] { --h: var(--h-warm); --t: var(--t-warm); }
+.tile[data-k="strong"] { --h: var(--h-strong); --t: var(--t-strong); }
+.tile[data-k="together"] { --h: var(--h-together); --t: var(--t-together); }
+.tile .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tile .trust { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.8; white-space: nowrap; }
+.tile p.how { font-size: 0.92rem; }
+.tile .status { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.bar { height: 10px; border-radius: 99px; background: var(--t); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--h); }
+.ctrls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tog, .add { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 14px; border-radius: 8px; cursor: pointer; background: transparent; color: var(--fg); border: 2px solid var(--h); }
+.tog[aria-pressed="true"] { background: var(--h); color: var(--on-hue); }
+[hidden] { display: none !important; }
+.timerbox { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.timer { display: flex; flex-direction: column; gap: 6px; }
+.timer .phase { font-weight: 600; }
+.timer .clock { font-family: var(--font-head); font-size: 3.2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.warm-in { display: flex; align-items: center; gap: 8px; }
+.warm-in select { font: inherit; background: var(--bg); color: var(--fg); border: 2px solid var(--h); border-radius: 8px; min-height: 44px; padding: 6px 10px; }
+.tile[data-met="true"] .warm-in select { color: var(--fg); }
+.warm-in input { width: 5.5rem; font: inherit; font-variant-numeric: tabular-nums; background: var(--bg); color: var(--fg); border: 2px solid var(--h); border-radius: 8px; padding: 8px 10px; min-height: 44px; }
+.tile[data-met="true"] { background: var(--h); color: var(--on-hue); }
+.tile[data-met="true"] .bar { background: rgba(255,255,255,0.35); }
+.tile[data-met="true"] .bar i { background: var(--on-hue); }
+.tile[data-met="true"] .tog, .tile[data-met="true"] .add { color: var(--on-hue); border-color: var(--on-hue); }
+.tile[data-met="true"] .tog[aria-pressed="true"] { background: var(--on-hue); color: var(--h); }
+.tile[data-met="true"] .warm-in input { background: transparent; color: var(--on-hue); border-color: var(--on-hue); }
+.floor[data-all="true"] { gap: 0; }
+.floor[data-all="true"] .tile { border-radius: 0; }
+.floor[data-all="true"] .tile:nth-child(1) { border-top-left-radius: 14px; }
+.floor[data-all="true"] .tile:nth-child(2) { border-top-right-radius: 14px; }
+.floor[data-all="true"] .tile:nth-child(3) { border-bottom-left-radius: 14px; }
+.floor[data-all="true"] .tile:nth-child(4) { border-bottom-right-radius: 14px; }
+.eat { border: 2px dashed var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.eat .trust { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+.calc .big { font-family: var(--font-head); font-size: 2.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.calc .big small { font-size: 1rem; font-weight: 500; color: var(--muted); margin-left: 6px; }
+.toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 500; min-width: 0; }
+.toggle input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.calc-note { flex-basis: 100%; }
+
+.data { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.data textarea { width: 100%; min-height: 4.5rem; font: 0.8rem/1.4 ui-monospace, Menlo, Consolas, monospace; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; resize: vertical; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { font: inherit; font-weight: 500; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; min-height: 44px; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+ul.plain { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+.grades { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.grades th, .grades td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.grades th { font-weight: 600; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 600px) {
+  .floor { grid-template-columns: minmax(0, 1fr); }
+  .floor[data-all="true"] .tile:nth-child(n) { border-radius: 0; }
+  .floor[data-all="true"] .tile:nth-child(1) { border-top-left-radius: 14px; border-top-right-radius: 14px; }
+  .floor[data-all="true"] .tile:nth-child(4) { border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }
+  .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar i, .tile, .segs i { transition: width 0.25s ease, background-color 0.25s ease, color 0.25s ease; }
+  .floor { transition: gap 0.3s ease; }
+}
+</style>
+
+<meta name="theme-color" content="#0f1419">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../../">Retour à EarthFixer (en anglais)</a>
+    <p class="small" data-langs><a lang="en" hreflang="en" href="../">English</a> · <a lang="es" hreflang="es" href="../es/">Español</a> · <b lang="fr">Français</b> · <a lang="de" hreflang="de" href="../de/">Deutsch</a> · <a lang="ja" hreflang="ja" href="../ja/">日本語</a> · <a lang="zh-CN" hreflang="zh-CN" href="../zh-cn/">简体中文</a> · <a lang="zh-HK" hreflang="zh-HK" href="../zh-hk/">繁體中文（香港）</a> · <a lang="zh-TW" hreflang="zh-TW" href="../zh-tw/">繁體中文（台灣）</a></p>
+    <p class="small muted">Traduction réalisée par IA, non relue par un locuteur natif. La version anglaise fait référence. <a lang="en" hreflang="en" href="../">English</a></p>
+    <h1>Bilan du Socle MVL</h1>
+    <p class="lede">Une petite routine hebdomadaire pour rester fort, actif et entouré en vieillissant. Chaque partie s’appuie sur des données chez l’humain ; la routine dans son ensemble n’a pas été testée. Aucun matériel particulier, et un débutant peut commencer cette semaine. Cochez chaque partie quand vous la faites. Chacune s’allume de sa couleur quand elle est remplie.</p>
+    <p class="notice"><strong>Informations générales, pas un avis de santé, médical ou juridique.</strong> Vous devez parler à un médecin avant de changer vos habitudes de santé ou de vie, y compris avant de commencer quoi que ce soit sur cette page.</p>
+    <div class="data" id="gate" hidden>
+      <h2>Avant de commencer</h2>
+      <label class="toggle"><input type="checkbox" id="g1"><span>Je comprends qu’il s’agit d’informations générales, pas d’un avis de santé, médical ou juridique.</span></label>
+      <label class="toggle"><input type="checkbox" id="g2"><span>Je parlerai à un médecin avant de changer mes habitudes de santé ou de vie.</span></label>
+      <div class="btns"><button type="button" class="btn primary" id="gOk" disabled>Accepter et continuer</button></div>
+      <p class="small muted">Votre acceptation est enregistrée dans ce navigateur uniquement. Rien ne nous est envoyé.</p>
+    </div>
+    <div class="banner" id="banner" data-all="false" role="status" aria-live="polite">
+      <div class="txt" id="bannerText">0 partie sur 4 faite cette semaine</div>
+      <div class="segs" aria-hidden="true"><i data-k="slow"></i><i data-k="warm"></i><i data-k="strong"></i><i data-k="together"></i></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="track-h">
+    <h2 id="track-h">Cette semaine</h2>
+    <div class="weeks" role="tablist" aria-label="Semaines" id="weekTabs"></div>
+
+    <div class="floor" id="floor" data-all="false">
+      <article class="tile" data-k="slow" data-met="false">
+        <div class="top"><h3>Lent</h3><span class="trust">Modéré</span></div>
+        <p class="how">La chaise contre le mur. Dos au mur, glissez jusqu’à plier les genoux, tenez 2 minutes, reposez-vous 1 minute. Quatre tenues par jour, trois jours par semaine. Environ 35 min.</p>
+        <p class="how"><strong>Sécurité :</strong> respirez normalement tout du long et ne bloquez jamais votre souffle. Ne descendez qu’aussi bas que c’est confortable, et commencez par des tenues plus courtes si deux minutes, c’est trop. Arrêtez si vos genoux vous font mal. Arrêtez si vous avez des vertiges, le cœur qui s’emballe, une douleur dans la poitrine ou du mal à respirer. Appelez les secours (15 ou 112 en France, 112 dans l’UE, 999 au Royaume-Uni ; ailleurs, le numéro local) en cas de douleur à la poitrine soudaine, ou ressentie comme un serrement, une pression, une brûlure ou une indigestion ; si la douleur s’étend au bras gauche ou droit, au cou, à la mâchoire, à l’estomac ou au dos ; si la douleur s’accompagne de sueurs, de nausées, d’étourdissements ou d’essoufflement ; si vous avez du mal à respirer ; si les lèvres ou la peau deviennent pâles, bleues ou grises ; ou si quelqu’un perd connaissance. Voyez d’abord votre médecin si votre tension est très élevée ou pas encore maîtrisée, ou si vous avez une maladie cardiaque.</p>
+        <div class="ctrls">
+          <button type="button" class="tog" data-act="tog" data-k="slow" data-i="0" aria-pressed="false">Jour 1</button>
+          <button type="button" class="tog" data-act="tog" data-k="slow" data-i="1" aria-pressed="false">Jour 2</button>
+          <button type="button" class="tog" data-act="tog" data-k="slow" data-i="2" aria-pressed="false">Jour 3</button>
+        </div>
+        <div class="timerbox">
+          <div class="warm-in"><label for="tLen" class="small">Durée</label><select id="tLen"><option value="30">30 secondes</option><option value="60">1 minute</option><option value="120" selected>2 minutes</option></select></div>
+          <button type="button" class="add" id="tStart">Lancer le minuteur</button>
+          <div class="timer" id="timer" hidden>
+            <p class="phase" id="tPhase" aria-live="polite"></p>
+            <p class="clock" id="tClock">2:00</p>
+            <div class="ctrls">
+              <button type="button" class="add" id="tPause">Pause</button>
+              <button type="button" class="add" id="tStop">Arrêter</button>
+              <button type="button" class="add" id="tTick" hidden>Cocher le jour suivant</button>
+            </div>
+            <p class="small">Demandez à un médecin avant votre première tenue. Respirez normalement tout du long et ne bloquez jamais votre souffle. Ne descendez qu’aussi bas que c’est confortable, et arrêtez si vos genoux vous font mal. Si deux minutes, c’est trop, commencez par des tenues plus courtes. Arrêtez si vous avez des vertiges, le cœur qui s’emballe, une douleur dans la poitrine ou du mal à respirer. Appelez les secours (15 ou 112 en France, 112 dans l’UE, 999 au Royaume-Uni ; ailleurs, le numéro local) en cas de douleur à la poitrine soudaine, ou ressentie comme un serrement, une pression, une brûlure ou une indigestion ; si la douleur s’étend au bras gauche ou droit, au cou, à la mâchoire, à l’estomac ou au dos ; si la douleur s’accompagne de sueurs, de nausées, d’étourdissements ou d’essoufflement ; si vous avez du mal à respirer ; si les lèvres ou la peau deviennent pâles, bleues ou grises ; ou si quelqu’un perd connaissance.</p>
+          </div>
+        </div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p class="status" data-status="slow"></p>
+      </article>
+
+      <article class="tile" data-k="warm" data-met="false">
+        <div class="top"><h3>Chaud</h3><span class="trust">Modéré</span></div>
+        <p class="how">Marche rapide ou vélo, au point d’avoir chaud et d’être un peu essoufflé. 75 minutes par semaine : environ 11 minutes chaque jour, ou 15 minutes cinq jours. En plus, coupez les longues périodes assises par quelques minutes debout.</p>
+        <div class="ctrls">
+          <div class="warm-in"><label for="warm" class="small">Minutes</label><input type="number" id="warm" min="0" max="999" step="5" inputmode="numeric"></div>
+          <button type="button" class="add" data-act="add" data-n="10">+10</button>
+          <button type="button" class="add" data-act="add" data-n="15">+15</button>
+          <button type="button" class="add" data-act="add" data-n="30">+30</button>
+          <button type="button" class="add" data-act="add" data-n="-5" aria-label="Retirer 5 minutes">-5</button>
+        </div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p class="status" data-status="warm"></p>
+      </article>
+
+      <article class="tile" data-k="strong" data-met="false">
+        <div class="top"><h3>Fort</h3><span class="trust">Modéré à faible</span></div>
+        <p class="how">Deux séances au poids du corps que vous répéterez : squats jusqu’à une chaise, pompes au mur ou sur les genoux, fentes, montées de marche. 30 minutes en tout. À partir de 65 ans, ajoutez des exercices d’équilibre à ces séances, comme le demandent les recommandations britanniques. Si vous êtes tombé au cours de l’année ou si vous vous sentez instable, tenez une chaise ou un mur pour chaque mouvement, ou commencez par un cours encadré.</p>
+        <div class="ctrls">
+          <button type="button" class="tog" data-act="tog" data-k="strong" data-i="0" aria-pressed="false">Séance 1</button>
+          <button type="button" class="tog" data-act="tog" data-k="strong" data-i="1" aria-pressed="false">Séance 2</button>
+        </div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p class="status" data-status="strong"></p>
+      </article>
+
+      <article class="tile" data-k="together" data-met="false">
+        <div class="top"><h3>Ensemble</h3><span class="trust">Modéré à faible</span></div>
+        <p class="how">Les mêmes personnes, la même activité, chaque semaine, pendant au moins huit semaines. Environ 60 minutes. Choisissez un groupe gratuit ou peu coûteux, comme un groupe de marche.</p>
+        <div class="ctrls">
+          <button type="button" class="tog" data-act="tog" data-k="together" aria-pressed="false">Je suis allé à mon groupe</button>
+        </div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p class="status" data-status="together"></p>
+      </article>
+    </div>
+
+    <div class="eat">
+      <h3>Manger</h3>
+      <span>Laissé vide exprès. Selon la lecture de l’auteur, aucune habitude alimentaire n’a passé les quatre tests.</span>
+      <span class="trust">Opinion</span>
+    </div>
+    <p class="muted small" id="weekSummary"></p>
+    <p class="muted small">Un élément n’entre dans le Socle que s’il passe quatre tests : des données chez l’humain sur un résultat réel ou un marqueur validé ; aucun matériel et presque gratuit ; un débutant peut commencer cette semaine ; et assez petit pour tenir dans le total.</p>
+  </section>
+
+  <section aria-labelledby="calc-h">
+    <h2 id="calc-h">Combien de temps ?</h2>
+    <div class="calc">
+      <div>
+        <div class="big"><span id="calcMin">200</span><small>min par semaine</small></div>
+        <p class="muted small" id="calcHm">Environ 3 h 20 min</p>
+      </div>
+      <p class="muted small calc-note" id="calcNote"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="data-h">
+    <h2 id="data-h">Vos coches et où elles sont gardées</h2>
+    <div class="data">
+      <p>Vos coches sont enregistrées dans ce navigateur, sur cet appareil : elles restent après la fermeture de l’onglet et un redémarrage. Elles sont perdues si vous effacez les données du site, utilisez une fenêtre privée ou changez de navigateur ou d’appareil. Certains navigateurs peuvent aussi effacer un site non visité depuis un moment. Rien n’est envoyé nulle part, personne ne peut donc les récupérer pour vous.</p>
+      <p class="small muted">Pour garder une copie ou passer sur un autre appareil : créez un code de sauvegarde, collez-le en lieu sûr (une note pour vous), puis recollez-le ici pour restaurer.</p>
+      <label for="bk" class="small">Code de sauvegarde</label>
+      <textarea id="bk" spellcheck="false" autocomplete="off"></textarea>
+      <div class="btns">
+        <button type="button" class="btn primary" id="bkMake">Créer un code de sauvegarde</button>
+        <button type="button" class="btn" id="bkCopy">Copier</button>
+        <button type="button" class="btn" id="bkRestore">Restaurer depuis le code</button>
+        <button type="button" class="btn" id="reset">Effacer toutes les coches</button>
+      </div>
+      <p class="small" id="bkMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="care-h">
+    <h2 id="care-h">Avant de commencer</h2>
+    <ul class="plain">
+      <li>La chaise contre le mur fait monter la tension pendant la tenue : respirez normalement tout du long et ne bloquez jamais votre souffle. Voyez d’abord votre médecin si la vôtre est très élevée ou pas encore maîtrisée, ou si vous avez une maladie cardiaque.</li>
+      <li>Si vous vivez avec une affection à poussées, remplacez plutôt que d’arrêter : des mouvements doux d’amplitude à la place de tout effort intense sur une articulation enflammée. Demandez à votre médecin ce que « remplacer » veut dire pour vous.</li>
+      <li>À partir de 65 ans, les recommandations britanniques ajoutent équilibre et souplesse au moins 2 jours par semaine. Une revue Cochrane portant sur des personnes de 60 ans et plus vivant à domicile a montré que les exercices d’équilibre et fonctionnels réduisaient le taux de chutes d’environ un quart (39 études, 7 920 personnes, certitude élevée). La revue entière couvrait 108 essais. Ses recherches allaient jusqu’en mai 2018. Cette page n’enseigne pas l’équilibre : si vous le pouvez, rejoignez un cours de force et d’équilibre encadré par une personne qualifiée.</li>
+      <li>Le Socle couvre le mouvement, l’alimentation et la compagnie. Il ne couvre pas le sommeil, le tabac, l’alcool ni les dépistages médicaux. Ils comptent et restent hors de cette page.</li>
+      <li>Ceci est une information générale, pas un avis de santé, médical ou juridique. Parlez à un médecin avant de changer vos habitudes de santé ou de vie. Remplir le Socle n’est pas une note de santé.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="sure-h">
+    <h2 id="sure-h">Quel niveau de certitude ?</h2>
+    <div class="scroll">
+      <table class="grades">
+        <tbody>
+          <tr><th>Lent</th><td>Modéré (note de l’auteur ; la revue n’a pas évalué la certitude). Des essais randomisés regroupés ont montré que l’entraînement isométrique abaissait la tension au repos, qui est un marqueur et non un résultat de santé, et seuls 4 des 24 résultats isométriques de la revue venaient de la chaise contre le mur. Les tenues de 2 minutes correspondent aux essais ; les durées plus courtes du minuteur sont un début plus facile et ne sont pas ce qui a été testé. La profondeur est laissée à votre choix et peut être moindre, et cette version douce n’a pas été testée.</td></tr>
+          <tr><th>Chaud</th><td>Modéré pour les 75 minutes : de grandes études d’observation associent une activité modérée régulière à un moindre risque de décès précoce, mais les personnes qui bougent déjà plus sont peut-être simplement en meilleure santé. L’étaler et couper les périodes assises suit les recommandations britanniques. Faible pour les pauses marchées : un essai de six semaines chez 30 adultes de 18 à 45 ans en surpoids ou obèses et sans maladie chronique a réparti 45 minutes de marche rapide par jour, cinq jours par semaine (trois fois la quantité du Socle), en marches de cinq minutes environ toutes les heures. Certaines mesures de glycémie se sont améliorées davantage qu’avec une seule longue marche, sans changement de la sensibilité à l’insuline, et pour le temps dans la cible le groupe à une seule marche a fait moins bien. L’essai n’avait pas de groupe sans marche.</td></tr>
+          <tr><th>Fort</th><td>Modéré à faible. Les recommandations britanniques demandent du renforcement musculaire au moins 2 jours par semaine. Une revue de 2022 portant sur 16 études de cohorte a associé le renforcement musculaire à un moindre risque de décès précoce et de maladie grave, surtout entre 30 et 60 minutes par semaine environ ; elle ne peut pas montrer de cause, et ses auteurs jugeaient leurs données très faibles pour la plupart des résultats.</td></tr>
+          <tr><th>Ensemble</th><td>Modéré à faible. Des études d’observation associent des liens sociaux forts à une vie plus longue. C’est une association, pas une preuve de cause. Les huit semaines et le fait de garder le même groupe sont un choix de l’auteur et n’ont pas été testés.</td></tr>
+          <tr><th>Manger</th><td>Opinion.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Les tests et le total sont conçus par l’auteur, et personne n’a testé cet ensemble. Les recommandations britanniques (Chief Medical Officers, mises à jour le 10 juillet 2026) demandent aux adultes de 19 à 64 ans au moins 150 minutes d’activité modérée ou 75 d’activité intense par semaine, plus du renforcement au moins 2 jours, de l’activité chaque jour et moins de temps assis. À partir de 65 ans s’ajoutent équilibre et souplesse. Les 200 minutes du Socle comprennent 75 minutes d’endurance, donc restent volontairement sous cet objectif. Voyez-y un point de départ.</p>
+    <p class="small muted">Les notes relèvent du jugement de l’auteur. <a href="../../#sources">Voir les sources (en anglais)</a>.</p>
+  </section>
+
+  <footer>
+    <p>Longévité Minimale Viable, par Gareth Wong, EarthFixer. Bilan du Socle, 27 décembre 2026. Révision : octobre 2027.</p>
+    <p><strong>Informations générales, pas un avis de santé, médical ou juridique. Parlez d’abord à un médecin.</strong></p>
+    <p>Gratuit. Cette page ne vend rien, ne demande rien et n’envoie rien nulle part. L’hébergeur peut enregistrer des données techniques, comme votre adresse IP.</p>
+    <p>Gareth Wong n’est pas clinicien. Son foyer travaille sur d’autres idées autour de l’activité sociale et du bien-être, et a donc intérêt à ce que les gens rejoignent des groupes. Il fabrique aussi une huile pimentée fermentée, qui n’est pas en vente. <a href="https://www.nhs.uk/conditions/heart-attack/" rel="noopener noreferrer">Conseils du NHS sur la crise cardiaque (en anglais)</a>. <a href="https://www.nhs.uk/symptoms/chest-pain/" rel="noopener noreferrer">Conseils du NHS sur la douleur thoracique (en anglais)</a>.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "mvl-floor-check-v2", TARGET = 75;
+  var KINDS = ["slow", "warm", "strong", "together"];
+  function bw() { return { slow: [false, false, false], warm: 0, strong: [false, false], together: false }; }
+  function blank() { return { v: 2, active: false, week: 0, weeks: [bw(), bw(), bw(), bw()] }; }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function clean(p) {
+    if (!p || typeof p !== "object" || !Array.isArray(p.weeks) || p.weeks.length !== 4) return null;
+    var s = blank();
+    s.active = !!p.active;
+    s.week = clamp(parseInt(p.week, 10) || 0, 0, 3);
+    for (var w = 0; w < 4; w++) {
+      var x = p.weeks[w] || {}, t = s.weeks[w], i;
+      for (i = 0; i < 3; i++) t.slow[i] = !!(x.slow && x.slow[i]);
+      for (i = 0; i < 2; i++) t.strong[i] = !!(x.strong && x.strong[i]);
+      t.together = !!x.together;
+      t.warm = clamp(parseInt(x.warm, 10) || 0, 0, 999);
+    }
+    return s;
+  }
+  var state = blank();
+  try { var raw = window.localStorage.getItem(KEY); if (raw) { var c = clean(JSON.parse(raw)); if (c) state = c; } } catch (e) {}
+  function save() { try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var $ = function (id) { return document.getElementById(id); };
+
+  function met(w) { return { slow: w.slow.every(Boolean), warm: w.warm >= TARGET, strong: w.strong.every(Boolean), together: !!w.together }; }
+  function count(w) { var m = met(w); return KINDS.filter(function (k) { return m[k]; }).length; }
+  function frac(w, k) {
+    if (k === "slow") return w.slow.filter(Boolean).length / 3;
+    if (k === "strong") return w.strong.filter(Boolean).length / 2;
+    if (k === "warm") return Math.min(1, w.warm / TARGET);
+    return w.together ? 1 : 0;
+  }
+  function statusText(w, k) {
+    var m = met(w);
+    if (m[k]) return "Fait";
+    if (k === "slow") return w.slow.filter(Boolean).length + " jours sur 3";
+    if (k === "strong") return w.strong.filter(Boolean).length + " séances sur 2";
+    if (k === "warm") return w.warm + " min sur " + TARGET + ", encore " + (TARGET - w.warm);
+    return "Pas encore cette semaine";
+  }
+
+  function renderTabs() {
+    var host = $("weekTabs");
+    host.innerHTML = "";
+    state.weeks.forEach(function (w, i) {
+      var m = met(w), b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("data-act", "week"); b.setAttribute("data-i", String(i));
+      b.setAttribute("aria-selected", i === state.week ? "true" : "false");
+      b.innerHTML = '<span class="wk">Semaine ' + (i + 1) + ' (' + count(w) + ' sur 4)</span><span class="dots" aria-hidden="true">' +
+        KINDS.map(function (k) { return '<i data-k="' + k + '"' + (m[k] ? ' class="on"' : '') + '></i>'; }).join("") + '</span>';
+      host.appendChild(b);
+    });
+  }
+  function render() {
+    var w = state.weeks[state.week], m = met(w), n = count(w), all = n === 4;
+    $("banner").setAttribute("data-all", all ? "true" : "false");
+    $("floor").setAttribute("data-all", all ? "true" : "false");
+    $("bannerText").textContent = all ? "Socle atteint cette semaine" : "Parties faites cette semaine : " + n + " sur 4";
+    KINDS.forEach(function (k) {
+      document.querySelector('.segs i[data-k="' + k + '"]').className = m[k] ? "on" : "";
+      var tile = document.querySelector('.tile[data-k="' + k + '"]');
+      tile.setAttribute("data-met", m[k] ? "true" : "false");
+      tile.querySelector(".bar i").style.width = Math.round(frac(w, k) * 100) + "%";
+      tile.querySelector(".status").textContent = statusText(w, k);
+    });
+    document.querySelectorAll(".tog").forEach(function (b) {
+      var k = b.getAttribute("data-k"), i = b.getAttribute("data-i");
+      var on = k === "together" ? w.together : w[k][+i];
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (document.activeElement !== $("warm")) $("warm").value = w.warm ? String(w.warm) : "";
+    var full = state.weeks.filter(function (x) { return count(x) === 4; }).length;
+    $("weekSummary").textContent = "Semaines complètes : " + full + " sur 4. Une semaine compte quand les quatre parties sont faites.";
+    $("calcMin").textContent = "200";
+    $("calcHm").textContent = "Environ 3 h 20 min";
+    $("calcNote").textContent = "Lent 35 + Chaud 75 + Fort 30 + Ensemble 60. L’heure en groupe est comptée à part, même si elle est active, pour que vos minutes « Chaud » restent réparties sur la plupart des jours.";
+    renderTabs();
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) return;
+    var act = el.getAttribute("data-act"), w = state.weeks[state.week];
+    if (act === "week") { state.week = +el.getAttribute("data-i"); }
+    else if (act === "tog") {
+      var k = el.getAttribute("data-k"), i = +el.getAttribute("data-i");
+      if (k === "together") w.together = !w.together; else w[k][i] = !w[k][i];
+    } else if (act === "add") { w.warm = clamp(w.warm + (+el.getAttribute("data-n")), 0, 999); }
+    else return;
+    save(); render();
+    if (act === "week") $("weekTabs").children[state.week].focus();
+  });
+  $("warm").addEventListener("input", function (e) {
+    var v = parseInt(e.target.value, 10);
+    state.weeks[state.week].warm = isNaN(v) ? 0 : clamp(v, 0, 999);
+    save(); render();
+  });
+
+  function msg(t) { $("bkMsg").textContent = t; }
+  $("bkMake").addEventListener("click", function () { $("bk").value = JSON.stringify(state); $("bk").select(); msg("Code de sauvegarde créé. Copiez-le et gardez-le en lieu sûr."); });
+  $("bkCopy").addEventListener("click", function () {
+    var t = $("bk").value;
+    if (!t) { msg("Créez d’abord un code de sauvegarde."); return; }
+    var fallback = function () { $("bk").select(); msg("Sélectionnez et copiez le code ci-dessus."); };
+    try { navigator.clipboard.writeText(t).then(function () { msg("Copié."); }, fallback); } catch (e) { fallback(); }
+  });
+  $("bkRestore").addEventListener("click", function () {
+    var c = null;
+    try { c = clean(JSON.parse($("bk").value.trim())); } catch (e) {}
+    if (!c) { msg("Ce code semble incorrect. Collez un code de sauvegarde entier dans la case et réessayez."); return; }
+    state = c; save(); render(); msg("Restauré.");
+  });
+  var armed = false, timer = null;
+  $("reset").addEventListener("click", function () {
+    var b = $("reset");
+    if (!armed) { armed = true; b.textContent = "Cliquez encore pour effacer toutes les coches"; timer = setTimeout(function () { armed = false; b.textContent = "Effacer toutes les coches"; }, 4000); return; }
+    clearTimeout(timer); armed = false; b.textContent = "Clear all ticks";
+    var keep = state.active; state = blank(); state.active = keep; save(); render(); msg("Effacé.");
+  });
+
+  // Wall-hold timer: four holds of 2 minutes with 1 minute rests. Runs on the page only; no data leaves the device.
+  var PLAN = [];
+  function makePlan(len) { PLAN = [{ n: "Placez-vous au mur", s: 10 }]; for (var pi = 0; pi < 4; pi++) { PLAN.push({ n: "Tenue " + (pi + 1) + " sur 4", s: len }); if (pi < 3) PLAN.push({ n: "Repos", s: 60 }); } }
+  var T = { on: false, paused: false, idx: 0, end: 0, rem: 0, iv: null, lock: null, ctx: null };
+  function fmt(sec) { var m = Math.floor(sec / 60), r = sec % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+  function beep(f, d) {
+    try {
+      T.ctx = T.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = T.ctx.createOscillator(), g = T.ctx.createGain();
+      o.frequency.value = f; g.gain.value = 0.15; o.connect(g); g.connect(T.ctx.destination);
+      o.start(); o.stop(T.ctx.currentTime + d);
+    } catch (e) {}
+    try { if (navigator.vibrate) navigator.vibrate(d * 1000); } catch (e) {}
+  }
+  function showPhase() { $("tPhase").textContent = PLAN[T.idx].n; $("tClock").textContent = fmt(PLAN[T.idx].s); }
+  function lockOn() { try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { T.lock = l; }, function () {}); } catch (e) {} }
+  function lockOff() { try { if (T.lock) { T.lock.release(); T.lock = null; } } catch (e) {} }
+  function tStopAll() { clearInterval(T.iv); T.on = false; T.paused = false; lockOff(); $("timer").hidden = true; $("tStart").hidden = false; $("tTick").hidden = true; $("tPause").textContent = "Pause"; }
+  function tLoop() {
+    if (!T.on || T.paused) return;
+    var left = Math.ceil((T.end - Date.now()) / 1000);
+    if (left <= 0) {
+      T.idx++;
+      if (T.idx >= PLAN.length) {
+        clearInterval(T.iv); T.on = false; lockOff();
+        $("tPhase").textContent = "Terminé. Quatre tenues faites."; $("tClock").textContent = "0:00";
+        beep(660, 0.25); setTimeout(function () { beep(880, 0.4); }, 350);
+        var w = state.weeks[state.week]; $("tTick").hidden = w.slow.every(Boolean); $("tPause").hidden = true;
+        return;
+      }
+      T.end = Date.now() + PLAN[T.idx].s * 1000; showPhase(); beep(PLAN[T.idx].n === "Repos" ? 520 : 880, 0.3); return;
+    }
+    $("tClock").textContent = fmt(left);
+  }
+  $("tStart").addEventListener("click", function () {
+    makePlan(+$("tLen").value); T.on = true; T.paused = false; T.idx = 0; T.end = Date.now() + PLAN[0].s * 1000;
+    $("tStart").hidden = true; $("timer").hidden = false; $("tPause").hidden = false; $("tTick").hidden = true;
+    showPhase(); beep(880, 0.3); lockOn(); clearInterval(T.iv); T.iv = setInterval(tLoop, 250);
+  });
+  $("tPause").addEventListener("click", function () {
+    if (!T.on) return;
+    if (!T.paused) { T.paused = true; T.rem = T.end - Date.now(); $("tPause").textContent = "Reprendre"; }
+    else { T.paused = false; T.end = Date.now() + T.rem; $("tPause").textContent = "Pause"; }
+  });
+  $("tStop").addEventListener("click", tStopAll);
+  // The browser drops the screen wake lock when the page is hidden, so ask again on return (10 Dec 2026, review October 2027).
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && T.on) lockOn(); });
+  $("tTick").addEventListener("click", function () {
+    var w = state.weeks[state.week];
+    for (var i = 0; i < 3; i++) { if (!w.slow[i]) { w.slow[i] = true; break; } }
+    save(); render(); tStopAll();
+  });
+
+  var AKEY = "mvl-floor-accept", AVER = "2026-12-25";
+  var locked = document.querySelectorAll('section[aria-labelledby="track-h"], section[aria-labelledby="data-h"]');
+  function lock(on) { $("gate").hidden = !on; locked.forEach(function (s) { s.inert = on; s.style.opacity = on ? "0.45" : ""; }); }
+  var ok = false; try { var a = JSON.parse(window.localStorage.getItem(AKEY)); ok = !!a && a.v === AVER; } catch (e) {}
+  lock(!ok);
+  $("gate").addEventListener("change", function () { $("gOk").disabled = !($("g1").checked && $("g2").checked); });
+  $("gOk").addEventListener("click", function () { try { window.localStorage.setItem(AKEY, JSON.stringify({ v: AVER, at: new Date().toISOString() })); } catch (e) {} lock(false); });
+  render();
+})();
+</script>
+<script>
+try { if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("../sw.js").catch(function () {}); } } catch (e) {}
+</script>
+</body>
+</html>

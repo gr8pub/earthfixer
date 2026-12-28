@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-efDNu+9mZVqGMohRloGEpgg9aM9wIXTjJoaM6PGsN2Q='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UQg3dtaO54SNG4i7G2um+wH7Cv2pbQm8IoBglWJLuwo='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Faites passer : la Semaine du Socle | Gr8.pub</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EarthFixer">
@@ -61,7 +61,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
 <div class="dots" id="dots" aria-hidden="true"></div>
 <p id="progress" role="status" aria-live="polite"></p>
 <ol class="days" id="days"></ol>
-<p id="next" hidden><a href="../../floor/">Envie de continuer ? Ouvrez le suivi du Socle sur quatre semaines (en anglais)</a></p>
+<p id="next"><a href="../../floor/fr/">Envie d’aller plus loin ? Ouvrez le bilan du Socle sur quatre semaines</a></p>
 <p class="note">Chaque jour compte, quel qu’en soit le nombre. Aucune série à perdre. Faites les jours dans l’ordre que vous voulez et rattrapez quand bon vous semble.</p>
 <button id="restart" type="button">Commencer une nouvelle semaine</button>
 </div>
@@ -90,7 +90,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
     { t: "Cinq levers de chaise lents", d: "Depuis une chaise stable, levez-vous et rasseyez-vous cinq fois, lentement. Aidez-vous des mains si besoin.", timer: 0 },
     { t: "Écrire à une personne", d: "Proposez à quelqu’un une marche, un cours ou un groupe à essayer ensemble ce mois-ci.", timer: 0 },
     { t: "Encore une jambe", d: "Comme le premier jour. Vous remarquez quelque chose ? Le noter est facultatif.", timer: 60, legs: true },
-    { t: "Choisir votre part pour janvier", d: "Choisissez une partie du Socle à poursuivre : la chaise au mur, la marche, deux séances de renforcement ou un groupe chaque semaine. Dites à une personne laquelle.", timer: 0 }
+    { t: "Choisissez la partie à garder", d: "Choisissez une partie du Socle à poursuivre : la chaise au mur, la marche, deux séances de renforcement ou un groupe chaque semaine. Dites à une personne laquelle.", timer: 0 }
   ];
   var KEY = "gr8-floorweek-v1";
   var PAGE = "https://fix.earthfixer.org/week/fr/";
@@ -164,7 +164,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
     $("send").textContent = "Envoyer à une personne";
     $("cardImg").hidden = true; $("dl").hidden = true;
   }
-  function renderAll() { renderDays(); renderProgress(); renderShare(); $("next").hidden = count() !== 7; }
+  function renderAll() { renderDays(); renderProgress(); renderShare(); }
 
   $("restart").addEventListener("click", function () {
     var b = $("restart");

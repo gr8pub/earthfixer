@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M/XwtjGiNr6lqZeEaOHZFLEq+NcognkhWiXyXC9J8lo=' 'sha256-ZM8e65e+WlgHqEa8S5hZdJo+71D1kdUcwWMLgyKwYBU='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MVL 基礎線打卡</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EarthFixer">
+<meta property="og:title" content="MVL 基礎線打卡">
+<meta property="og:description" content="每週一套小小的健康習慣，以及幫助身邊人的小方法。">
+<meta property="og:url" content="https://fix.earthfixer.org/floor/zh-hk/">
+<meta property="og:image" content="https://fix.earthfixer.org/card-v2.jpg">
+<meta property="og:image:secure_url" content="https://fix.earthfixer.org/card-v2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EarthFixer。有兩分鐘嗎？修好一件小事。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MVL 基礎線打卡">
+<meta name="twitter:description" content="每週一套小小的健康習慣，以及幫助身邊人的小方法。">
+<meta name="twitter:image" content="https://fix.earthfixer.org/card-v2.jpg">
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* Layout concept: a tiled floor. Four tiles start as outlines and fill with their own colour when met; when all four are met they close up into one solid block. */
+:root {
+  --bg: #eceff2;
+  --surface: #ffffff;
+  --fg: #131c25;
+  --muted: #4f5d6a;
+  --line: #c9d1d8;
+  --accent: #0b6b73;
+  --warn: #9a4310;
+  --h-slow: #2457a6;
+  --h-warm: #b9501a;
+  --h-strong: #2b7a37;
+  --h-together: #6a3f9f;
+  --on-hue: #ffffff;
+  --t-slow: #dbe6f5;
+  --t-warm: #f6e0d2;
+  --t-strong: #dcebdc;
+  --t-together: #e8dff2;
+  --font-head: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1419; --surface: #172029; --fg: #e6ecf1; --muted: #9aa7b3; --line: #2b3640; --accent: #4fc3cc; --warn: #f2a66b;
+    --h-slow: #7fb0f5; --h-warm: #f59b62; --h-strong: #7cd389; --h-together: #bc9bea; --on-hue: #0c1116;
+    --t-slow: #1d2b3f; --t-warm: #3a2a1f; --t-strong: #1f3322; --t-together: #2d2340;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1419; --surface: #172029; --fg: #e6ecf1; --muted: #9aa7b3; --line: #2b3640; --accent: #4fc3cc; --warn: #f2a66b;
+  --h-slow: #7fb0f5; --h-warm: #f59b62; --h-strong: #7cd389; --h-together: #bc9bea; --on-hue: #0c1116;
+  --t-slow: #1d2b3f; --t-warm: #3a2a1f; --t-strong: #1f3322; --t-together: #2d2340;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 800px; margin: 0 auto; padding-block: 24px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 26px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.25rem; font-weight: 700; }
+h3 { font-size: 1rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+header, section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.badge { align-self: flex-start; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--warn); border: 1px solid var(--warn); padding: 2px 10px; border-radius: 99px; }
+.lede { max-width: 62ch; color: var(--muted); }
+.notice { border: 2px solid var(--warn); border-radius: 10px; padding: 10px 14px; }
+
+.banner { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.banner .txt { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; }
+.segs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; height: 10px; }
+.segs i { border-radius: 99px; background: var(--line); }
+.segs i[data-k="slow"].on { background: var(--h-slow); }
+.segs i[data-k="warm"].on { background: var(--h-warm); }
+.segs i[data-k="strong"].on { background: var(--h-strong); }
+.segs i[data-k="together"].on { background: var(--h-together); }
+.banner[data-all="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.banner[data-all="true"] .segs { height: 14px; gap: 0; }
+.banner[data-all="true"] .segs i { border-radius: 0; }
+
+.weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.weeks button { font: inherit; text-align: left; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 44px; }
+.weeks button[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.weeks .wk { font-weight: 600; }
+.dots { display: flex; gap: 4px; }
+.dots i { width: 12px; height: 12px; border-radius: 3px; background: var(--line); }
+.dots i.on[data-k="slow"] { background: var(--h-slow); }
+.dots i.on[data-k="warm"] { background: var(--h-warm); }
+.dots i.on[data-k="strong"] { background: var(--h-strong); }
+.dots i.on[data-k="together"] { background: var(--h-together); }
+
+.floor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tile { --h: var(--h-slow); --t: var(--t-slow); background: var(--surface); border: 2px solid var(--h); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; color: var(--fg); }
+.tile[data-k="slow"] { --h: var(--h-slow); --t: var(--t-slow); }
+.tile[data-k="warm"] { --h: var(--h-warm); --t: var(--t-warm); }
+.tile[data-k="strong"] { --h: var(--h-strong); --t: var(--t-strong); }
+.tile[data-k="together"] { --h: var(--h-together); --t: var(--t-together); }
+.tile .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tile .trust { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.8; white-space: nowrap; }
+.tile p.how { font-size: 0.92rem; }
+.tile .status { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.bar { height: 10px; border-radius: 99px; background: var(--t); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--h); }
+.ctrls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tog, .add { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 14px; border-radius: 8px; cursor: pointer; background: transparent; color: var(--fg); border: 2px solid var(--h); }
+.tog[aria-pressed="true"] { background: var(--h); color: var(--on-hue); }
+[hidden] { display: none !important; }
+.timerbox { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.timer { display: flex; flex-direction: column; gap: 6px; }
+.timer .phase { font-weight: 600; }
+.timer .clock { font-family: var(--font-head); font-size: 3.2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.warm-in { display: flex; align-items: center; gap: 8px; }
+.warm-in select { font: inherit; background: var(--bg); color: var(--fg); border: 2px solid var(--h); border-radius: 8px; min-height: 44px; padding: 6px 10px; }
+.tile[data-met="true"] .warm-in select { color: var(--fg); }
+.warm-in input { width: 5.5rem; font: inherit; font-variant-numeric: tabular-nums; background: var(--bg); color: var(--fg); border: 2px solid var(--h); border-radius: 8px; padding: 8px 10px; min-height: 44px; }
+.tile[data-met="true"] { background: var(--h); color: var(--on-hue); }
+.tile[data-met="true"] .bar { background: rgba(255,255,255,0.35); }
+.tile[data-met="true"] .bar i { background: var(--on-hue); }
+.tile[data-met="true"] .tog, .tile[data-met="true"] .add { color: var(--on-hue); border-color: var(--on-hue); }
+.tile[data-met="true"] .tog[aria-pressed="true"] { background: var(--on-hue); color: var(--h); }
+.tile[data-met="true"] .warm-in input { background: transparent; color: var(--on-hue); border-color: var(--on-hue); }
+.floor[data-all="true"] { gap: 0; }
+.floor[data-all="true"] .tile { border-radius: 0; }
+.floor[data-all="true"] .tile:nth-child(1) { border-top-left-radius: 14px; }
+.floor[data-all="true"] .tile:nth-child(2) { border-top-right-radius: 14px; }
+.floor[data-all="true"] .tile:nth-child(3) { border-bottom-left-radius: 14px; }
+.floor[data-all="true"] .tile:nth-child(4) { border-bottom-right-radius: 14px; }
+.eat { border: 2px dashed var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.eat .trust { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+.calc .big { font-family: var(--font-head); font-size: 2.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.calc .big small { font-size: 1rem; font-weight: 500; color: var(--muted); margin-left: 6px; }
+.toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 500; min-width: 0; }
+.toggle input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.calc-note { flex-basis: 100%; }
+
+.data { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.data textarea { width: 100%; min-height: 4.5rem; font: 0.8rem/1.4 ui-monospace, Menlo, Consolas, monospace; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; resize: vertical; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { font: inherit; font-weight: 500; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; min-height: 44px; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+ul.plain { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+.grades { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.grades th, .grades td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.grades th { font-weight: 600; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 600px) {
+  .floor { grid-template-columns: minmax(0, 1fr); }
+  .floor[data-all="true"] .tile:nth-child(n) { border-radius: 0; }
+  .floor[data-all="true"] .tile:nth-child(1) { border-top-left-radius: 14px; border-top-right-radius: 14px; }
+  .floor[data-all="true"] .tile:nth-child(4) { border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }
+  .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar i, .tile, .segs i { transition: width 0.25s ease, background-color 0.25s ease, color 0.25s ease; }
+  .floor { transition: gap 0.3s ease; }
+}
+</style>
+
+<meta name="theme-color" content="#0f1419">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../../">返回 EarthFixer（英文）</a>
+    <p class="small" data-langs><a lang="en" hreflang="en" href="../">English</a> · <a lang="es" hreflang="es" href="../es/">Español</a> · <a lang="fr" hreflang="fr" href="../fr/">Français</a> · <a lang="de" hreflang="de" href="../de/">Deutsch</a> · <a lang="ja" hreflang="ja" href="../ja/">日本語</a> · <a lang="zh-CN" hreflang="zh-CN" href="../zh-cn/">简体中文</a> · <b lang="zh-HK">繁體中文（香港）</b> · <a lang="zh-TW" hreflang="zh-TW" href="../zh-tw/">繁體中文（台灣）</a></p>
+    <p class="small muted">本頁由 AI 翻譯，未經母語人士審閱。以英文版為準。 <a lang="en" hreflang="en" href="../">English</a></p>
+    <h1>MVL 基礎線打卡</h1>
+    <p class="lede">一套每週的小習慣，幫助你隨年紀增長仍保持力量、活動和人際聯繫。每一部分都有一些人體研究證據；整套習慣本身未經測試。無需特別器材，初學者本週便可開始。做完哪一部分就按一下。達標後，它會亮起自己的顏色。</p>
+    <p class="notice"><strong>本頁是一般資訊，並非健康、醫療或法律意見。</strong>改變健康或生活習慣前，包括開始本頁任何內容前，你必須先諮詢醫生。</p>
+    <div class="data" id="gate" hidden>
+      <h2>開始之前</h2>
+      <label class="toggle"><input type="checkbox" id="g1"><span>我明白這是一般資訊，並非健康、醫療或法律意見。</span></label>
+      <label class="toggle"><input type="checkbox" id="g2"><span>改變健康或生活習慣前，我會先諮詢醫生。</span></label>
+      <div class="btns"><button type="button" class="btn primary" id="gOk" disabled>同意並繼續</button></div>
+      <p class="small muted">你的同意只儲存在本瀏覽器，不會傳送給我們。</p>
+    </div>
+    <div class="banner" id="banner" data-all="false" role="status" aria-live="polite">
+      <div class="txt" id="bannerText">本週已完成 0/4 部分</div>
+      <div class="segs" aria-hidden="true"><i data-k="slow"></i><i data-k="warm"></i><i data-k="strong"></i><i data-k="together"></i></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="track-h">
+    <h2 id="track-h">本週</h2>
+    <div class="weeks" role="tablist" aria-label="週次" id="weekTabs"></div>
+
+    <div class="floor" id="floor" data-all="false">
+      <article class="tile" data-k="slow" data-met="false">
+        <div class="top"><h3>慢</h3><span class="trust">中等</span></div>
+        <p class="how">靠牆深蹲。背靠牆向下滑至膝蓋屈曲，維持 2 分鐘，休息 1 分鐘。每天 4 組，每週 3 天。約 35 分鐘。</p>
+        <p class="how"><strong>安全須知：</strong>全程正常呼吸，切勿閉氣。只蹲到舒適的深度，如兩分鐘太吃力，便由較短時間開始。膝頭痛便停止。如感到頭暈、心跳過快、胸口痛或呼吸困難，請停止。出現以下情況請致電 999（香港及英國；其他地區請撥當地緊急號碼）：突然胸口痛，或胸口有緊箍、壓迫、灼熱或類似消化不良的感覺；痛楚擴散至左臂或右臂、頸、下顎、胃部或背部；胸口痛並伴有冒汗、作嘔、頭暈或氣促；呼吸困難；嘴唇或皮膚蒼白、發紫或發灰；或有人昏迷。如血壓很高或尚未受控，或有心臟病，請先看家庭醫生。</p>
+        <div class="ctrls">
+          <button type="button" class="tog" data-act="tog" data-k="slow" data-i="0" aria-pressed="false">第 1 天</button>
+          <button type="button" class="tog" data-act="tog" data-k="slow" data-i="1" aria-pressed="false">第 2 天</button>
+          <button type="button" class="tog" data-act="tog" data-k="slow" data-i="2" aria-pressed="false">第 3 天</button>
+        </div>
+        <div class="timerbox">
+          <div class="warm-in"><label for="tLen" class="small">每組時間</label><select id="tLen"><option value="30">30 秒</option><option value="60">1 分鐘</option><option value="120" selected>2 分鐘</option></select></div>
+          <button type="button" class="add" id="tStart">開始深蹲計時</button>
+          <div class="timer" id="timer" hidden>
+            <p class="phase" id="tPhase" aria-live="polite"></p>
+            <p class="clock" id="tClock">2:00</p>
+            <div class="ctrls">
+              <button type="button" class="add" id="tPause">暫停</button>
+              <button type="button" class="add" id="tStop">停止</button>
+              <button type="button" class="add" id="tTick" hidden>為下一天打卡</button>
+            </div>
+            <p class="small">第一次做之前請先問醫生。全程正常呼吸，切勿閉氣。只蹲到舒適的深度，膝頭痛便停止。如兩分鐘太吃力，便由較短時間開始。如感到頭暈、心跳過快、胸口痛或呼吸困難，請停止。出現以下情況請致電 999（香港及英國；其他地區請撥當地緊急號碼）：突然胸口痛，或胸口有緊箍、壓迫、灼熱或類似消化不良的感覺；痛楚擴散至左臂或右臂、頸、下顎、胃部或背部；胸口痛並伴有冒汗、作嘔、頭暈或氣促；呼吸困難；嘴唇或皮膚蒼白、發紫或發灰；或有人昏迷。</p>
+          </div>
+        </div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p class="status" data-status="slow"></p>
+      </article>
+
+      <article class="tile" data-k="warm" data-met="false">
+        <div class="top"><h3>暖</h3><span class="trust">中等</span></div>
+        <p class="how">急步行或踏單車，做到身體發熱、略為氣喘。每週 75 分鐘：每天約 11 分鐘，或每週 5 天每天 15 分鐘。另外，久坐時起身活動幾分鐘。</p>
+        <div class="ctrls">
+          <div class="warm-in"><label for="warm" class="small">分鐘</label><input type="number" id="warm" min="0" max="999" step="5" inputmode="numeric"></div>
+          <button type="button" class="add" data-act="add" data-n="10">+10</button>
+          <button type="button" class="add" data-act="add" data-n="15">+15</button>
+          <button type="button" class="add" data-act="add" data-n="30">+30</button>
+          <button type="button" class="add" data-act="add" data-n="-5" aria-label="減去 5 分鐘">-5</button>
+        </div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p class="status" data-status="warm"></p>
+      </article>
+
+      <article class="tile" data-k="strong" data-met="false">
+        <div class="top"><h3>強</h3><span class="trust">中等偏弱</span></div>
+        <p class="how">固定重複兩次自身重量訓練：坐椅深蹲、扶牆或跪姿掌上壓、弓箭步、踏台階。合共 30 分鐘。65 歲起，按英國指引在訓練中加入平衡動作。如過去一年曾跌倒或感到不穩，每個動作都扶着椅子或牆，或先參加有人指導的課堂。</p>
+        <div class="ctrls">
+          <button type="button" class="tog" data-act="tog" data-k="strong" data-i="0" aria-pressed="false">第 1 次</button>
+          <button type="button" class="tog" data-act="tog" data-k="strong" data-i="1" aria-pressed="false">第 2 次</button>
+        </div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p class="status" data-status="strong"></p>
+      </article>
+
+      <article class="tile" data-k="together" data-met="false">
+        <div class="top"><h3>一起</h3><span class="trust">中等偏弱</span></div>
+        <p class="how">同一班人，同一項活動，每週一次，最少八週。約 60 分鐘。選一個免費或收費低廉的小組，例如步行小組。</p>
+        <div class="ctrls">
+          <button type="button" class="tog" data-act="tog" data-k="together" aria-pressed="false">我參加了小組活動</button>
+        </div>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <p class="status" data-status="together"></p>
+      </article>
+    </div>
+
+    <div class="eat">
+      <h3>飲食</h3>
+      <span>特意留空。按作者的判斷，沒有任何飲食習慣通過全部四項測試。</span>
+      <span class="trust">意見</span>
+    </div>
+    <p class="muted small" id="weekSummary"></p>
+    <p class="muted small">一個項目要通過四項測試才列入基礎線：有關於實際健康結果或認可指標的人體證據；無需器材、幾乎免費；初學者本週便可開始；份量小得可放進總時間。</p>
+  </section>
+
+  <section aria-labelledby="calc-h">
+    <h2 id="calc-h">要花多少時間？</h2>
+    <div class="calc">
+      <div>
+        <div class="big"><span id="calcMin">200</span><small>分鐘／週</small></div>
+        <p class="muted small" id="calcHm">約 3 小時 20 分鐘</p>
+      </div>
+      <p class="muted small calc-note" id="calcNote"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="data-h">
+    <h2 id="data-h">你的打卡紀錄存放在哪裡</h2>
+    <div class="data">
+      <p>打卡紀錄儲存在本裝置的本瀏覽器，關閉分頁或重新啟動後仍會保留。清除網站資料、使用私密視窗、轉換瀏覽器或裝置便會遺失。部分瀏覽器亦可能清除一段時間沒有瀏覽的網站資料。紀錄不會傳送到任何地方，所以別人無法替你復原。</p>
+      <p class="small muted">如要備份或轉到另一裝置：產生備份碼，貼到安全的地方（例如給自己的便條），需要時貼回這裡復原。</p>
+      <label for="bk" class="small">備份碼</label>
+      <textarea id="bk" spellcheck="false" autocomplete="off"></textarea>
+      <div class="btns">
+        <button type="button" class="btn primary" id="bkMake">產生備份碼</button>
+        <button type="button" class="btn" id="bkCopy">複製</button>
+        <button type="button" class="btn" id="bkRestore">用備份碼復原</button>
+        <button type="button" class="btn" id="reset">清除所有打卡</button>
+      </div>
+      <p class="small" id="bkMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="care-h">
+    <h2 id="care-h">開始之前</h2>
+    <ul class="plain">
+      <li>靠牆深蹲時血壓會上升，所以全程正常呼吸，切勿閉氣。如血壓很高或尚未受控，或有心臟病，請先看家庭醫生。</li>
+      <li>如你有會反覆發作的病症，不要停，而是改做其他：關節發炎時，以溫和的關節活動代替劇烈運動。請向醫護人員查詢對你而言應如何替換。</li>
+      <li>65 歲起，英國指引增加每週最少 2 天的平衡和柔軟度練習。一項針對 60 歲及以上居家人士的 Cochrane 回顧發現，平衡及功能性運動令跌倒率減少約四分之一（39 項研究，7,920 人，證據確定性高）。整份回顧涵蓋 108 項試驗，檢索截至 2018 年 5 月。本頁不教授平衡訓練，如可以，請參加合資格導師的肌力及平衡課堂。</li>
+      <li>基礎線涵蓋運動、飲食和陪伴，不涵蓋睡眠、吸煙、飲酒或身體檢查篩查。這些同樣重要，但不在本頁範圍。</li>
+      <li>本頁是一般資訊，並非健康、醫療或法律意見。改變健康或生活習慣前請先諮詢醫生。達到基礎線並不代表健康評分。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="sure-h">
+    <h2 id="sure-h">有多確定？</h2>
+    <div class="scroll">
+      <table class="grades">
+        <tbody>
+          <tr><th>慢</th><td>中等（作者評級；原回顧沒有評定確定性）。匯總的隨機試驗發現等長訓練可降低靜息血壓；血壓是指標而非健康結果本身，回顧中 24 項等長訓練結果只有 4 項來自靠牆深蹲。2 分鐘一組與試驗一致；計時器內較短的時間是為了容易起步，未經測試。深度由你決定，可能較淺，這種溫和做法未經測試。</td></tr>
+          <tr><th>暖</th><td>75 分鐘部分屬中等：大型觀察研究顯示，規律的中等強度活動與較低的早逝風險有關，但本身多活動的人或許只是較健康。分散進行和打斷久坐依據英國指引。步行小休部分證據薄弱：一項為期六週、30 名 18 至 45 歲超重或肥胖且無長期病成人的試驗，把每週五天、每天 45 分鐘急步行（基礎線份量的三倍）分成約每小時走五分鐘。比起一次長走，部分血糖指標改善較多，胰島素敏感度沒有變化，而在目標範圍內時間一項，一次長走組反而轉差。試驗沒有不步行的對照組。</td></tr>
+          <tr><th>強</th><td>中等偏弱。英國指引要求每週最少 2 天做肌肉強化。2022 年一項涵蓋 16 項隊列研究的回顧顯示，肌肉強化與較低的早逝及重大疾病風險有關，每週約 30 至 60 分鐘時最明顯；它不能證明因果，作者評定多數結果的證據為極低。</td></tr>
+          <tr><th>一起</th><td>中等偏弱。觀察研究顯示緊密的社交聯繫與較長壽命有關。這只是關聯，並非因果證明。八週和固定同一小組是作者的設計，未經測試。</td></tr>
+          <tr><th>飲食</th><td>意見。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">測試準則和總時間是作者的設計，這套組合未做過試驗。英國指引（首席醫療官，2026 年 7 月 10 日更新）要求 19 至 64 歲成人每週最少 150 分鐘中等強度或 75 分鐘劇烈活動，另加最少 2 天肌力訓練、每天活動、減少久坐；65 歲起再加平衡和柔軟度練習。基礎線的 200 分鐘內帶氧運動只有 75 分鐘，是刻意低於該目標。請當作起點。</p>
+    <p class="small muted">評級是作者本人的判斷。 <a href="../../#sources">查看資料來源（英文）</a>.</p>
+  </section>
+
+  <footer>
+    <p>Minimum Viable Longevity，作者 Gareth Wong，EarthFixer。基礎線打卡，2026 年 12 月 27 日。檢討：2027 年 10 月。</p>
+    <p><strong>一般資訊，並非健康、醫療或法律意見。請先諮詢醫生。</strong></p>
+    <p>免費使用。本頁不銷售任何東西、不索取任何資料，也不向任何地方傳送資料。寄存公司可能記錄 IP 位址等技術資料。</p>
+    <p>Gareth Wong 並非臨床醫護人員。他家中亦在發展其他關於社交活動和身心健康的構想，因此大家加入小組與他有利益關係。他也製作一款發酵辣椒油，目前並未出售。 <a href="https://www.nhs.uk/conditions/heart-attack/" rel="noopener noreferrer">NHS 心臟病發指引（英文）</a>. <a href="https://www.nhs.uk/symptoms/chest-pain/" rel="noopener noreferrer">NHS 胸口痛指引（英文）</a>.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "mvl-floor-check-v2", TARGET = 75;
+  var KINDS = ["slow", "warm", "strong", "together"];
+  function bw() { return { slow: [false, false, false], warm: 0, strong: [false, false], together: false }; }
+  function blank() { return { v: 2, active: false, week: 0, weeks: [bw(), bw(), bw(), bw()] }; }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function clean(p) {
+    if (!p || typeof p !== "object" || !Array.isArray(p.weeks) || p.weeks.length !== 4) return null;
+    var s = blank();
+    s.active = !!p.active;
+    s.week = clamp(parseInt(p.week, 10) || 0, 0, 3);
+    for (var w = 0; w < 4; w++) {
+      var x = p.weeks[w] || {}, t = s.weeks[w], i;
+      for (i = 0; i < 3; i++) t.slow[i] = !!(x.slow && x.slow[i]);
+      for (i = 0; i < 2; i++) t.strong[i] = !!(x.strong && x.strong[i]);
+      t.together = !!x.together;
+      t.warm = clamp(parseInt(x.warm, 10) || 0, 0, 999);
+    }
+    return s;
+  }
+  var state = blank();
+  try { var raw = window.localStorage.getItem(KEY); if (raw) { var c = clean(JSON.parse(raw)); if (c) state = c; } } catch (e) {}
+  function save() { try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var $ = function (id) { return document.getElementById(id); };
+
+  function met(w) { return { slow: w.slow.every(Boolean), warm: w.warm >= TARGET, strong: w.strong.every(Boolean), together: !!w.together }; }
+  function count(w) { var m = met(w); return KINDS.filter(function (k) { return m[k]; }).length; }
+  function frac(w, k) {
+    if (k === "slow") return w.slow.filter(Boolean).length / 3;
+    if (k === "strong") return w.strong.filter(Boolean).length / 2;
+    if (k === "warm") return Math.min(1, w.warm / TARGET);
+    return w.together ? 1 : 0;
+  }
+  function statusText(w, k) {
+    var m = met(w);
+    if (m[k]) return "已達標";
+    if (k === "slow") return "已完成 " + w.slow.filter(Boolean).length + "/3 天";
+    if (k === "strong") return "已完成 " + w.strong.filter(Boolean).length + "/2 次";
+    if (k === "warm") return "已完成 " + w.warm + "/" + TARGET + " 分鐘，尚欠 " + (TARGET - w.warm);
+    return "本週尚未完成";
+  }
+
+  function renderTabs() {
+    var host = $("weekTabs");
+    host.innerHTML = "";
+    state.weeks.forEach(function (w, i) {
+      var m = met(w), b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("data-act", "week"); b.setAttribute("data-i", String(i));
+      b.setAttribute("aria-selected", i === state.week ? "true" : "false");
+      b.innerHTML = '<span class="wk">第 ' + (i + 1) + ' 週（' + count(w) + '/4）</span><span class="dots" aria-hidden="true">' +
+        KINDS.map(function (k) { return '<i data-k="' + k + '"' + (m[k] ? ' class="on"' : '') + '></i>'; }).join("") + '</span>';
+      host.appendChild(b);
+    });
+  }
+  function render() {
+    var w = state.weeks[state.week], m = met(w), n = count(w), all = n === 4;
+    $("banner").setAttribute("data-all", all ? "true" : "false");
+    $("floor").setAttribute("data-all", all ? "true" : "false");
+    $("bannerText").textContent = all ? "本週達到基礎線" : "本週已完成 " + n + "/4 部分";
+    KINDS.forEach(function (k) {
+      document.querySelector('.segs i[data-k="' + k + '"]').className = m[k] ? "on" : "";
+      var tile = document.querySelector('.tile[data-k="' + k + '"]');
+      tile.setAttribute("data-met", m[k] ? "true" : "false");
+      tile.querySelector(".bar i").style.width = Math.round(frac(w, k) * 100) + "%";
+      tile.querySelector(".status").textContent = statusText(w, k);
+    });
+    document.querySelectorAll(".tog").forEach(function (b) {
+      var k = b.getAttribute("data-k"), i = b.getAttribute("data-i");
+      var on = k === "together" ? w.together : w[k][+i];
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (document.activeElement !== $("warm")) $("warm").value = w.warm ? String(w.warm) : "";
+    var full = state.weeks.filter(function (x) { return count(x) === 4; }).length;
+    $("weekSummary").textContent = "4 週中已完成 " + full + " 週。四部分都做到才算一週。";
+    $("calcMin").textContent = "200";
+    $("calcHm").textContent = "約 3 小時 20 分鐘";
+    $("calcNote").textContent = "慢 35 + 暖 75 + 強 30 + 一起 60。小組活動的一小時即使有運動量亦另計，讓「暖」的時間分散在大部分日子。";
+    renderTabs();
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) return;
+    var act = el.getAttribute("data-act"), w = state.weeks[state.week];
+    if (act === "week") { state.week = +el.getAttribute("data-i"); }
+    else if (act === "tog") {
+      var k = el.getAttribute("data-k"), i = +el.getAttribute("data-i");
+      if (k === "together") w.together = !w.together; else w[k][i] = !w[k][i];
+    } else if (act === "add") { w.warm = clamp(w.warm + (+el.getAttribute("data-n")), 0, 999); }
+    else return;
+    save(); render();
+    if (act === "week") $("weekTabs").children[state.week].focus();
+  });
+  $("warm").addEventListener("input", function (e) {
+    var v = parseInt(e.target.value, 10);
+    state.weeks[state.week].warm = isNaN(v) ? 0 : clamp(v, 0, 999);
+    save(); render();
+  });
+
+  function msg(t) { $("bkMsg").textContent = t; }
+  $("bkMake").addEventListener("click", function () { $("bk").value = JSON.stringify(state); $("bk").select(); msg("備份碼已產生。請複製並妥善保存。"); });
+  $("bkCopy").addEventListener("click", function () {
+    var t = $("bk").value;
+    if (!t) { msg("請先產生備份碼。"); return; }
+    var fallback = function () { $("bk").select(); msg("請選取並複製上面的備份碼。"); };
+    try { navigator.clipboard.writeText(t).then(function () { msg("已複製。"); }, fallback); } catch (e) { fallback(); }
+  });
+  $("bkRestore").addEventListener("click", function () {
+    var c = null;
+    try { c = clean(JSON.parse($("bk").value.trim())); } catch (e) {}
+    if (!c) { msg("備份碼似乎不正確。請把完整備份碼貼到框內再試。"); return; }
+    state = c; save(); render(); msg("已復原。");
+  });
+  var armed = false, timer = null;
+  $("reset").addEventListener("click", function () {
+    var b = $("reset");
+    if (!armed) { armed = true; b.textContent = "再按一次清除所有打卡"; timer = setTimeout(function () { armed = false; b.textContent = "清除所有打卡"; }, 4000); return; }
+    clearTimeout(timer); armed = false; b.textContent = "Clear all ticks";
+    var keep = state.active; state = blank(); state.active = keep; save(); render(); msg("已清除。");
+  });
+
+  // Wall-hold timer: four holds of 2 minutes with 1 minute rests. Runs on the page only; no data leaves the device.
+  var PLAN = [];
+  function makePlan(len) { PLAN = [{ n: "走到牆邊", s: 10 }]; for (var pi = 0; pi < 4; pi++) { PLAN.push({ n: "深蹲 " + (pi + 1) + "/4", s: len }); if (pi < 3) PLAN.push({ n: "休息", s: 60 }); } }
+  var T = { on: false, paused: false, idx: 0, end: 0, rem: 0, iv: null, lock: null, ctx: null };
+  function fmt(sec) { var m = Math.floor(sec / 60), r = sec % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+  function beep(f, d) {
+    try {
+      T.ctx = T.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = T.ctx.createOscillator(), g = T.ctx.createGain();
+      o.frequency.value = f; g.gain.value = 0.15; o.connect(g); g.connect(T.ctx.destination);
+      o.start(); o.stop(T.ctx.currentTime + d);
+    } catch (e) {}
+    try { if (navigator.vibrate) navigator.vibrate(d * 1000); } catch (e) {}
+  }
+  function showPhase() { $("tPhase").textContent = PLAN[T.idx].n; $("tClock").textContent = fmt(PLAN[T.idx].s); }
+  function lockOn() { try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { T.lock = l; }, function () {}); } catch (e) {} }
+  function lockOff() { try { if (T.lock) { T.lock.release(); T.lock = null; } } catch (e) {} }
+  function tStopAll() { clearInterval(T.iv); T.on = false; T.paused = false; lockOff(); $("timer").hidden = true; $("tStart").hidden = false; $("tTick").hidden = true; $("tPause").textContent = "暫停"; }
+  function tLoop() {
+    if (!T.on || T.paused) return;
+    var left = Math.ceil((T.end - Date.now()) / 1000);
+    if (left <= 0) {
+      T.idx++;
+      if (T.idx >= PLAN.length) {
+        clearInterval(T.iv); T.on = false; lockOff();
+        $("tPhase").textContent = "完成。四組全部做完。"; $("tClock").textContent = "0:00";
+        beep(660, 0.25); setTimeout(function () { beep(880, 0.4); }, 350);
+        var w = state.weeks[state.week]; $("tTick").hidden = w.slow.every(Boolean); $("tPause").hidden = true;
+        return;
+      }
+      T.end = Date.now() + PLAN[T.idx].s * 1000; showPhase(); beep(PLAN[T.idx].n === "休息" ? 520 : 880, 0.3); return;
+    }
+    $("tClock").textContent = fmt(left);
+  }
+  $("tStart").addEventListener("click", function () {
+    makePlan(+$("tLen").value); T.on = true; T.paused = false; T.idx = 0; T.end = Date.now() + PLAN[0].s * 1000;
+    $("tStart").hidden = true; $("timer").hidden = false; $("tPause").hidden = false; $("tTick").hidden = true;
+    showPhase(); beep(880, 0.3); lockOn(); clearInterval(T.iv); T.iv = setInterval(tLoop, 250);
+  });
+  $("tPause").addEventListener("click", function () {
+    if (!T.on) return;
+    if (!T.paused) { T.paused = true; T.rem = T.end - Date.now(); $("tPause").textContent = "繼續"; }
+    else { T.paused = false; T.end = Date.now() + T.rem; $("tPause").textContent = "暫停"; }
+  });
+  $("tStop").addEventListener("click", tStopAll);
+  // The browser drops the screen wake lock when the page is hidden, so ask again on return (10 Dec 2026, review October 2027).
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && T.on) lockOn(); });
+  $("tTick").addEventListener("click", function () {
+    var w = state.weeks[state.week];
+    for (var i = 0; i < 3; i++) { if (!w.slow[i]) { w.slow[i] = true; break; } }
+    save(); render(); tStopAll();
+  });
+
+  var AKEY = "mvl-floor-accept", AVER = "2026-12-25";
+  var locked = document.querySelectorAll('section[aria-labelledby="track-h"], section[aria-labelledby="data-h"]');
+  function lock(on) { $("gate").hidden = !on; locked.forEach(function (s) { s.inert = on; s.style.opacity = on ? "0.45" : ""; }); }
+  var ok = false; try { var a = JSON.parse(window.localStorage.getItem(AKEY)); ok = !!a && a.v === AVER; } catch (e) {}
+  lock(!ok);
+  $("gate").addEventListener("change", function () { $("gOk").disabled = !($("g1").checked && $("g2").checked); });
+  $("gOk").addEventListener("click", function () { try { window.localStorage.setItem(AKEY, JSON.stringify({ v: AVER, at: new Date().toISOString() })); } catch (e) {} lock(false); });
+  render();
+})();
+</script>
+<script>
+try { if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("../sw.js").catch(function () {}); } } catch (e) {}
+</script>
+</body>
+</html>

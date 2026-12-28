@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NGrAjiJig0hQ0I0GauBPBuyyACvw8B45367wBvFpH0s='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ln/eZXsneFzSOD0cHOAiOqzrz13PrXQoc8GHWA0wCV4='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>傳下去：基礎週 | Gr8.pub</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EarthFixer">
@@ -61,7 +61,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
 <div class="dots" id="dots" aria-hidden="true"></div>
 <p id="progress" role="status" aria-live="polite"></p>
 <ol class="days" id="days"></ol>
-<p id="next" hidden><a href="../../floor/">想繼續？打開四週基礎檢查（英文）</a></p>
+<p id="next"><a href="../../floor/zh-hk/">想多做一些？打開四星期基礎線打卡</a></p>
 <p class="note">做幾多天都算數。沒有要保持的連續紀錄。次序隨意，隨時可以補做。</p>
 <button id="restart" type="button">開始新的一週</button>
 </div>
@@ -90,7 +90,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
     { t: "慢慢坐下站起五次", d: "從穩固的椅子慢慢站起再坐下，做五次。有需要可用手支撐。", timer: 0 },
     { t: "傳訊息給一個人", d: "問問某個人，今個月要不要一起試試散步、上堂或參加一個小組。", timer: 0 },
     { t: "再做一次單腳站", d: "和第一天一樣。有沒有分別？是否記下由你決定。", timer: 60, legs: true },
-    { t: "選定一月要持續的一項", d: "從基礎線選一項持續下去：靠牆深蹲、步行、每週兩次力量訓練，或每週一次小組活動。告訴一個人你選了哪項。", timer: 0 }
+    { t: "選一項堅持下去", d: "從基礎線選一項持續下去：靠牆深蹲、步行、每週兩次力量訓練，或每週一次小組活動。告訴一個人你選了哪項。", timer: 0 }
   ];
   var KEY = "gr8-floorweek-v1";
   var PAGE = "https://fix.earthfixer.org/week/zh-hk/";
@@ -164,7 +164,7 @@ footer{color:var(--soft);font-size:14px;margin-top:24px}a{color:var(--acc)}
     $("send").textContent = "傳給一個人";
     $("cardImg").hidden = true; $("dl").hidden = true;
   }
-  function renderAll() { renderDays(); renderProgress(); renderShare(); $("next").hidden = count() !== 7; }
+  function renderAll() { renderDays(); renderProgress(); renderShare(); }
 
   $("restart").addEventListener("click", function () {
     var b = $("restart");
