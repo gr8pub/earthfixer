@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-XN0e6P0Z80OHM4amtcaKUO9H/Q17Pfn2V9A1foMvEUw=' 'sha256-BwmYEgBuD4yOuPcn/w/mgW1XGfqU9sUUsfy6+a7BBI0='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-XN0e6P0Z80OHM4amtcaKUO9H/Q17Pfn2V9A1foMvEUw=' 'sha256-vDMvPBpxWUsRItC7qWQHprn/8ttTgNbnPBPGf8V+3gM='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Where does your country stand? CPI 2025 explorer | EarthFixer</title>
@@ -62,6 +62,7 @@ details{margin:.4rem 0;font-size:.9rem}
 summary{cursor:pointer}
 .taps{display:flex;flex-wrap:wrap;gap:.5rem}.taps button{font:inherit;min-height:2.75rem;padding:.4rem .8rem;border:2px solid #0b4f8a;border-radius:.4rem;background:#fff;color:#0b4f8a;cursor:pointer}
 .taps button[aria-pressed="true"]{background:#0b4f8a;color:#fff}
+[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -75,13 +76,19 @@ summary{cursor:pointer}
 <noscript><p class="banner">This page needs JavaScript to show the data. The official results are on the Transparency International website.</p></noscript>
 
 <section aria-labelledby="h-cmp">
-<h2 id="h-cmp">Compare up to three countries</h2>
+<h2 id="h-cmp">Compare up to eight countries</h2>
 <p>Change any box to redraw the graph. Tap a country's name under the graph to see it in detail.</p>
 <div class="pick">
 <div><label for="c1">First</label><select id="c1"></select></div>
 <div><label for="c2">Second</label><select id="c2"></select></div>
 <div><label for="c3">Third</label><select id="c3"></select></div>
+<div hidden><label for="c4">Fourth</label><select id="c4"></select></div>
+<div hidden><label for="c5">Fifth</label><select id="c5"></select></div>
+<div hidden><label for="c6">Sixth</label><select id="c6"></select></div>
+<div hidden><label for="c7">Seventh</label><select id="c7"></select></div>
+<div hidden><label for="c8">Eighth</label><select id="c8"></select></div>
 </div>
+<p class="taps"><button type="button" id="more">Add another country (up to 8)</button></p>
 <div id="cmp"></div>
 </section>
 
@@ -187,7 +194,7 @@ function bar(c){
   return wrap;
 }
 var YEARS = D.years;
-var STYLES = [{c:"#0b4f8a",d:""},{c:"#a8400a",d:"9 4"},{c:"#1b6b3a",d:"2 4"},{c:"#444a55",d:"1 3"}];
+var STYLES = [{c:"#0b4f8a",d:""},{c:"#a8400a",d:"9 4"},{c:"#1b6b3a",d:"2 4"},{c:"#444a55",d:"1 3"},{c:"#8a1c7c",d:"12 3 2 3"},{c:"#8c6d00",d:"6 2"},{c:"#007a7a",d:"14 4"},{c:"#b3123f",d:"4 6"}];
 function sv(tag, attrs, text){
   var e = document.createElementNS("http://www.w3.org/2000/svg", tag), k;
   for (k in attrs) e.setAttribute(k, attrs[k]);
@@ -195,6 +202,10 @@ function sv(tag, attrs, text){
   return e;
 }
 function marker(i, x, y, col){
+  if (i === 4) return sv("path", {d: "M" + x + " " + (y - 5) + "l5 5l-5 5l-5-5z", fill: col});
+  if (i === 5) return sv("circle", {cx: x, cy: y, r: 3.5, fill: "#fff", stroke: col, "stroke-width": 2});
+  if (i === 6) return sv("path", {d: "M" + x + " " + (y + 5) + "l5-8h-10z", fill: col});
+  if (i === 7) return sv("path", {d: "M" + (x - 4) + " " + (y - 4) + "l8 8M" + (x + 4) + " " + (y - 4) + "l-8 8", stroke: col, "stroke-width": 2, fill: "none"});
   if (i === 1) return sv("rect", {x: x - 3.5, y: y - 3.5, width: 7, height: 7, fill: col});
   if (i === 2) return sv("path", {d: "M" + x + " " + (y - 5) + "l5 8h-10z", fill: col});
   if (i === 3) return sv("circle", {cx: x, cy: y, r: 1.5, fill: col});
@@ -394,10 +405,10 @@ type.addEventListener("input", function(){ find(type.value, false); });
 type.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); find(type.value, true); } });
 drop.addEventListener("change", function(){ type.value = ""; msg.textContent = ""; show(drop.value); });
 
-var sels = ["c1", "c2", "c3"].map(function(i){ return document.getElementById(i); });
+var sels = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"].map(function(i){ return document.getElementById(i); });
 function compare(){
   var box = document.getElementById("cmp"); box.textContent = "";
-  var picked = sels.map(function(s){ return byIso[s.value]; }).filter(Boolean);
+  var picked = sels.map(function(s){ return byIso[s.value]; }).filter(function(c, i, all){ return c && all.indexOf(c) === i; });
   if (!picked.length) return;
   var t = el("table"), head = el("tr");
   head.appendChild(el("td"));
@@ -439,6 +450,13 @@ function detail(iso){
 }
 sels.forEach(function(s){ fill(s); s.addEventListener("change", compare); });
 sels[0].value = "GBR"; sels[1].value = "USA"; compare();
+var more = document.getElementById("more");
+more.addEventListener("click", function(){
+  var next = sels.filter(function(s){ return s.parentNode.hidden; });
+  if (!next.length) return;
+  next[0].parentNode.hidden = false; next[0].focus();
+  if (next.length === 1) more.parentNode.hidden = true;
+});
 
 var sortKey = "name", dir = 1, body = document.querySelector("#all tbody");
 function val(c, k){
