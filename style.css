@@ -35,3 +35,15 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:20px 0 40px;colo
 :focus-visible{outline:3px solid var(--soil);outline-offset:2px}
 .card{display:flow-root}.demo{float:right;width:200px;margin:8px 0 8px 18px}.demo img{display:block;width:100%;height:auto;border-radius:10px}.demo figcaption{margin-top:6px;color:var(--mut);font-size:.85rem;line-height:1.4}
 @media (max-width:560px){.demo{float:none;width:220px;max-width:100%;margin:10px auto 14px}}
+.intro{display:flex;gap:24px;align-items:center}.intro h1{margin-top:16px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.btn{display:inline-block;padding:13px 20px;border-radius:12px;background:var(--green);color:var(--bg);border:2px solid var(--green);font-weight:700;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn.alt{background:transparent;color:var(--green)}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(2px);box-shadow:none}
+.door h3{margin-top:6px}.door svg{width:32px;height:32px;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linejoin:round}
+.go{display:block;margin-top:10px;color:var(--green);font-weight:700}
+.move{float:right;width:118px;margin:0 0 8px 14px;padding:6px;background:var(--soft);border:0;border-radius:14px;color:var(--green);line-height:0}
+.move.big{float:none;flex:none;width:220px;margin:0;padding:12px}
+.move svg{width:100%;height:auto;fill:none;stroke:var(--green);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.move circle{fill:var(--green);stroke:none}.move .arm{stroke:var(--soil);stroke-width:6}.move .ground{stroke:var(--mut);stroke-width:3}
+@media (max-width:560px){.intro{flex-direction:column;align-items:stretch}.move.big{align-self:center;width:170px}.move{width:92px}}
