@@ -35,6 +35,12 @@
   var last = null;
   try { last = JSON.parse(localStorage.getItem(PK)); } catch (e) {}
   if (last && last.day === today() && last.two) show(last);
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { $('pick').classList.add('seen'); seen.disconnect(); }
+    }, { threshold: 1 });
+    seen.observe($('pick'));
+  }
   $('pick').onclick = function () {
     var left = Math.floor(Math.random() * moves.length);
     var p = { day: today(), two: moves.filter(function (m, i) { return i !== left; }) };
