@@ -47,3 +47,4 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:20px 0 40px;colo
 .move svg{width:100%;height:auto;fill:none;stroke:var(--green);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
 .move circle{fill:var(--green);stroke:none}.move .arm{stroke:var(--soil);stroke-width:6}.move .ground{stroke:var(--mut);stroke-width:3}
 @media (max-width:560px){.intro{flex-direction:column;align-items:stretch}.move.big{align-self:center;width:170px}.move{width:92px}}
+button:disabled{opacity:.45;cursor:default}
