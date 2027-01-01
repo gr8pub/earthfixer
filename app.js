@@ -31,7 +31,7 @@
 
   var PK = 'ef-pick-v1', moves = ['squats to a chair', 'lunges', 'step-ups'];
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-  function show(p) { $('picked').textContent = "Today: wall or knee press-ups, plus " + p.two.join(' and ') + '.'; $('pick').disabled = true; }
+  function show(p) { $('picked').textContent = "Today: wall or knee press-ups, plus " + p.two.join(' and ') + '.'; $('pick').disabled = true; $('pick').textContent = 'Picked for today \u2713'; }
   var last = null;
   try { last = JSON.parse(localStorage.getItem(PK)); } catch (e) {}
   if (last && last.day === today() && last.two) show(last);
@@ -46,6 +46,7 @@
     var p = { day: today(), two: moves.filter(function (m, i) { return i !== left; }) };
     try { localStorage.setItem(PK, JSON.stringify(p)); } catch (e) {}
     show(p);
+    $('picked').classList.add('new');
   };
 
   var checks = [].slice.call(document.querySelectorAll('.chk'));

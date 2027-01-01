@@ -57,6 +57,11 @@ button:not(:disabled):active,.btn:active,.door:active{transform:translateY(2px)}
 a:not(.btn):not(.door):not(.brand){background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s}
 a:not(.btn):not(.door):not(.brand):hover,a:not(.btn):not(.door):not(.brand):focus-visible{background-size:100% 2px}
 .go{transition:transform .2s}.door:hover .go,.door:focus .go{transform:translateX(5px)}
-.actions .btn,.go,#pick.seen:not(:disabled){animation:nudge 1.4s ease-in-out .4s 3}
+.actions .btn,.go{animation:nudge 1.4s ease-in-out .4s 3}
+#pick.seen:not(:disabled){animation:ring 1.2s ease-out .3s 4}
+#picked.new{animation:flash 1.5s ease-out 2}
 }
 @keyframes nudge{0%,100%{scale:1}50%{scale:1.06}}
+#picked:not(:empty){padding:12px 14px;border:2px solid var(--green);border-radius:12px;background:var(--soft);font-weight:700}
+@keyframes ring{0%{scale:1;box-shadow:0 0 0 0 var(--green)}40%{scale:1.16;box-shadow:0 0 0 8px color-mix(in srgb,var(--green) 45%,transparent)}100%{scale:1;box-shadow:0 0 0 18px transparent}}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 transparent}40%{box-shadow:0 0 0 10px color-mix(in srgb,var(--green) 40%,transparent)}}
