@@ -29,6 +29,19 @@
   $('reset').onclick = function () { state = {}; save(); build(); };
   build();
 
+  var PK = 'ef-pick-v1', moves = ['squats to a chair', 'lunges', 'step-ups'];
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function show(p) { $('picked').textContent = "Today: wall or knee press-ups, plus " + p.two.join(' and ') + '.'; $('pick').disabled = true; }
+  var last = null;
+  try { last = JSON.parse(localStorage.getItem(PK)); } catch (e) {}
+  if (last && last.day === today() && last.two) show(last);
+  $('pick').onclick = function () {
+    var left = Math.floor(Math.random() * moves.length);
+    var p = { day: today(), two: moves.filter(function (m, i) { return i !== left; }) };
+    try { localStorage.setItem(PK, JSON.stringify(p)); } catch (e) {}
+    show(p);
+  };
+
   var checks = [].slice.call(document.querySelectorAll('.chk'));
   checks.forEach(function (c) { c.onchange = function () {
     var n = checks.filter(function (x) { return x.checked; }).length;
